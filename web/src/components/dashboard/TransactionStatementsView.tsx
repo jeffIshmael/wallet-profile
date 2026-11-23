@@ -180,6 +180,19 @@ export function TransactionStatementsView() {
       },
       transactions: rows
     });
+
+    if (walletData.walletAddress) {
+      void fetch("/api/stats", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          walletAddress: walletData.walletAddress,
+          format: "pdf",
+          period
+        })
+      }).catch(() => {});
+    }
+
     setExportOpen(false);
   }
 
@@ -195,6 +208,19 @@ export function TransactionStatementsView() {
     a.download = `onfra-statements-${period}-${token}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+
+    if (walletData?.walletAddress) {
+      void fetch("/api/stats", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          walletAddress: walletData.walletAddress,
+          format: "csv",
+          period
+        })
+      }).catch(() => {});
+    }
+
     setExportOpen(false);
   }
 

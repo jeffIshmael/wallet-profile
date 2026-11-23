@@ -219,12 +219,14 @@ type PlatformStats = {
     wallets?: number;
     analyses?: number;
     reports?: number;
+    statements?: number;
   };
 };
 
 export default function HomePage() {
   const [audience, setAudience] = useState<Audience>("humans");
   const [stats, setStats] = useState<PlatformStats | null>(null);
+  const [loadingStats, setLoadingStats] = useState(true);
 
   useEffect(() => {
     fetch(`${API_URL}/api/stats`)
@@ -232,12 +234,13 @@ export default function HomePage() {
       .then((data) => {
         if (data?.totals) setStats(data);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoadingStats(false));
   }, []);
 
   const walletsCount = stats?.totals?.wallets ?? 0;
-  const statementsCount = stats?.totals?.reports ?? 0;
-  const reportsCount = stats?.totals?.analyses ?? 0;
+  const statementsCount = stats?.totals?.statements ?? 0;
+  const reportsCount = stats?.totals?.reports ?? 0;
 
   const STATS_ITEMS = [
     { value: walletsCount, prefix: "", suffix: walletsCount > 0 ? "+" : "", decimals: 0, label: "Wallets analyzed" },
@@ -417,22 +420,34 @@ export default function HomePage() {
         <section className="section-light border-t border-[#d4cee1]/70 py-16">
           <div className="mx-auto max-w-5xl px-5">
             <div className="grid grid-cols-2 gap-y-10 text-center md:grid-cols-4">
-              {STATS_ITEMS.map((s, i) => (
-                <div key={s.label} className="relative px-4">
-                  {i > 0 && (
-                    <span className="stat-divider absolute left-0 top-1/2 hidden h-14 w-px -translate-y-1/2 md:block" />
-                  )}
-                  <p className="headline text-4xl font-extrabold text-[#111017] sm:text-5xl">
-                    <CountUp
-                      to={s.value}
-                      prefix={s.prefix}
-                      suffix={s.suffix}
-                      decimals={s.decimals}
-                    />
-                  </p>
-                  <p className="mt-2 text-xs font-medium text-[#5f5c67]">{s.label}</p>
-                </div>
-              ))}
+              {loadingStats ? (
+                Array.from({ length: 4 }).map((_, i) => (
+                  <div key={i} className="relative flex flex-col items-center justify-center px-4">
+                    {i > 0 && (
+                      <span className="stat-divider absolute left-0 top-1/2 hidden h-14 w-px -translate-y-1/2 md:block" />
+                    )}
+                    <div className="h-10 w-20 animate-pulse rounded-xl bg-[#564870]/15 sm:h-12 sm:w-24" />
+                    <div className="mt-3 h-3 w-32 animate-pulse rounded-full bg-[#564870]/10" />
+                  </div>
+                ))
+              ) : (
+                STATS_ITEMS.map((s, i) => (
+                  <div key={s.label} className="relative px-4">
+                    {i > 0 && (
+                      <span className="stat-divider absolute left-0 top-1/2 hidden h-14 w-px -translate-y-1/2 md:block" />
+                    )}
+                    <p className="headline text-4xl font-extrabold text-[#111017] sm:text-5xl">
+                      <CountUp
+                        to={s.value}
+                        prefix={s.prefix}
+                        suffix={s.suffix}
+                        decimals={s.decimals}
+                      />
+                    </p>
+                    <p className="mt-2 text-xs font-medium text-[#5f5c67]">{s.label}</p>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </section>

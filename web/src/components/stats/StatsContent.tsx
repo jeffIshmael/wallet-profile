@@ -37,6 +37,7 @@ export type PlatformStats = {
     wallets: number;
     analyses: number;
     reports: number;
+    statements?: number;
     chatMessages: number;
     apiEvents: number;
     externalApiEvents: number;

@@ -82,6 +82,7 @@ export async function getPlatformStats() {
     totalApiEvents,
     apiEvents24h,
     externalApiEvents,
+    totalStatements,
     recentAnalyses
   ] = await Promise.all([
     prisma.wallet.count(),
@@ -118,6 +119,12 @@ export async function getPlatformStats() {
         }
       }
     }),
+    prisma.apiEvent.count({
+      where: {
+        endpoint: { in: ["statement", "statement_export", "tool:generate_transaction_statement"] },
+        status: "success"
+      }
+    }),
     prisma.analysisRun.findMany({
       orderBy: { createdAt: "desc" },
       take: 10,
@@ -145,6 +152,7 @@ export async function getPlatformStats() {
       wallets: totalWallets,
       analyses: totalAnalyses,
       reports: totalReports,
+      statements: totalStatements,
       chatMessages: totalChatMessages,
       apiEvents: totalApiEvents,
       externalApiEvents: externalApiEvents
