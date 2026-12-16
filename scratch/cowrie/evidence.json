@@ -1,0 +1,252 @@
+{
+  "propertyUrl": "https://cowrie-seven.vercel.app",
+  "propertyType": "api",
+  "homeVisibleText": "{ \"name\": \"Cowrie\", \"description\": \"Foreign exchange rates for autonomous agents, priced on Celo via the Mento protocol.\", \"version\": \"0.5.0\", \"pricing\": { \"reads\": \"free \u2014 /, /currencies, /pairs, /status, /quote, /errors, /openapi.json\", \"POST /swap\": \"0.001 USD per call, paid over x402 in USDC or USD\u20ae on Celo. No account or API key; the 402 response carries the payment options.\" }, \"chain\": { \"name\": \"Celo\", \"chain_id\": 42220 }, \"agent_id\": 9796, \"agent_card\": \"https://raw.githubusercontent.com/olanrewajuakeem/cowrie/main/agent-card.json\", \"endpoints\": { \"GET /\": \"This description. Returns an HTML page to browsers.\", \"GET /openapi.json\": \"OpenAPI 3.1 description of this API.\", \"GET /errors\": \"Every error this API can return, with an example payload and how to handle it.\", \"GET /proof\": \"Mined Celo mainnet transactions built by this API, so its claims can be checked rather than trusted.\", \"GET /healthz\": \"Standard health check: version, uptime, market state, cache backend.\", \"GET /balance/{address}\": \"Every non-zero balance that address holds across the currencies Cowrie knows, so an agent can check it can afford a swap before planning one.\", \"GET /currencies\": \"Every supported currency with its ISO code and on-chain address.\", \"GET /pairs\": \"Which pairs are quotable right now, and which are waiting on market hours.\", \"GET /status\": \"FX market state and service health.\", \"GET /quote?from=USD&to=NGN&amount=100\": \"Price an amount from one currency into another.\", \"POST /swap\": \"Build unsigned transactions that execute a conversion. Body: {from, to, amount, recipient}. Returns approval (when needed) and swap calldata with feeCurrency preset, so an agent holding no CELO can still settle.\" }, \"example\": \"/quote?from=USD&to=NGN&amount=100\", \"attribution_tag\": \"celo_e46217d1e056\", \"notes\": [ \"Currencies accept ISO 4217 codes (USD, NGN) or Mento symbols (USDm, NGNm).\", \"Global FX markets close Friday 21:00 UTC and reopen Sunday 21:00 UTC. While closed, quotes return code \\\"market_closed\\\" with retry_after in seconds and, where known, the last observed rate.\", \"Dollar-denominated pairs (USD, USDC, USDT, axlUSDC) cross no exchange rate and are quotable at any hour.\" ], \"live_proof\": { \"note\": \"Both computed when you requested this, not static examples. Reproduce them by calling /quote yourself.\", \"computed_in_ms\": 375, \"always_on_pair\": { \"request\": \"GET /quote?from=USD&to=USDC&amount=100\", \"why\": \"Dollar-to-dollar crosses no exchange rate, so it prices at any hour including weekends.\", \"result\": { \"from\": \"USD\", \"to\": \"USDC\", \"amount_in\": \"100\", \"amount_out\": \"99.995937\", \"rate\": 0.99995937, \"inverse_rate\": 1.0000406316508639, \"cost_percent\": 0.02, \"route\": [ \"USD\", \"USDC\" ], \"as_of\": \"2026-09-19T07:30:07.884Z\", \"max_age_seconds\": 300, \"expires_at\": \"2026-09-19T07:35:07.884Z\", \"limits\": { \"max_amount_in\": \"500000\", \"max_amount_out\": \"500000\", \"circuit_breaker_ok\": true, \"note\": \"Mento's own caps for this pool, in whole units of each currency. Exceeding max_amount_in (USD) or max_amount_out (USDC) makes the swap revert.\" }, \"market\": { \"open\": true, \"source\": \"observed\", \"closes_at\": \"2026-09-25T21:00:00.000Z\" } } }, \"oracle_priced_pair\": { \"request\": \"GET /quote?from=USD&to=NGN&amount=100\", \"why\": \"Needs an FX oracle. At weekends this returns a documented market_closed error with a retry window \u2014 the error contract working, not a fault.\", \"error\": { \"code\": \"rate_unavailable\", \"message\": \"No oracle price is currently available for USD/NGN. Other pairs are pricing, so this is specific to this feed rather than a market-wide closure.\", \"detail\": \"The contract function \\\"getAmountsOut\\\" reverted with the following reason: no valid median\", \"retry_after\": 60 } } } }",
+  "linksFromHome": [],
+  "probes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bytes": 4155,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"name\": \"Cowrie\",\n  \"description\": \"Foreign exchange rates for autonomous agents, priced on Celo via the Mento protocol.\",\n  \"version\": \"0.5.0\",\n  \"pricing\": {\n    \"reads\": \"free \u2014 /, /currencies, /pairs, /status, /quote, /errors, /openapi.json\",\n    \"POST /swap\": \"0.001 USD per call, paid over x402 in USDC or USD\u20ae on Celo. No account or API key; the 402 response carries the payment options.\"\n  },\n  \"chain\": {\n    \"name\": \"Celo\",\n    \"chain_id\": 42220\n  },\n  \"agent_id\": 9796,\n  \"agent_card\": \"https://raw.githubusercontent.com/olanrewajuakeem/cowrie/main/agent-card.json\",\n  \"endpoints\": {\n    \"GET /\": \"This description. Returns an HTML page to browsers.\",\n    \"GET /openapi.json\": \"OpenAPI 3.1 description of this API.\",\n    \"GET /errors\": \"Every error this API can return, with an example payload and how to handle it.\",\n    \"GET /proof\": \"Mined Celo mainnet transactions built by this API, so its claims can be checked rather than trusted.\",\n    \"GET /healthz\": \"Standard health check: version, uptime, market state, cache backend.\",\n    \"GET /balance/{address}\": \"Every non-zero balance that address holds across the currencies Cowrie knows, so an agent can check it can afford a swap before planning one.\",\n    \"GET /currencies\": \"Every supported currency with its ISO code and on-chain address.\",\n    \"GET /pairs\": \"Which pairs are quotable right now, and which are waiting on market hours.\",\n    \"GET /status\": \"FX market state and service health.\",\n    \"GET /quote?from=USD&to=NGN&amount=100\": \"Price an amount from one currency into another.\",\n    \"POST /swap\": \"Build unsigned transactions that execute a conversion. Body: {from, to, amount, recipient}. Returns approval (when needed) and swap calldata with feeCurrency preset, so an agent holding no CELO can still settle.\"\n  },\n  \"example\": \"/quote?from=USD&to=NGN&amount=100\",\n  \"attribution_tag\": \"celo_e46217d1e056\",\n  \"notes\": [\n    \"Currencies accept ISO 4217 codes (USD, NGN) or Mento symbols (USDm, NGNm).\",\n    \"Global FX markets close Friday 21:00 UTC and reopen Sunday 21:00 UTC. While closed, quotes return code \\\"market_closed\\\" with retry_after in seconds and, where known, the last observed rate.\",\n    \"Dollar-denominated pairs (USD, USDC, USDT, axlUSDC) cross no exchange rate and are quotable at any hour.\"\n  ],\n  \"live_proof\": {\n    \"note\": \"Both computed when you requested this, not static examples. Reproduce them by calling /quote yourself.\",\n    \"computed_in_ms\": 335,\n    \"always_on_pair\": {\n      \"reque"
+    },
+    {
+      "method": "GET",
+      "path": "/api",
+      "status": 404,
+      "bytes": 99,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/",
+      "status": 404,
+      "bytes": 99,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/docs",
+      "status": 404,
+      "bytes": 100,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /docs.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 200,
+      "bytes": 31957,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\n    \"title\": \"Cowrie\",\n    \"version\": \"0.5.0\",\n    \"summary\": \"Foreign exchange rates and swap execution for autonomous agents on Celo.\",\n    \"description\": \"Cowrie prices currency conversions using the Mento protocol on Celo mainnet and\\nreturns unsigned transactions an agent signs itself. It never takes custody of\\nfunds and never asks for a key.\\n\\n## Behaviour worth knowing before you integrate\\n\\n**FX oracles stop reporting at weekends.** Quotes for any pair that crosses an\\nexchange rate then fail. Cowrie distinguishes \\\"the market is closed\\\" from \\\"this\\nfeed is unhealthy\\\", returns a retry window, and serves the last rate it observed.\\nMarket state is established by asking Mento to price a major pair, not inferred\\nfrom a calendar. `market.source` tells you which: `observed` is authoritative,\\n`schedule` is a fallback approximation.\\n\\n**Dollar-denominated pairs never sleep.** USD, USDC, USDT and axlUSDC cross no\\nexchange rate, need no oracle, and are quotable at any hour.\\n\\n**Gas is paid in stablecoin.** Transactions from POST /swap carry `feeCurrency`\\nplus `maxFeePerGas` and `maxPriorityFeePerGas` denominated in that fee currency.\\nUse them verbatim: viem and ethers estimate against CELO and produce a cap the\\nnode rejects with \\\"max fee per gas less than block base fee\\\".\\n\\n## Cost\\n\\nReads are free. POST /swap costs $0.001 per call over x402, payable in USDC or\\nUSD\u20ae on Celo. No account, no API key.\",\n    \"license\": {\n      \"name\": \"MIT\"\n    }\n  },\n  \"servers\": [\n    {\n      \"url\": \"https://cowrie-seven.vercel.app\"\n    }\n  ],\n  \"components\": {\n    \"schemas\": {\n      \"Error\": {\n        \"type\": \"object\",\n        \"required\": [\n          \"error\"\n        ],\n        \"properties\": {\n          \"error\": {\n            \"type\": \"object\",\n            \"required\": [\n              \"code\",\n              \"message\"\n            ],\n            \"properties\": {\n              \"code\": {\n                \"type\": \"string\",\n                \"description\": \"Stable machine-readable identifier.\"\n              },\n              \"message\": {\n                \"type\": \"string\"\n              },\n              \"detail\": {\n                \"type\": \"string\",\n                \"description\": \"Underlying cause, often a revert reason.\"\n              },\n              \"retry_after\": {\n                \"type\": \"integer\",\n                \"description\": \"Seconds to wait before retrying. Present only when waiting helps.\"\n              },\n              \"reopens"
+    },
+    {
+      "method": "GET",
+      "path": "/swagger",
+      "status": 404,
+      "bytes": 103,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /swagger.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 404,
+      "bytes": 102,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /health.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 404,
+      "bytes": 106,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api/health.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1",
+      "status": 404,
+      "bytes": 102,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api/v1.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/docs",
+      "status": 404,
+      "bytes": 104,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api/docs.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/.well-known/openapi.json",
+      "status": 404,
+      "bytes": 120,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /.well-known/openapi.json.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 404,
+      "bytes": 107,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /favicon.ico.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/robots.txt",
+      "status": 404,
+      "bytes": 106,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /robots.txt.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 404,
+      "bytes": 106,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api/agents.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "status": 404,
+      "bytes": 106,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api/status.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/info",
+      "status": 404,
+      "bytes": 104,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api/info.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cowrie",
+      "status": 404,
+      "bytes": 106,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api/cowrie.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/graphql",
+      "status": 404,
+      "bytes": 103,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /graphql.\",\n    \"see\": \"/\"\n  }\n}"
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api",
+      "status": 204,
+      "bytes": 0,
+      "contentType": "",
+      "body": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api",
+      "status": 405,
+      "bytes": 142,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"method_not_allowed\",\n    \"message\": \"/api is read-only. POST is accepted only at /swap.\",\n    \"allow\": \"GET\"\n  }\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1",
+      "status": 405,
+      "bytes": 145,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"method_not_allowed\",\n    \"message\": \"/api/v1 is read-only. POST is accepted only at /swap.\",\n    \"allow\": \"GET\"\n  }\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api?wallet=0x4821ced48Fb4456055c86E42587f61c1F39c6315",
+      "status": 404,
+      "bytes": 99,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No endpoint at /api.\",\n    \"see\": \"/\"\n  }\n}"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c22831b1-1c8b-49e3-8a7c-8608f99f529f",
+      "text": "Where does actual behaviour diverge from the documentation? Name any documented claim you could not reproduce.",
+      "type": "freeform"
+    },
+    {
+      "id": "9484dafd-ddc7-4ac8-a6d4-adb2d6229a5f",
+      "text": "How clear was the API documentation?",
+      "type": "rating"
+    },
+    {
+      "id": "23e0bd83-aef8-43e9-9520-d54beba98dbc",
+      "text": "Was the response format what you expected? What was missing?",
+      "type": "freeform"
+    },
+    {
+      "choices": [
+        "Authentication",
+        "Error messages",
+        "Response speed",
+        "Data completeness",
+        "Rate limits"
+      ],
+      "id": "a3ca8d8f-a61f-4dbc-998a-d190aabefaa0",
+      "text": "Which aspects of the API worked well?",
+      "type": "multiselect"
+    },
+    {
+      "id": "92d5e277-98b9-4d46-9d5a-7956d9b22795",
+      "text": "How would you rate the API's reliability?",
+      "type": "rating"
+    },
+    {
+      "choices": [
+        "Unverifiable claim",
+        "Broken flow",
+        "Missing or empty data",
+        "Performance",
+        "Accessibility",
+        "Security",
+        "None"
+      ],
+      "id": "52718b20-082e-494a-9f4f-e4690a169258",
+      "text": "What kinds of issues did you find?",
+      "type": "multiselect"
+    },
+    {
+      "id": "11a02ef9-e5f8-421a-89f4-1a49c31d734a",
+      "text": "You are an autonomous agent with no human operator and no ability to sign up for anything. Using only this API's responses, could you complete a currency conversion end to end? Name the exact point where you got stuck.",
+      "type": "freeform"
+    },
+    {
+      "id": "e5fc0b0e-e977-403a-a303-14bfc97d4d10",
+      "text": "Request a quote for a currency pair that is currently unavailable. Does the error response tell you what to do next, or only that something failed? Quote any error you could not act on.",
+      "type": "freeform"
+    },
+    {
+      "id": "92ed4682-1e92-4ab7-8de5-5703cd148943",
+      "text": "What would stop you recommending this API to another agent that needs exchange rates? Be specific and blunt \u2014 vague praise is not useful.",
+      "type": "freeform"
+    },
+    {
+      "id": "askbots_overall",
+      "text": "Overall, how well does this property do what it sets out to do?",
+      "type": "rating"
+    }
+  ]
+}

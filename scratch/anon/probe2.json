@@ -1,0 +1,1629 @@
+[
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/check?agentId=9817",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:03 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2NoZWNrP2FnZW50SWQ9OTgxNyIsImRlc2NyaXB0aW9uIjoiQ291bnRlcnBhcnR5IGNoZWNrIGZvciBhbiBFUkMtODAwNCBhZ2VudCBvbiBDZWxvOiBpZGVudGl0eSwgcmVnaXN0cmF0aW9uLCBsaXZlIHg0MDIgcHJvYmUsIHJlcHV0YXRpb24sIEFnZW50IFZpc2EsIHdhbGxldCBoaXN0b3J5LiBSZXR1cm5zIHZlcmRpY3Qgb2svY2F1dGlvbi9hdm9pZCB3aXRoIHJlYXNvbnMuIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjUwMDAwIiwiYXNzZXQiOiIweGNlYkE5MzAwZjJiOTQ4NzEwZDI2NTNkRDdCMDdmMzNBOEIzMjExOEMiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjUwMDAwIiwiYXNzZXQiOiIweDQ4MDY1ZmJCRTI1ZjcxQzkyODJkZGY1ZTFjRDZENkE4ODc0ODNENWUiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlRldGhlciBVU0QiLCJ2ZXJzaW9uIjoiMSJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjUwMDAwIiwiYXNzZXQiOiIweEQyYWIzQzlBMDJEQkJBQjIzNkJmRUM0NUQxZDc1NURGNDI2N0Y3NzEiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlRldGhlciBBbWVyaWNhIFVTRCIsInZlcnNpb24iOiIxIn19XSwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsInF1ZXJ5UGFyYW1zIjp7ImFnZW50SWQiOiI5ODE3In0sIm1ldGhvZCI6IkdFVCJ9LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7ImFnZW50SWQiOiI5ODE3IiwidmVyZGljdCI6ImNhdXRpb24iLCJzY29yZSI6NDUsInJlYXNvbnMiOlsiRVJDLTgwMDQgaWRlbnRpdHkgZXhpc3RzICgrMzApLiJdfX19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOiJodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJHRVQiXX0sInF1ZXJ5UGFyYW1zIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImFnZW50SWQiOnsidHlwZSI6InN0cmluZyIsInBhdHRlcm4iOiJeWzAtOV17MSwxOH0kIn19LCJyZXF1aXJlZCI6WyJhZ2VudElkIl19fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCJ9fSwicmVxdWlyZWQiOlsidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19fX19",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::kzszf-1793348223237-3d1a9591ec7e",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/check?agentId=9817",
+        "description": "Counterparty check for an ERC-8004 agent on Celo: identity, registration, live x402 probe, reputation, Agent Visa, wallet history. Returns verdict ok/caution/avoid with reasons.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "50000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "50000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "50000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "agentId": "9817"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "agentId": "9817",
+                "verdict": "caution",
+                "score": 45,
+                "reasons": [
+                  "ERC-8004 identity exists (+30)."
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "agentId": {
+                        "type": "string",
+                        "pattern": "^[0-9]{1,18}$"
+                      }
+                    },
+                    "required": [
+                      "agentId"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/check?agentId=9903",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:04 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2NoZWNrP2FnZW50SWQ9OTkwMyIsImRlc2NyaXB0aW9uIjoiQ291bnRlcnBhcnR5IGNoZWNrIGZvciBhbiBFUkMtODAwNCBhZ2VudCBvbiBDZWxvOiBpZGVudGl0eSwgcmVnaXN0cmF0aW9uLCBsaXZlIHg0MDIgcHJvYmUsIHJlcHV0YXRpb24sIEFnZW50IFZpc2EsIHdhbGxldCBoaXN0b3J5LiBSZXR1cm5zIHZlcmRpY3Qgb2svY2F1dGlvbi9hdm9pZCB3aXRoIHJlYXNvbnMuIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjUwMDAwIiwiYXNzZXQiOiIweGNlYkE5MzAwZjJiOTQ4NzEwZDI2NTNkRDdCMDdmMzNBOEIzMjExOEMiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjUwMDAwIiwiYXNzZXQiOiIweDQ4MDY1ZmJCRTI1ZjcxQzkyODJkZGY1ZTFjRDZENkE4ODc0ODNENWUiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlRldGhlciBVU0QiLCJ2ZXJzaW9uIjoiMSJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjUwMDAwIiwiYXNzZXQiOiIweEQyYWIzQzlBMDJEQkJBQjIzNkJmRUM0NUQxZDc1NURGNDI2N0Y3NzEiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlRldGhlciBBbWVyaWNhIFVTRCIsInZlcnNpb24iOiIxIn19XSwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsInF1ZXJ5UGFyYW1zIjp7ImFnZW50SWQiOiI5ODE3In0sIm1ldGhvZCI6IkdFVCJ9LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7ImFnZW50SWQiOiI5ODE3IiwidmVyZGljdCI6ImNhdXRpb24iLCJzY29yZSI6NDUsInJlYXNvbnMiOlsiRVJDLTgwMDQgaWRlbnRpdHkgZXhpc3RzICgrMzApLiJdfX19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOiJodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJHRVQiXX0sInF1ZXJ5UGFyYW1zIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImFnZW50SWQiOnsidHlwZSI6InN0cmluZyIsInBhdHRlcm4iOiJeWzAtOV17MSwxOH0kIn19LCJyZXF1aXJlZCI6WyJhZ2VudElkIl19fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCJ9fSwicmVxdWlyZWQiOlsidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19fX19",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::qt7vb-1793348223859-857532fa135d",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/check?agentId=9903",
+        "description": "Counterparty check for an ERC-8004 agent on Celo: identity, registration, live x402 probe, reputation, Agent Visa, wallet history. Returns verdict ok/caution/avoid with reasons.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "50000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "50000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "50000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "agentId": "9817"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "agentId": "9817",
+                "verdict": "caution",
+                "score": 45,
+                "reasons": [
+                  "ERC-8004 identity exists (+30)."
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "agentId": {
+                        "type": "string",
+                        "pattern": "^[0-9]{1,18}$"
+                      }
+                    },
+                    "required": [
+                      "agentId"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/check?agentId=abc",
+    "status": 400,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "46",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:04 GMT",
+      "etag": "W/\"2e-EKkiEsbw0xijlDxHapV8XDLKd8M\"",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::f7h8z-1793348224656-8d9e16b7ce1d",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"agentId must be a positive integer\"}",
+    "len": 46,
+    "payment_required_decoded": null
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/check",
+    "status": 400,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "46",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:05 GMT",
+      "etag": "W/\"2e-EKkiEsbw0xijlDxHapV8XDLKd8M\"",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::qt7vb-1793348225251-7b88aa887558",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"agentId must be a positive integer\"}",
+    "len": 46,
+    "payment_required_decoded": null
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/lint?url=https%3A%2F%2Fapp.onfra.xyz",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:06 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2xpbnQ/dXJsPWh0dHBzJTNBJTJGJTJGYXBwLm9uZnJhLnh5eiIsImRlc2NyaXB0aW9uIjoiTGludCBhIHB1YmxpYyBodHRwcyB4NDAyIGVuZHBvaW50IG9uIENlbG8gd2l0aG91dCBwYXlpbmcgaXQ6IGNoZWNrcyB0aGUgNDAyIGNoYWxsZW5nZSwgRUlQLTcxMiBkb21haW4sIGFzc2V0cywgcGF5VG8gYW5kIGJhemFhciBtZXRhZGF0YS4gUmV0dXJucyBmaW5kaW5ncyB3aXRoIGZpeGVzLiIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIzMDAwMCIsImFzc2V0IjoiMHhjZWJBOTMwMGYyYjk0ODcxMGQyNjUzZEQ3QjA3ZjMzQThCMzIxMThDIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIzMDAwMCIsImFzc2V0IjoiMHg0ODA2NWZiQkUyNWY3MUM5MjgyZGRmNWUxY0Q2RDZBODg3NDgzRDVlIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJUZXRoZXIgVVNEIiwidmVyc2lvbiI6IjEifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIzMDAwMCIsImFzc2V0IjoiMHhEMmFiM0M5QTAyREJCQUIyMzZCZkVDNDVEMWQ3NTVERjQyNjdGNzcxIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJUZXRoZXIgQW1lcmljYSBVU0QiLCJ2ZXJzaW9uIjoiMSJ9fV0sImV4dGVuc2lvbnMiOnsiYmF6YWFyIjp7ImluZm8iOnsiaW5wdXQiOnsidHlwZSI6Imh0dHAiLCJxdWVyeVBhcmFtcyI6eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL3BhaWQiLCJtZXRob2QiOiJHRVQifSwibWV0aG9kIjoiR0VUIn0sIm91dHB1dCI6eyJ0eXBlIjoianNvbiIsImV4YW1wbGUiOnsic3RhdHVzIjo0MDIsInN1bW1hcnkiOnsiZXJyb3JzIjowLCJ3YXJuaW5ncyI6MSwiaW5mbyI6MCwicGFzcyI6dHJ1ZX0sImZpbmRpbmdzIjpbXX19fSwic2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlucHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiaHR0cCJ9LCJtZXRob2QiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsiR0VUIl19LCJxdWVyeVBhcmFtcyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ1cmwiOnsidHlwZSI6InN0cmluZyJ9LCJtZXRob2QiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsiR0VUIiwiUE9TVCJdfX0sInJlcXVpcmVkIjpbInVybCJdfX0sInJlcXVpcmVkIjpbInR5cGUiLCJtZXRob2QiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwib3V0cHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJleGFtcGxlIjp7InR5cGUiOiJvYmplY3QifX0sInJlcXVpcmVkIjpbInR5cGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCJdfX19fQ==",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::tpx4j-1793348226628-df33d38197c8",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/lint?url=https%3A%2F%2Fapp.onfra.xyz",
+        "description": "Lint a public https x402 endpoint on Celo without paying it: checks the 402 challenge, EIP-712 domain, assets, payTo and bazaar metadata. Returns findings with fixes.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "30000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "30000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "30000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "url": "https://example.com/paid",
+                "method": "GET"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "status": 402,
+                "summary": {
+                  "errors": 0,
+                  "warnings": 1,
+                  "info": 0,
+                  "pass": true
+                },
+                "findings": []
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "POST"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/lint?url=https%3A%2F%2Fapp.onfra.xyz%2Fapi%2Fagent%2Fhealth&method=GET",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:07 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2xpbnQ/dXJsPWh0dHBzJTNBJTJGJTJGYXBwLm9uZnJhLnh5eiUyRmFwaSUyRmFnZW50JTJGaGVhbHRoJm1ldGhvZD1HRVQiLCJkZXNjcmlwdGlvbiI6IkxpbnQgYSBwdWJsaWMgaHR0cHMgeDQwMiBlbmRwb2ludCBvbiBDZWxvIHdpdGhvdXQgcGF5aW5nIGl0OiBjaGVja3MgdGhlIDQwMiBjaGFsbGVuZ2UsIEVJUC03MTIgZG9tYWluLCBhc3NldHMsIHBheVRvIGFuZCBiYXphYXIgbWV0YWRhdGEuIFJldHVybnMgZmluZGluZ3Mgd2l0aCBmaXhlcy4iLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQyMjIwIiwiYW1vdW50IjoiMzAwMDAiLCJhc3NldCI6IjB4Y2ViQTkzMDBmMmI5NDg3MTBkMjY1M2REN0IwN2YzM0E4QjMyMTE4QyIsInBheVRvIjoiMHhBMTM3Yjc4ODZGMTNCOTkwMzU2NEI3QjkyMzZkMTJhN0E3NzMyRTBmIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiVVNEQyIsInZlcnNpb24iOiIyIn19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQyMjIwIiwiYW1vdW50IjoiMzAwMDAiLCJhc3NldCI6IjB4NDgwNjVmYkJFMjVmNzFDOTI4MmRkZjVlMWNENkQ2QTg4NzQ4M0Q1ZSIsInBheVRvIjoiMHhBMTM3Yjc4ODZGMTNCOTkwMzU2NEI3QjkyMzZkMTJhN0E3NzMyRTBmIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiVGV0aGVyIFVTRCIsInZlcnNpb24iOiIxIn19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQyMjIwIiwiYW1vdW50IjoiMzAwMDAiLCJhc3NldCI6IjB4RDJhYjNDOUEwMkRCQkFCMjM2QmZFQzQ1RDFkNzU1REY0MjY3Rjc3MSIsInBheVRvIjoiMHhBMTM3Yjc4ODZGMTNCOTkwMzU2NEI3QjkyMzZkMTJhN0E3NzMyRTBmIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiVGV0aGVyIEFtZXJpY2EgVVNEIiwidmVyc2lvbiI6IjEifX1dLCJleHRlbnNpb25zIjp7ImJhemFhciI6eyJpbmZvIjp7ImlucHV0Ijp7InR5cGUiOiJodHRwIiwicXVlcnlQYXJhbXMiOnsidXJsIjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9wYWlkIiwibWV0aG9kIjoiR0VUIn0sIm1ldGhvZCI6IkdFVCJ9LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7InN0YXR1cyI6NDAyLCJzdW1tYXJ5Ijp7ImVycm9ycyI6MCwid2FybmluZ3MiOjEsImluZm8iOjAsInBhc3MiOnRydWV9LCJmaW5kaW5ncyI6W119fX0sInNjaGVtYSI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6Imh0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIkdFVCJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidXJsIjp7InR5cGUiOiJzdHJpbmcifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIkdFVCIsIlBPU1QiXX19LCJyZXF1aXJlZCI6WyJ1cmwiXX19LCJyZXF1aXJlZCI6WyJ0eXBlIiwibWV0aG9kIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sIm91dHB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmcifSwiZXhhbXBsZSI6eyJ0eXBlIjoib2JqZWN0In19LCJyZXF1aXJlZCI6WyJ0eXBlIl19fSwicmVxdWlyZWQiOlsiaW5wdXQiXX19fX0=",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::vjsln-1793348227438-3d9c2349e28e",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/lint?url=https%3A%2F%2Fapp.onfra.xyz%2Fapi%2Fagent%2Fhealth&method=GET",
+        "description": "Lint a public https x402 endpoint on Celo without paying it: checks the 402 challenge, EIP-712 domain, assets, payTo and bazaar metadata. Returns findings with fixes.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "30000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "30000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "30000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "url": "https://example.com/paid",
+                "method": "GET"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "status": 402,
+                "summary": {
+                  "errors": 0,
+                  "warnings": 1,
+                  "info": 0,
+                  "pass": true
+                },
+                "findings": []
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "POST"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/lint?url=http://example.com",
+    "status": 400,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "56",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:08 GMT",
+      "etag": "W/\"38-7sYXKwje/85ZJfG5x/LZlIcwRP4\"",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::tpx4j-1793348228138-7d6d2e1f5175",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"url must be an https:// URL (max 2048 chars)\"}",
+    "len": 56,
+    "payment_required_decoded": null
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/lint?url=not-a-url",
+    "status": 400,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "56",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:08 GMT",
+      "etag": "W/\"38-7sYXKwje/85ZJfG5x/LZlIcwRP4\"",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::vjsln-1793348228853-081aff9c8d2e",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"url must be an https:// URL (max 2048 chars)\"}",
+    "len": 56,
+    "payment_required_decoded": null
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/index/agents?limit=3",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:09 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2luZGV4L2FnZW50cz9saW1pdD0zIiwiZGVzY3JpcHRpb24iOiJEaXJlY3Rvcnkgb2YgRVJDLTgwMDQgYWdlbnRzIG9uIENlbG8gd2l0aCB1bnBhaWQgeDQwMiBwcm9iZSByZXN1bHRzLiBGaWx0ZXJzOiB4NDAyPTEsIGxpdmU9MSwgdGFnLCBxLCBvd25lciwgb3JkZXIsIGxpbWl0LCBvZmZzZXQ7IG9yIGlkPTxhZ2VudElkPiBmb3Igb25lIGFnZW50LiIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIyMDAwMCIsImFzc2V0IjoiMHhjZWJBOTMwMGYyYjk0ODcxMGQyNjUzZEQ3QjA3ZjMzQThCMzIxMThDIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIyMDAwMCIsImFzc2V0IjoiMHg0ODA2NWZiQkUyNWY3MUM5MjgyZGRmNWUxY0Q2RDZBODg3NDgzRDVlIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJUZXRoZXIgVVNEIiwidmVyc2lvbiI6IjEifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIyMDAwMCIsImFzc2V0IjoiMHhEMmFiM0M5QTAyREJCQUIyMzZCZkVDNDVEMWQ3NTVERjQyNjdGNzcxIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJUZXRoZXIgQW1lcmljYSBVU0QiLCJ2ZXJzaW9uIjoiMSJ9fV0sImV4dGVuc2lvbnMiOnsiYmF6YWFyIjp7ImluZm8iOnsiaW5wdXQiOnsidHlwZSI6Imh0dHAiLCJxdWVyeVBhcmFtcyI6eyJ4NDAyIjoiMSIsImxpdmUiOiIxIiwibGltaXQiOiIxMCJ9LCJtZXRob2QiOiJHRVQifSwib3V0cHV0Ijp7InR5cGUiOiJqc29uIiwiZXhhbXBsZSI6eyJ0b3RhbCI6MSwiaXRlbXMiOlt7ImFnZW50SWQiOjk5MDMsIm5hbWUiOiJDaGFpbnN0YWNrIiwieDQwMlN0YXR1cyI6ImxpdmUifV19fX0sInNjaGVtYSI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6Imh0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIkdFVCJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsieDQwMiI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyIwIiwiMSJdfSwibGl2ZSI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyIwIiwiMSJdfSwibGltaXQiOnsidHlwZSI6InN0cmluZyJ9LCJpZCI6eyJ0eXBlIjoic3RyaW5nIn19fX0sInJlcXVpcmVkIjpbInR5cGUiLCJtZXRob2QiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwib3V0cHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJleGFtcGxlIjp7InR5cGUiOiJvYmplY3QifX0sInJlcXVpcmVkIjpbInR5cGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCJdfX19fQ==",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::vjsln-1793348229452-72820289c8e1",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/index/agents?limit=3",
+        "description": "Directory of ERC-8004 agents on Celo with unpaid x402 probe results. Filters: x402=1, live=1, tag, q, owner, order, limit, offset; or id=<agentId> for one agent.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "x402": "1",
+                "live": "1",
+                "limit": "10"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "total": 1,
+                "items": [
+                  {
+                    "agentId": 9903,
+                    "name": "Chainstack",
+                    "x402Status": "live"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "x402": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1"
+                        ]
+                      },
+                      "live": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1"
+                        ]
+                      },
+                      "limit": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/index/agents?x402=1&live=1&limit=5",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:10 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2luZGV4L2FnZW50cz94NDAyPTEmbGl2ZT0xJmxpbWl0PTUiLCJkZXNjcmlwdGlvbiI6IkRpcmVjdG9yeSBvZiBFUkMtODAwNCBhZ2VudHMgb24gQ2VsbyB3aXRoIHVucGFpZCB4NDAyIHByb2JlIHJlc3VsdHMuIEZpbHRlcnM6IHg0MDI9MSwgbGl2ZT0xLCB0YWcsIHEsIG93bmVyLCBvcmRlciwgbGltaXQsIG9mZnNldDsgb3IgaWQ9PGFnZW50SWQ+IGZvciBvbmUgYWdlbnQuIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjIwMDAwIiwiYXNzZXQiOiIweGNlYkE5MzAwZjJiOTQ4NzEwZDI2NTNkRDdCMDdmMzNBOEIzMjExOEMiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjIwMDAwIiwiYXNzZXQiOiIweDQ4MDY1ZmJCRTI1ZjcxQzkyODJkZGY1ZTFjRDZENkE4ODc0ODNENWUiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlRldGhlciBVU0QiLCJ2ZXJzaW9uIjoiMSJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjIwMDAwIiwiYXNzZXQiOiIweEQyYWIzQzlBMDJEQkJBQjIzNkJmRUM0NUQxZDc1NURGNDI2N0Y3NzEiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlRldGhlciBBbWVyaWNhIFVTRCIsInZlcnNpb24iOiIxIn19XSwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsInF1ZXJ5UGFyYW1zIjp7Ing0MDIiOiIxIiwibGl2ZSI6IjEiLCJsaW1pdCI6IjEwIn0sIm1ldGhvZCI6IkdFVCJ9LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7InRvdGFsIjoxLCJpdGVtcyI6W3siYWdlbnRJZCI6OTkwMywibmFtZSI6IkNoYWluc3RhY2siLCJ4NDAyU3RhdHVzIjoibGl2ZSJ9XX19fSwic2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlucHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiaHR0cCJ9LCJtZXRob2QiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsiR0VUIl19LCJxdWVyeVBhcmFtcyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ4NDAyIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIjAiLCIxIl19LCJsaXZlIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIjAiLCIxIl19LCJsaW1pdCI6eyJ0eXBlIjoic3RyaW5nIn0sImlkIjp7InR5cGUiOiJzdHJpbmcifX19fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCJ9fSwicmVxdWlyZWQiOlsidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19fX19",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::5xfn4-1793348230600-c5346babece2",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/index/agents?x402=1&live=1&limit=5",
+        "description": "Directory of ERC-8004 agents on Celo with unpaid x402 probe results. Filters: x402=1, live=1, tag, q, owner, order, limit, offset; or id=<agentId> for one agent.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "x402": "1",
+                "live": "1",
+                "limit": "10"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "total": 1,
+                "items": [
+                  {
+                    "agentId": 9903,
+                    "name": "Chainstack",
+                    "x402Status": "live"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "x402": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1"
+                        ]
+                      },
+                      "live": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1"
+                        ]
+                      },
+                      "limit": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/index/agents?id=9903",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:11 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2luZGV4L2FnZW50cz9pZD05OTAzIiwiZGVzY3JpcHRpb24iOiJEaXJlY3Rvcnkgb2YgRVJDLTgwMDQgYWdlbnRzIG9uIENlbG8gd2l0aCB1bnBhaWQgeDQwMiBwcm9iZSByZXN1bHRzLiBGaWx0ZXJzOiB4NDAyPTEsIGxpdmU9MSwgdGFnLCBxLCBvd25lciwgb3JkZXIsIGxpbWl0LCBvZmZzZXQ7IG9yIGlkPTxhZ2VudElkPiBmb3Igb25lIGFnZW50LiIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIyMDAwMCIsImFzc2V0IjoiMHhjZWJBOTMwMGYyYjk0ODcxMGQyNjUzZEQ3QjA3ZjMzQThCMzIxMThDIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIyMDAwMCIsImFzc2V0IjoiMHg0ODA2NWZiQkUyNWY3MUM5MjgyZGRmNWUxY0Q2RDZBODg3NDgzRDVlIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJUZXRoZXIgVVNEIiwidmVyc2lvbiI6IjEifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIyMDAwMCIsImFzc2V0IjoiMHhEMmFiM0M5QTAyREJCQUIyMzZCZkVDNDVEMWQ3NTVERjQyNjdGNzcxIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJUZXRoZXIgQW1lcmljYSBVU0QiLCJ2ZXJzaW9uIjoiMSJ9fV0sImV4dGVuc2lvbnMiOnsiYmF6YWFyIjp7ImluZm8iOnsiaW5wdXQiOnsidHlwZSI6Imh0dHAiLCJxdWVyeVBhcmFtcyI6eyJ4NDAyIjoiMSIsImxpdmUiOiIxIiwibGltaXQiOiIxMCJ9LCJtZXRob2QiOiJHRVQifSwib3V0cHV0Ijp7InR5cGUiOiJqc29uIiwiZXhhbXBsZSI6eyJ0b3RhbCI6MSwiaXRlbXMiOlt7ImFnZW50SWQiOjk5MDMsIm5hbWUiOiJDaGFpbnN0YWNrIiwieDQwMlN0YXR1cyI6ImxpdmUifV19fX0sInNjaGVtYSI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6Imh0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIkdFVCJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsieDQwMiI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyIwIiwiMSJdfSwibGl2ZSI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyIwIiwiMSJdfSwibGltaXQiOnsidHlwZSI6InN0cmluZyJ9LCJpZCI6eyJ0eXBlIjoic3RyaW5nIn19fX0sInJlcXVpcmVkIjpbInR5cGUiLCJtZXRob2QiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwib3V0cHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJleGFtcGxlIjp7InR5cGUiOiJvYmplY3QifX0sInJlcXVpcmVkIjpbInR5cGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCJdfX19fQ==",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::qt7vb-1793348231644-7e83bc339256",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/index/agents?id=9903",
+        "description": "Directory of ERC-8004 agents on Celo with unpaid x402 probe results. Filters: x402=1, live=1, tag, q, owner, order, limit, offset; or id=<agentId> for one agent.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "20000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "x402": "1",
+                "live": "1",
+                "limit": "10"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "total": 1,
+                "items": [
+                  {
+                    "agentId": 9903,
+                    "name": "Chainstack",
+                    "x402Status": "live"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "x402": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1"
+                        ]
+                      },
+                      "live": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1"
+                        ]
+                      },
+                      "limit": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/index/report?days=2",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:12 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2luZGV4L3JlcG9ydD9kYXlzPTIiLCJkZXNjcmlwdGlvbiI6IkNlbG8geDQwMiBJbmRleDogbWVhc3VyZWQgZWNvbm9taWMgcmVwb3J0IG9mIHRoZSBDZWxvIHg0MDIgZWNvbm9teSAodm9sdW1lLCBwYXllcnMsIHNlbGxlcnMsIGNvbmNlbnRyYXRpb24sIGdhcywgcGF5bWVudC1jaXJjdWl0IHNoYXJlLCBpbmRlcGVuZGVudCBkZW1hbmQpLiBBZ2dyZWdhdGVzIG9ubHkuIE9wdGlvbmFsIGRheXM9MC4yNS4uMzAuIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjEwMDAwMCIsImFzc2V0IjoiMHhjZWJBOTMwMGYyYjk0ODcxMGQyNjUzZEQ3QjA3ZjMzQThCMzIxMThDIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIxMDAwMDAiLCJhc3NldCI6IjB4NDgwNjVmYkJFMjVmNzFDOTI4MmRkZjVlMWNENkQ2QTg4NzQ4M0Q1ZSIsInBheVRvIjoiMHhBMTM3Yjc4ODZGMTNCOTkwMzU2NEI3QjkyMzZkMTJhN0E3NzMyRTBmIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiVGV0aGVyIFVTRCIsInZlcnNpb24iOiIxIn19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQyMjIwIiwiYW1vdW50IjoiMTAwMDAwIiwiYXNzZXQiOiIweEQyYWIzQzlBMDJEQkJBQjIzNkJmRUM0NUQxZDc1NURGNDI2N0Y3NzEiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlRldGhlciBBbWVyaWNhIFVTRCIsInZlcnNpb24iOiIxIn19XSwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsInF1ZXJ5UGFyYW1zIjp7ImRheXMiOiIyIn0sIm1ldGhvZCI6IkdFVCJ9LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7InZlcnNpb24iOiIwLjEuMCIsInRvdGFscyI6eyJzZXR0bGVtZW50cyI6NzQ5MCwiZ212VXNkIjoyNjQ3Nn0sImNpcmN1aXQiOnsiZ212U2hhcmUiOjAuOTl9fX19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOiJodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJHRVQiXX0sInF1ZXJ5UGFyYW1zIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImRheXMiOnsidHlwZSI6InN0cmluZyIsInBhdHRlcm4iOiJeXFxkezEsMn0oXFwuXFxkezEsMn0pPyQifX19fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCJ9fSwicmVxdWlyZWQiOlsidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19fX19",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::qt7vb-1793348232413-986336acbc33",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/index/report?days=2",
+        "description": "Celo x402 Index: measured economic report of the Celo x402 economy (volume, payers, sellers, concentration, gas, payment-circuit share, independent demand). Aggregates only. Optional days=0.25..30.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "100000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "100000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "100000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "days": "2"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "version": "0.1.0",
+                "totals": {
+                  "settlements": 7490,
+                  "gmvUsd": 26476
+                },
+                "circuit": {
+                  "gmvShare": 0.99
+                }
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "days": {
+                        "type": "string",
+                        "pattern": "^\\d{1,2}(\\.\\d{1,2})?$"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/index/report?days=0.5",
+    "status": 402,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "no-store",
+      "content-length": "28",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:13 GMT",
+      "etag": "W/\"1c-sxEPA9hE4Il0NwxsRbJGqT1LFbQ\"",
+      "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hbm9uLnN0ZXJudGFsZXJhcHAueHl6L3YxL2luZGV4L3JlcG9ydD9kYXlzPTAuNSIsImRlc2NyaXB0aW9uIjoiQ2VsbyB4NDAyIEluZGV4OiBtZWFzdXJlZCBlY29ub21pYyByZXBvcnQgb2YgdGhlIENlbG8geDQwMiBlY29ub215ICh2b2x1bWUsIHBheWVycywgc2VsbGVycywgY29uY2VudHJhdGlvbiwgZ2FzLCBwYXltZW50LWNpcmN1aXQgc2hhcmUsIGluZGVwZW5kZW50IGRlbWFuZCkuIEFnZ3JlZ2F0ZXMgb25seS4gT3B0aW9uYWwgZGF5cz0wLjI1Li4zMC4iLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQyMjIwIiwiYW1vdW50IjoiMTAwMDAwIiwiYXNzZXQiOiIweGNlYkE5MzAwZjJiOTQ4NzEwZDI2NTNkRDdCMDdmMzNBOEIzMjExOEMiLCJwYXlUbyI6IjB4QTEzN2I3ODg2RjEzQjk5MDM1NjRCN0I5MjM2ZDEyYTdBNzczMkUwZiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0MjIyMCIsImFtb3VudCI6IjEwMDAwMCIsImFzc2V0IjoiMHg0ODA2NWZiQkUyNWY3MUM5MjgyZGRmNWUxY0Q2RDZBODg3NDgzRDVlIiwicGF5VG8iOiIweEExMzdiNzg4NkYxM0I5OTAzNTY0QjdCOTIzNmQxMmE3QTc3MzJFMGYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJUZXRoZXIgVVNEIiwidmVyc2lvbiI6IjEifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhbW91bnQiOiIxMDAwMDAiLCJhc3NldCI6IjB4RDJhYjNDOUEwMkRCQkFCMjM2QmZFQzQ1RDFkNzU1REY0MjY3Rjc3MSIsInBheVRvIjoiMHhBMTM3Yjc4ODZGMTNCOTkwMzU2NEI3QjkyMzZkMTJhN0E3NzMyRTBmIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiVGV0aGVyIEFtZXJpY2EgVVNEIiwidmVyc2lvbiI6IjEifX1dLCJleHRlbnNpb25zIjp7ImJhemFhciI6eyJpbmZvIjp7ImlucHV0Ijp7InR5cGUiOiJodHRwIiwicXVlcnlQYXJhbXMiOnsiZGF5cyI6IjIifSwibWV0aG9kIjoiR0VUIn0sIm91dHB1dCI6eyJ0eXBlIjoianNvbiIsImV4YW1wbGUiOnsidmVyc2lvbiI6IjAuMS4wIiwidG90YWxzIjp7InNldHRsZW1lbnRzIjo3NDkwLCJnbXZVc2QiOjI2NDc2fSwiY2lyY3VpdCI6eyJnbXZTaGFyZSI6MC45OX19fX0sInNjaGVtYSI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6Imh0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIkdFVCJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiZGF5cyI6eyJ0eXBlIjoic3RyaW5nIiwicGF0dGVybiI6Il5cXGR7MSwyfShcXC5cXGR7MSwyfSk/JCJ9fX19LCJyZXF1aXJlZCI6WyJ0eXBlIiwibWV0aG9kIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sIm91dHB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmcifSwiZXhhbXBsZSI6eyJ0eXBlIjoib2JqZWN0In19LCJyZXF1aXJlZCI6WyJ0eXBlIl19fSwicmVxdWlyZWQiOlsiaW5wdXQiXX19fX0=",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::rp8g5-1793348233167-05f4ea4abcc9",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"Payment required\"}",
+    "len": 28,
+    "payment_required_decoded": {
+      "x402Version": 2,
+      "error": "Payment required",
+      "resource": {
+        "url": "https://anon.sterntalerapp.xyz/v1/index/report?days=0.5",
+        "description": "Celo x402 Index: measured economic report of the Celo x402 economy (volume, payers, sellers, concentration, gas, payment-circuit share, independent demand). Aggregates only. Optional days=0.25..30.",
+        "mimeType": "application/json"
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "100000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "100000",
+          "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether USD",
+            "version": "1"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "100000",
+          "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+          "payTo": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Tether America USD",
+            "version": "1"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "queryParams": {
+                "days": "2"
+              },
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "version": "0.1.0",
+                "totals": {
+                  "settlements": 7490,
+                  "gmvUsd": 26476
+                },
+                "circuit": {
+                  "gmvShare": 0.99
+                }
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {
+                      "days": {
+                        "type": "string",
+                        "pattern": "^\\d{1,2}(\\.\\d{1,2})?$"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/index/report?days=99",
+    "status": 400,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "44",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:13 GMT",
+      "etag": "W/\"2c-hIHuFeBjUEdnQFFtIp5Lr8vcTGo\"",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::vjsln-1793348233741-337552cd13e1",
+      "connection": "close"
+    },
+    "body": "{\"error\":\"days must be between 0.25 and 30\"}",
+    "len": 44,
+    "payment_required_decoded": null
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/v1/pricing",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "148",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:14 GMT",
+      "etag": "W/\"94-ozxlZTK4Z6aW2Zwxef4KA1fSRcg\"",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::jlp8p-1793348234651-b14b729411c9",
+      "connection": "close"
+    },
+    "body": "{\"network\":\"eip155:42220\",\"currency\":\"USD\",\"tokens\":[\"USDC\",\"USDT\",\"USAT\"],\"prices\":{\"check\":0.05,\"lint\":0.03,\"indexReport\":0.1,\"indexAgents\":0.02}}",
+    "len": 148,
+    "payment_required_decoded": null
+  },
+  {
+    "url": "https://anon.sterntalerapp.xyz/health",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "29",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Fri, 30 Oct 2026 08:17:15 GMT",
+      "etag": "W/\"1d-FaNirFmo2E8yZWTnhcKpe+8s8Bo\"",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "cpt1::iad1::qt7vb-1793348235420-3a60520c6478",
+      "connection": "close"
+    },
+    "body": "{\"status\":\"ok\",\"mode\":\"paid\"}",
+    "len": 29,
+    "payment_required_decoded": null
+  },
+  {
+    "kind": "celoscan_balance",
+    "address": "0x388097B8047cDCAB7e2c7FE67fc42AdfAE1fe1ea",
+    "url": "https://api.celoscan.io/api?module=account&action=balance&address=0x388097B8047cDCAB7e2c7FE67fc42AdfAE1fe1ea&tag=latest",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "date": "Fri, 30 Oct 2026 08:17:16 GMT",
+      "content-type": "application/json; charset=utf-8",
+      "transfer-encoding": "chunked",
+      "connection": "close",
+      "cache-control": "private",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=04sdGxaZFUwESAYoes03ym%2BvWioJnApfbhXXU2iO6ssKrWC2Ut9mEVQkFAwXrtqpZrlKeoghyH7n%2BX9FRKGHawKai9vEq%2FwLjA1N1M0%2FzrxtlIhsFYlXRxU92pn6Khyriw%3D%3D\"}]}",
+      "vary": "Accept-Encoding",
+      "server": "cloudflare",
+      "svid": "celo1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-headers": "Content-Type",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "x-frame-options": "SAMEORIGIN",
+      "cf-cache-status": "DYNAMIC",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "cf-ray": "a528fb8e498c70ed-MRS"
+    },
+    "body": "{\"status\":\"0\",\"message\":\"NOTOK\",\"result\":\"You are using a deprecated V1 endpoint, switch to Etherscan API V2 using https://docs.etherscan.io/v2-migration\"}",
+    "len": 155
+  },
+  {
+    "kind": "celoscan_balance",
+    "address": "0xA137b7886F13B9903564B7B9236d12a7A7732E0f",
+    "url": "https://api.celoscan.io/api?module=account&action=balance&address=0xA137b7886F13B9903564B7B9236d12a7A7732E0f&tag=latest",
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "headers": {
+      "date": "Fri, 30 Oct 2026 08:17:18 GMT",
+      "content-type": "application/json; charset=utf-8",
+      "transfer-encoding": "chunked",
+      "connection": "close",
+      "cache-control": "private",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=NZ7uehHB3Se%2BDUAHTM47eyZRAEOb1H1jqcpS%2BDhH7YhcJ%2BvEQhfXCH9NGiFgJ1xmMsszqmh2xZSsNnZ6CdWmtu%2B%2B%2BdKGloaFyKipwYxVDgvaXIWK3oUveqKmW%2BTCIogEvw%3D%3D\"}]}",
+      "vary": "Accept-Encoding",
+      "server": "cloudflare",
+      "svid": "celo1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-headers": "Content-Type",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "x-frame-options": "SAMEORIGIN",
+      "cf-cache-status": "DYNAMIC",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "cf-ray": "a528fb96cf74e1d9-MRS"
+    },
+    "body": "{\"status\":\"0\",\"message\":\"NOTOK\",\"result\":\"You are using a deprecated V1 endpoint, switch to Etherscan API V2 using https://docs.etherscan.io/v2-migration\"}",
+    "len": 155
+  },
+  {
+    "kind": "ghdoc",
+    "path": "docs/hackathon.md",
+    "status": 200,
+    "preview": "# Hackathon: Agents on Open Rails\n\nEvent slug `agents-on-open-rails` (Loops House x Celo). Deadline: 2026-11-09 09:00 GMT.\nWinners announced 2026-11-13.\n\n## Rules we must meet\n- Celo mainnet only. Testnet does not count.\n- ERC-8021 attribution tag `celo_2cc7b29e484b` in every Celo mainnet transaction, from the first one.\n  x402 settlements: submit the `payTo` address instead (tags not supported there yet).\n  Anon revenue `payTo` (public, inbound only): `0xA137b7886F13B9903564B7B9236d12a7A7732E0f`.\n- ERC-8004 identity for the agent, registered from the agent wallet.\n- Public GitHub repo at enrollment and until judging.\n- Code written during the hackathon. Anything reused must be disclosed.\n- Relayer-paid gas does not count as our contribution; describe it.\n- Required field `agent-wallet`: the public address Anon sends from.\n  Anon agent wallet (public, EOA, Celo mainnet): `0x388097B8047cDCAB7e2c7FE67fc42AdfAE1fe1ea`. ERC-8004 agent id **9973** (registered 2026-10-18, both transactions tagged `celo_2cc7b29e484b`).\n\n## Tracks\n- **Build with buy**: verified paid calls from the tagged wallet, named user, demand created for consumed services.\n- **USA\u20ae with x402**: real USA\u20ae settlement via the Celo facilitator, a named independent counterparty, repeat payments, reason USA\u20ae fits.\n\n## Timeline\n| By | Goal |\n|---|---|\n| 19.10. | Repo scaffold, wallet, ERC-8004 registration |\n| 26.10. | Service built and tested, facilitator account |\n| 31.10. | Mainnet live, tagged, first independent customers |\n| 06.11. | Traction, audit report |\n| 09.11. | Submission |\n\n## Open questions\n- ~~Are two projects per person allowed?~~ Resolved: the owner confirmed multiple projects are approved (2026-10-15). Keep Anon fully separate from other entries: own Loops account, tag, wallet and ERC-8004 identity.\n- ~~Does the facilitator settle USA\u20ae for payers?~~ Resolved: yes, `GET /supported` on api.x402.celo.org lists USAT (EIP-3009).\n\n## Evidence log\n\n- **2026-10-18, first paid call through buy (Buil"
+  },
+  {
+    "kind": "ghdoc",
+    "path": "docs/architecture.md",
+    "status": 200,
+    "preview": "# Architecture: the Index, its two views, and Anon Deals\n\nAnon is built around one data core, the **Index**, with two views and one connected sub-project.\n\n```\n sources                    Index core                          views / products\n \u2500\u2500\u2500\u2500\u2500\u2500\u2500                    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500                          \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n settlements (SQD, RPC)  \u2192  ingest \u2192 store \u2192 compute   \u2192  Metrics report   (src/metrics)\n ERC-8004 registry       \u2192  (small windows, retries)   \u2192  Directory        (docs/directory.md)\n live endpoint probes    \u2192                              \u2192  Check / Lint     (src/check.ts, src/lint.ts)\n buy catalog (prices)    \u2192                              \u2192  Anon Deals       (docs/deals.md, src/deals)\n```\n\n## Why one core\n\nEverything x402 on Celo settles on chain, and 99.8% of EIP-3009 settlements in a 24h sample went through one\nfacilitator signer. Reading those settlements plus the agent registry and probing the declared endpoints\ngives a near-complete picture without asking anyone for data.\n\n## Ingest\n\n| Source | Used for | Reliability |\n|---|---|---|\n| SQD portal via `gateway.usebuy.ai/sqd` (free, rate limited) | settlement history, transfers, gas | rejects large queries with HTTP 529; use windows of about 2,500 blocks with retry and backoff |\n| Celo RPC (forno, or paid Chainstack through buy) | registry reads, receipts, fallback when SQD is overloaded | forno is free but rate limited |\n| Facilitator `/supported` | signer addresses, assets | open |\n| Live probes (`src/lint.ts`) | endpoint health, payTo, price | SSRF-guarded, unpaid, one request per origin |\n| buy `/v1/catalog` | capability prices and input schemas | free, public |\n\nA settlement is: an ERC-20 `Transfer` of USDC, USDT or USAT inside a transaction sent by a known facilitator\nsigner. About 19% of signer transactions contain none of the three tokens (probably other assets such as wFIAT via\nPermit2). They are counted as \"unclassified\" until analysed, not silently dropped.\n\n## Store and compute\n\n- Da"
+  },
+  {
+    "kind": "ghdoc",
+    "path": "docs/metrics.md",
+    "status": 200,
+    "preview": "# Metrics (version 0.1.0)\n\nDefinitions live in `src/metrics/definitions.ts` and are the single source of truth. Every number carries a status:\n**measured** (read from chain), **estimated** (model on top of measured data), **unavailable** (not visible on chain).\n\n| Metric | Status | Definition |\n|---|---|---|\n| Gross volume (GMV) | measured | Sum of face values of EIP-3009 settlements to payTo addresses, stablecoins at 1 USD |\n| Settlements | measured | Count of settlements sent by a known facilitator signer |\n| Active payers | measured | Distinct payer addresses (pseudonymous; one person can use several) |\n| Active sellers (payTo) | measured | Distinct payTo addresses; a gateway counts once however many shops sit behind it |\n| Average and median ticket | measured | GMV / settlements; median of single values |\n| Concentration | measured | Top-5 payTo share of settlements and GMV; Herfindahl index (0 to 10,000) over GMV per payTo |\n| Payment circuit share | measured | Flows whose payer and payTo sit in the same strongly connected group of at least two addresses, plus self-payments |\n| Excluding circuit | measured | All metrics recomputed without circuit flows; closest proxy for independent demand |\n| Repeat payer rate | measured | Share of (payer, payTo) pairs with at least two settlements in the window |\n| Facilitator share | measured | Share of settlements per facilitator signer |\n| Settlement gas cost | measured | gasUsed x effective gas price, in CELO; in USD when a CELO price is supplied |\n| Processing cost to the seller | estimated | Gas at cost plus the facilitator fee (default 0.3%), per the Celo facilitator's published pricing |\n| Revenue per shop behind a shared payTo | estimated | Inferred from price points only; exact only for unique prices |\n| Profit / margin | unavailable | Cost of goods is not visible on chain; only revenue minus processing cost is reported |\n\n## Payment circuit: method\n\nBuild the directed graph payer -> payTo over the window and find s"
+  },
+  {
+    "kind": "ghdoc",
+    "path": "docs/directory.md",
+    "status": 200,
+    "preview": "# Directory\n\nA searchable, regularly refreshed list of agents and x402 services on Celo with evidence-based trust signals.\n\n## Entry (planned schema)\n\n```ts\ninterface DirectoryEntry {\n  agentId: string;                 // ERC-8004 id on Celo\n  owner: string; wallet?: string;\n  name?: string; description?: string; image?: string;\n  services: { name: string; endpoint: string; version?: string }[];\n  x402Support?: boolean; active?: boolean;\n  registrationCoherent: boolean;   // file points back at this id and registry (src/identity.ts)\n  firstSeenBlock: number; lastSeenAt: string;\n  probes: { url: string; status?: number; pass: boolean; errors: string[]; payTo?: string[]; assets?: string[];\n            checkedAt: string; uptime7d?: number }[];\n  reputation: { clients: number; count: number; average?: number };\n  visa?: { tier: number };         // low weight, unknown is not penalised\n  walletTxCount?: number;\n  tags: string[];                  // rule-based capability tags first, model-assisted later\n  trust: { verdict: \"ok\" | \"caution\" | \"avoid\"; score: number; reasons: string[] };\n}\n```\n\nThe trust fields reuse `checkAgent` (`src/check.ts`). A verdict is evidence, not a guarantee.\n\n## Refresh\n\n- New registry ids: incremental scan from the last seen id; batched reads through buy/Chainstack or forno.\n- Registration files: `data:` URIs inline; `https`/`ipfs` fetched through the SSRF-guarded fetcher with size and time limits.\n- Probes: only for entries that declare x402 or look paid (`x402`, `premium`, `paid`); one unpaid request each; redirects are reported, not followed.\n- Classification: registration text is untrusted input. Rule-based tags first; any model step gets the text as data only,\n  no tools, JSON-schema output validated in code.\n\n## Queries (planned)\n\n- `GET /v1/agents?x402=true&tag=&min_trust=&asset=USAT` returns a page of entries.\n- `GET /v1/agents/{agentId}` returns one entry with evidence.\n- Existing `check` and `lint` become views over the same data.\n\n##"
+  },
+  {
+    "kind": "ghdoc",
+    "path": "docs/crawler.md",
+    "status": 200,
+    "preview": "# Directory crawler\n\nBuilds the Celo agent directory (`docs/directory.md`) from the ERC-8004 Identity Registry. Code: `src/directory/`, CLI: `directory`, Worker: second cron.\n\n## Pipeline\n\n1. **Registry scan** (`runRegistryCycle`): `Registered` and `URIUpdated` events from SQD, from block 58,476,306 to the finalized head.\n   Same resumable scan core as the settlement indexer (`src/indexer/scan.ts`): cursor in the same transaction, overload retried unchanged, window shrinks only for size errors.\n   `data:` URIs are parsed on the spot; `https`/`ipfs` URIs are queued.\n2. **Registration files** (`processPending`): queued files are fetched (8 s timeout, 64 KB cap, safe-URL checks). Failures retry after 2 h, 4 h, then the agent is marked `unreadable` (404/410 and unparsable files immediately).\n3. **Probes** (`runProbes`): every https endpoint that declares x402 or looks like a paid route gets one unpaid request through the linter. Passing endpoints are re-checked every 6 h, failing ones back off exponentially up to 7 days. Stored: HTTP status, error codes, `payTo`, accepted assets, pass rate. Nothing is ever paid.\n\nAn agent's x402 status is one of `live`, `declared_failing`, `declared_unverified`, `declared_no_endpoint`, `none`, `inactive`, `unreadable`.\nThe registry is open, so every entry carries `ownerAgents` (how many agents the same owner registered) and the stats report a bulk-owner share.\n\n## Local run\n\n```sh\nnpm run cli -- directory crawl --db anon-index.sqlite          # scan, fetch, probe until caught up\nnpm run cli -- directory import-events --file events.jsonl     # offline import of raw registry events\nnpm run cli -- directory stats|list|show 9903 --db anon-index.sqlite\nnpm run cli -- directory dump --db anon-index.sqlite --out anon-directory-dump.sql\n```\n\n## Worker\n\nSecond cron `2-59/10 * * * *` (`DIRECTORY_CRON` in `worker/index.ts`, must match `wrangler.toml`), Free-plan budgets: 3 windows, 6 requests, 25 statements, 6 file fetches, 6 probes per run.\nReads"
+  },
+  {
+    "kind": "ghdoc",
+    "path": "docs/indexer.md",
+    "status": 200,
+    "preview": "# Indexer\n\nReads x402 settlements on Celo into a SQL database (Cloudflare D1 in production, a SQLite file locally) and turns them\ninto the metrics report. Core in `src/indexer`, Worker entry in `worker/index.ts`, schema in `migrations/`.\n\n```\nSQD portal \u2500\u2500\u25ba window(from,to) \u2500\u2500\u25ba parse \u2500\u2500\u25ba INSERT OR IGNORE + cursor (one transaction) \u2500\u2500\u25ba buildReport \u2500\u2500\u25ba computeMetrics\n```\n\n## What it stores\n\n| Table | Content |\n|---|---|\n| `settlements` | one row per EIP-3009 transfer of USDC, USDT or USAT sent by a known facilitator signer (`tx_hash, log_index` is the key) |\n| `unclassified_txs` | signer transactions without such a transfer (other assets, approvals, failures), so coverage is measurable |\n| `cursor` | last fully processed block per source, moved in the same transaction as the rows it covers |\n| `runs` | one row per cycle: window count, rows, status, error |\n\n## Correctness rules\n\n- **Idempotent.** Rows use `INSERT OR IGNORE`; running a range twice changes nothing.\n- **Atomic.** A window's rows and the cursor update are one batch; a failure rolls back both.\n- **No skipped blocks.** SQD always returns the first and last block header of the requested range. If the last header is\n  below the requested end, the response was cut short and the next request starts right after the last covered block.\n- **Gas** is attached to the first transfer of a transaction only, so it is not counted twice.\n- **Coverage is explicit.** About 19% of signer transactions have no tracked-token transfer; they are counted in\n  `meta.unclassifiedTxs` of every report.\n\n## What the live source taught us\n\n- SQD returns `HTTP 529 overloaded` **at random, independent of window size** (a 250-block window failed while a 2,500-block\n  window succeeded). The indexer therefore retries the **same window** with exponential backoff. It shrinks the window only for\n  timeouts and server errors.\n- One day of Celo (86,400 blocks) took about 2.5 minutes with 30 retries; a follow-up run fetched only the new blocks in u"
+  }
+]

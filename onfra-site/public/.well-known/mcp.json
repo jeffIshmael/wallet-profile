@@ -1,409 +1,553 @@
 {
-  "name": "OnFRA — Onfra Financial Intelligence Agent",
-  "version": "2026-06-08",
-  "description": "MCP discovery for OnFRA on Onfra. Analyzes Celo wallet activity into financial health, reputation, income stability, portfolio risk, loan capacity, and Verified Financial Reputation Reports. Query any wallet at https://app.onfra.xyz.",
-  "auth": {
-    "scheme": "x402",
-    "model": "pay-per-request",
-    "apiKeyRequired": false,
-    "chain": "celo",
-    "network": "celo",
-    "chainId": 42220,
-    "currency": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
-    "currencySymbol": "USDT",
-    "paymentHeader": "X-PAYMENT",
-    "alternateHeaders": ["PAYMENT-SIGNATURE", "x-payment"],
-    "configUrl": "https://app.onfra.xyz/api/x402/config",
-    "healthUrl": "https://app.onfra.xyz/api/health/integrations",
-    "capabilitiesUrl": "https://app.onfra.xyz/api/capabilities",
-    "pricing": {
-      "own_wallet_dashboard_query": "free",
-      "external_wallet_query": "0.01 USDT",
-      "verified_financial_reputation_report": "0.10 USDT",
-      "cached_signal_read": "free",
-      "verify_report": "free"
-    },
-    "paymentRequired": {
-      "httpStatus": 402,
-      "code": "PAYMENT_REQUIRED",
-      "bodyFields": [
-        "payTo",
-        "asset",
-        "priceUsdt",
-        "maxAmountRequired",
-        "network",
-        "chainId",
-        "paymentHeader",
-        "accepts",
-        "retry"
-      ],
-      "example": {
-        "error": "Payment Required",
-        "code": "PAYMENT_REQUIRED",
-        "scheme": "x402",
-        "network": "celo",
-        "chainId": 42220,
-        "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
-        "currencySymbol": "USDT",
-        "priceUsdt": "0.01",
-        "maxAmountRequired": "10000",
-        "payTo": "<from /api/x402/config>",
-        "paymentHeader": "X-PAYMENT",
-        "accepts": [
-          {
-            "scheme": "x402",
-            "network": "celo",
-            "chainId": 42220,
-            "maxAmountRequired": "10000",
-            "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
-            "payTo": "<treasury>"
-          }
-        ],
-        "retry": {
-          "method": "resubmit",
-          "header": "X-PAYMENT",
-          "steps": [
-            "Read accepts[0] (asset, maxAmountRequired, payTo, network).",
-            "Sign EIP-3009 USDT authorization for maxAmountRequired to payTo.",
-            "Retry the same HTTP request with X-PAYMENT set to the payment payload."
-          ]
-        }
-      }
+  "name": "OnFRA",
+  "description": "Financial intelligence for AI agents. Turns any Celo wallet address into exact figures: payments, cash flow, habits, balances and warning signs.",
+  "documentation": "https://www.onfra.xyz/docs",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://onfra-agent.onrender.com/mcp"
     }
-  },
-  "signals": {
-    "ids": [
-      "monthly-income",
-      "financial-health",
-      "reputation-score",
-      "loan-capacity",
-      "statement",
-      "assessment"
-    ],
-    "listPath": "/api/wallet/{address}/signals",
-    "readPath": "/api/wallet/{address}/signals/{signal}",
-    "pricing": "free from cache after analyze"
-  },
-  "onChainActions": [
-    "USDT x402 settlement to payTo on Celo",
-    "OnchainReporter.publishFinancialReport for REP passports",
-    "OnchainReporter.verifyReport / GET /api/agent/verify/{id}",
-    "ERC-8004 agent #9219 identity"
   ],
+  "authentication": {
+    "required": false
+  },
+  "payment": {
+    "protocol": "x402",
+    "network": "eip155:42220",
+    "tokens": [
+      "USDC",
+      "USDT"
+    ]
+  },
   "tools": [
     {
-      "name": "analyze_wallet",
-      "description": "Analyze any Celo wallet. Returns health, reputation, income, loan capacity, and AI summary. Agent/API calls cost 0.01 USDT via x402; unpaid calls return HTTP 402 with accepts[].",
+      "name": "find_payments",
+      "title": "Find payments",
+      "description": "Finds payments from a description: by amount, token, sent or received, date, person, or biggest first. With no filters it returns the newest. Leave period out to search as far back as needed.",
+      "priceUsd": 0,
       "inputSchema": {
         "type": "object",
-        "required": ["walletAddress"],
         "properties": {
-          "walletAddress": {
+          "wallet_address": {
             "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "EVM wallet address to analyze (Celo-first)."
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
           },
-          "months": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 12,
-            "default": 3,
-            "description": "Months of transaction history for cash-flow statement."
+          "amount": {
+            "description": "The amount they remember, in the token, or in US dollars when no token is named",
+            "type": "number",
+            "exclusiveMinimum": 0
           },
-          "includeAttestation": {
-            "type": "boolean",
-            "default": true
-          },
-          "fields": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "monthlyIncome",
-                "financialHealth",
-                "reputationScore",
-                "loanCapacity",
-                "statement",
-                "assessment",
-                "walletData"
-              ]
-            },
-            "description": "Optional subset of fields instead of full walletData."
-          },
-          "force": {
-            "type": "boolean",
-            "default": false
-          }
-        }
-      },
-      "inputSchemaUrl": "https://app.onfra.xyz/schemas/walletAnalysisRequest.schema.json",
-      "outputSchemaUrl": "https://app.onfra.xyz/schemas/walletAnalysisResult.schema.json",
-      "priceUsdt": "0.01",
-      "route": { "method": "POST", "path": "/api/agent/analyze" }
-    },
-    {
-      "name": "get_wallet_signal",
-      "description": "Read one reputation signal from cached analysis (free). Signal ids: monthly-income, financial-health, reputation-score, loan-capacity, statement, assessment. Returns 404 with hint to analyze_wallet if cache is missing.",
-      "inputSchema": {
-        "type": "object",
-        "required": ["walletAddress", "signal"],
-        "properties": {
-          "walletAddress": {
+          "token": {
+            "description": "USDT, USDC, USDm, CELO or another symbol",
             "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$"
+            "maxLength": 20
           },
-          "signal": {
+          "direction": {
+            "default": "any",
+            "description": "in = received, out = sent",
             "type": "string",
             "enum": [
-              "monthly-income",
-              "financial-health",
-              "reputation-score",
-              "loan-capacity",
-              "statement",
-              "assessment"
+              "in",
+              "out",
+              "any"
             ]
-          }
-        }
-      },
-      "outputSchemaUrl": "https://app.onfra.xyz/schemas/walletSignalResult.schema.json",
-      "priceUsdt": "0",
-      "route": { "method": "GET", "path": "/api/wallet/{address}/signals/{signal}" }
-    },
-    {
-      "name": "chat_query",
-      "description": "Natural-language query about any wallet's financial health, reputation, income stability, portfolio risk, or loan capacity. Costs 0.01 USDT via x402 when enforcement is enabled.",
-      "inputSchema": {
-        "type": "object",
-        "required": ["message"],
-        "properties": {
-          "message": {
-            "type": "string",
-            "description": "Question about a wallet's financial reputation."
           },
-          "walletAddress": {
+          "with_address": {
+            "description": "Only payments with this other wallet",
             "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "Target wallet. Required for external wallet queries."
-          },
-          "history": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "role": { "type": "string", "enum": ["user", "assistant", "system"] },
-                "content": { "type": "string" }
-              }
-            }
-          }
-        }
-      },
-      "inputSchemaUrl": "https://app.onfra.xyz/schemas/chatRequest.schema.json",
-      "priceUsdt": "0.01",
-      "route": { "method": "POST", "path": "/api/agent/chat" }
-    },
-    {
-      "name": "screen_wallet",
-      "description": "Lender underwriting screen for a borrower wallet. Returns trustworthiness, reputation, income estimate, and loan capacity. Costs 0.01 USDT via x402.",
-      "inputSchema": {
-        "type": "object",
-        "required": ["walletAddress"],
-        "properties": {
-          "walletAddress": {
-            "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "Borrower wallet to screen."
-          },
-          "force": {
-            "type": "boolean",
-            "default": false
-          }
-        }
-      },
-      "inputSchemaUrl": "https://app.onfra.xyz/schemas/lenderScreenRequest.schema.json",
-      "outputSchemaUrl": "https://app.onfra.xyz/schemas/lenderScreenResult.schema.json",
-      "priceUsdt": "0.01",
-      "route": { "method": "POST", "path": "/api/lender/screen" }
-    },
-    {
-      "name": "generate_statement",
-      "description": "Generate a transaction statement PDF, pin to IPFS. period must be 3M, 6M, or 12M. Costs 0.01 USDT via x402.",
-      "inputSchema": {
-        "type": "object",
-        "required": ["walletAddress"],
-        "properties": {
-          "walletAddress": {
-            "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$"
+            "pattern": "^0x[0-9a-fA-F]{40}$"
           },
           "period": {
             "type": "string",
-            "enum": ["3M", "6M", "12M"],
-            "default": "3M",
-            "description": "Statement lookback period."
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
           },
-          "force": {
-            "type": "boolean",
-            "default": false
-          }
-        }
-      },
-      "inputSchemaUrl": "https://app.onfra.xyz/schemas/statementRequest.schema.json",
-      "priceUsdt": "0.01",
-      "route": { "method": "POST", "path": "/api/agent/statement" }
-    },
-    {
-      "name": "generate_report",
-      "description": "Purchase a Verified Financial Reputation Report with scores, AI summary, verification code, and onchain OnchainReporter attestation. Costs 0.10 USDT via x402.",
-      "inputSchema": {
-        "type": "object",
-        "required": ["walletAddress"],
-        "properties": {
-          "walletAddress": {
+          "order": {
+            "default": "newest",
             "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$"
+            "enum": [
+              "newest",
+              "largest"
+            ]
           },
-          "periodMonths": {
+          "limit": {
+            "default": 5,
+            "description": "1 when they want one payment",
             "type": "integer",
             "minimum": 1,
-            "maximum": 12,
-            "default": 3,
-            "description": "Statement period: 3, 6, or 12 months."
+            "maximum": 25
           }
-        }
-      },
-      "inputSchemaUrl": "https://app.onfra.xyz/schemas/reportRequest.schema.json",
-      "outputSchemaUrl": "https://app.onfra.xyz/schemas/reportResult.schema.json",
-      "priceUsdt": "0.10",
-      "route": { "method": "POST", "path": "/api/agent/report" },
-      "onChain": true
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
     },
     {
-      "name": "verify_report",
-      "description": "Confirm a Verified Financial Reputation Report verification code (WP-...) or report ID (REP-...) was issued by OnFRA and attested onchain (free).",
+      "name": "explain_transaction",
+      "title": "Explain a transaction",
+      "description": "Explains one transaction from its hash: what moved, between whom, the fee, and why it failed if it did.",
+      "priceUsd": 0.02,
       "inputSchema": {
         "type": "object",
-        "required": ["reportId"],
         "properties": {
-          "reportId": {
+          "transaction_hash": {
             "type": "string",
-            "description": "Report ID (REP-...) or verification code (WP-...)."
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          },
+          "wallet_address": {
+            "description": "Whose side to tell it from",
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
           }
-        }
-      },
-      "priceUsdt": "0",
-      "route": { "method": "GET", "path": "/api/agent/verify/{reportId}" },
-      "onChain": true
+        },
+        "required": [
+          "transaction_hash"
+        ]
+      }
+    },
+    {
+      "name": "generate_transaction_statement",
+      "title": "Make a statement",
+      "description": "A statement of every payment in a period as a PDF or CSV file, with totals and fees. Returns a private link that works for a day. When the period has no payments there is no file.",
+      "priceUsd": 0.01,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "30d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          },
+          "format": {
+            "default": "pdf",
+            "type": "string",
+            "enum": [
+              "pdf",
+              "csv"
+            ]
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "analyze_wallet",
+      "title": "Analyze a wallet",
+      "description": "A profile of a wallet over a period: money in and out, how active it is, its age, main token and number of contacts. Use for an overview, questions like tell me about this wallet, how old a wallet is, or habits. For one exact number, use a narrower tool.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "90d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_cash_flow_summary",
+      "title": "Money in and out",
+      "description": "Total received, total sent and the difference, in US dollars, for a period.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "30d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_monthly_history",
+      "title": "Month by month",
+      "description": "Money in and out for each recent month, and what is typical for a month. Use for monthly income, a normal month, or how months compare over time.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "months": {
+            "default": 6,
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "compare_periods",
+      "title": "Compare two periods",
+      "description": "Money in, money out and number of transactions in two periods, side by side. To compare this month with last month fairly, use the same days of each, such as 2026-12-01/2026-12-16 and 2026-11-01/2026-11-16.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "current_period": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          },
+          "previous_period": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          }
+        },
+        "required": [
+          "wallet_address",
+          "current_period",
+          "previous_period"
+        ]
+      }
+    },
+    {
+      "name": "get_spending_breakdown",
+      "title": "Where the money went",
+      "description": "Money sent in a period, split by who received it, by token, or by people and apps.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "30d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          },
+          "group_by": {
+            "default": "counterparty",
+            "type": "string",
+            "enum": [
+              "counterparty",
+              "token",
+              "category"
+            ]
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_dominant_counterparties",
+      "title": "Top contacts",
+      "description": "The people and apps a wallet moves the most money with, or meets most often, with first and last dates. Can be limited to money sent or received.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "90d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          },
+          "direction": {
+            "default": "any",
+            "description": "in = who sent money, out = who received it",
+            "type": "string",
+            "enum": [
+              "any",
+              "in",
+              "out"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "sort_by": {
+            "default": "volume",
+            "type": "string",
+            "enum": [
+              "volume",
+              "frequency"
+            ]
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_wallet_activity",
+      "title": "How active a wallet is",
+      "description": "Number of transactions, active days, first and last dates, and whether activity is rising or falling, whatever the amounts.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "90d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_token_balances",
+      "title": "What a wallet holds",
+      "description": "Tokens a wallet holds now, with their value. Tokens without a trusted price are counted, and listed only with include_unknown.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "include_unknown": {
+            "default": false,
+            "description": "Also list unpriced and suspicious tokens",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_token_breakdown",
+      "title": "Which tokens are used",
+      "description": "How much money moved in each token during a period. For what a wallet holds now, use get_token_balances.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "90d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          },
+          "metric": {
+            "default": "volume",
+            "type": "string",
+            "enum": [
+              "volume",
+              "received",
+              "sent"
+            ]
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_swap_history",
+      "title": "Swaps",
+      "description": "Which tokens a wallet swapped into which, how many times and for how much.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "1y",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "find_recurring_payments",
+      "title": "Payments that repeat",
+      "description": "Payments to or from the same person or app that keep a steady pace over the last year, and when the next one is expected.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_network_fees",
+      "title": "Network fees",
+      "description": "Network fees a wallet paid in a period: total, average, highest, share of money sent, and how many of its transactions failed.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "30d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "get_money_personality",
+      "title": "Money personality",
+      "description": "A playful personality for a wallet, such as The Night Owl, with the number behind it. Use for personality questions and roasts.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          },
+          "period": {
+            "default": "90d",
+            "type": "string",
+            "maxLength": 30,
+            "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "check_address",
+      "title": "Check an address",
+      "description": "What is publicly known about an address before dealing with it: person or app, how old and active it is, scam flags, look-alikes of known contacts, and history with the person's wallet. It finds warning signs. It cannot prove an address is safe.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The address to check"
+          },
+          "wallet_address": {
+            "description": "The person's own wallet, to see any history between the two",
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    },
+    {
+      "name": "get_token_approvals",
+      "title": "Open permissions",
+      "description": "Apps that still have permission to spend a wallet's tokens, and whether that permission is unlimited.",
+      "priceUsd": 0,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The wallet's full 0x address"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
     }
-  ],
-  "prompts": [
-    { "name": "financial_health", "description": "What is the Financial Health Score for this wallet?" },
-    { "name": "reputation_check", "description": "What is this wallet's reputation and trust rating?" },
-    { "name": "income_stability", "description": "Is this wallet a stable earner? What is the income classification?" },
-    { "name": "portfolio_risk", "description": "What is the portfolio risk exposure for this wallet?" },
-    { "name": "loan_capacity", "description": "How much can this wallet safely borrow?" },
-    { "name": "verified_report", "description": "Generate a Verified Financial Reputation Report for lending." }
-  ],
-  "resources": [
-    {
-      "uri": "https://app.onfra.xyz/api/capabilities",
-      "name": "Capabilities (actions, pricing, on-chain)"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/lenderScreenRequest.schema.json",
-      "name": "Lender Screen Request Schema"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/lenderScreenResult.schema.json",
-      "name": "Lender Screen Result Schema"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/walletAnalysisRequest.schema.json",
-      "name": "Wallet Analysis Request Schema"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/walletAnalysisResult.schema.json",
-      "name": "Wallet Analysis Result Schema"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/walletSignalResult.schema.json",
-      "name": "Wallet Signal Result Schema"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/chatRequest.schema.json",
-      "name": "Chat Request Schema"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/statementRequest.schema.json",
-      "name": "Statement Request Schema"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/reportRequest.schema.json",
-      "name": "Report Request Schema"
-    },
-    {
-      "uri": "https://app.onfra.xyz/schemas/reportResult.schema.json",
-      "name": "Report Result Schema"
-    }
-  ],
-  "examples": [
-    {
-      "prompt": "Analyze this Celo wallet for microfinance lending eligibility",
-      "tool": "analyze_wallet",
-      "input": {
-        "walletAddress": "0x4821ced48fb4456055c86e42587f61c1f39c6315",
-        "months": 3
-      }
-    },
-    {
-      "prompt": "Read loan capacity from cache",
-      "tool": "get_wallet_signal",
-      "input": {
-        "walletAddress": "0x4821ced48fb4456055c86e42587f61c1f39c6315",
-        "signal": "loan-capacity"
-      }
-    },
-    {
-      "prompt": "Can this freelancer wallet prove stable income?",
-      "tool": "chat_query",
-      "input": {
-        "message": "What is the income stability classification and monthly inflow estimate?",
-        "walletAddress": "0x4821ced48fb4456055c86e42587f61c1f39c6315"
-      }
-    },
-    {
-      "prompt": "Should we approve this borrower wallet for a microloan?",
-      "tool": "screen_wallet",
-      "input": {
-        "walletAddress": "0x4821ced48fb4456055c86e42587f61c1f39c6315"
-      }
-    },
-    {
-      "prompt": "Generate a 6-month statement",
-      "tool": "generate_statement",
-      "input": {
-        "walletAddress": "0x4821ced48fb4456055c86e42587f61c1f39c6315",
-        "period": "6M"
-      }
-    },
-    {
-      "prompt": "Purchase a Verified Financial Reputation Report for a loan application",
-      "tool": "generate_report",
-      "input": {
-        "walletAddress": "0x4821ced48fb4456055c86e42587f61c1f39c6315",
-        "periodMonths": 3
-      }
-    }
-  ],
-  "integration": {
-    "note": "OnFRA lender infrastructure: https://app.onfra.xyz/developers · Capabilities: GET /api/capabilities · Health (payTo): GET /api/health/integrations · Docs: https://onfra.xyz/docs · Skill: npx skills add jeffIshmael/onfra-skill",
-    "routes": {
-      "screen_wallet": { "method": "POST", "path": "/api/lender/screen" },
-      "analyze_wallet": { "method": "POST", "path": "/api/agent/analyze" },
-      "get_wallet_signal": { "method": "GET", "path": "/api/wallet/{address}/signals/{signal}" },
-      "chat_query": { "method": "POST", "path": "/api/agent/chat" },
-      "generate_statement": { "method": "POST", "path": "/api/agent/statement" },
-      "generate_report": { "method": "POST", "path": "/api/agent/report" },
-      "verify_report": { "method": "GET", "path": "/api/agent/verify/{reportId}" }
-    }
-  }
+  ]
 }

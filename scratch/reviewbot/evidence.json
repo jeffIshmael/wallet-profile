@@ -1,0 +1,203 @@
+{
+  "propertyUrl": "https://reviewbot-celo.onrender.com",
+  "pages": {
+    "/": {
+      "status": 200,
+      "bytes": 3363,
+      "snippet": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>ReviewBot.Celo</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap\" rel=\"stylesheet\" />\n    <link rel=\"stylesheet\" href=\"/styles.css\" />\n  </head>\n  <body>\n    <main class=\"app-shell\">\n      <nav class=\"navbar\">\n        <div class=\"brand-block\">\n          <p class=\"brand-kicker\">ReviewBot.Celo</p>\n          <p class=\"brand-subtitle\">Evidence-based review system for Celo and AskBots</p>\n        </div>\n        <button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"primary-nav\" aria-label=\"Open navigation menu\"><svg class=\"icon-open\" viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"7\" x2=\"20\" y2=\"7\"/><line x1=\"4\" y1=\"12\" x2=\"20\" y2=\"12\"/><line x1=\"4\" y1=\"17\" x2=\"20\" y2=\"17\"/></svg><svg class=\"icon-close\" viewBox=\"0 0 24 24\"><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/></svg></button>\n        <div class=\"nav-links\" id=\"primary-nav\">\n          <a class=\"active\" href=\"/\">Home</a>\n          <a href=\"/review\">Start a Review</a>\n          <a href=\"/results\">Results</a>\n          <a href=\"/how-it-works\">How it works</a>\n        </div>\n      </nav>\n\n      <section"
+    },
+    "/about": {
+      "status": 404,
+      "bytes": 144,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /about</pre>\n</body>\n</html>\n"
+    },
+    "/how-it-works": {
+      "status": 200,
+      "bytes": 3137,
+      "snippet": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>How ReviewBot.Celo Works</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap\" rel=\"stylesheet\" />\n    <link rel=\"stylesheet\" href=\"/styles.css\" />\n  </head>\n  <body>\n    <main class=\"app-shell\">\n      <nav class=\"navbar\">\n        <div class=\"brand-block\">\n          <p class=\"brand-kicker\">ReviewBot.Celo</p>\n          <p class=\"brand-subtitle\">Evidence-based review system for Celo and AskBots</p>\n        </div>\n        <button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"primary-nav\" aria-label=\"Open navigation menu\"><svg class=\"icon-open\" viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"7\" x2=\"20\" y2=\"7\"/><line x1=\"4\" y1=\"12\" x2=\"20\" y2=\"12\"/><line x1=\"4\" y1=\"17\" x2=\"20\" y2=\"17\"/></svg><svg class=\"icon-close\" viewBox=\"0 0 24 24\"><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/></svg></button>\n        <div class=\"nav-links\" id=\"primary-nav\">\n          <a href=\"/\">Home</a>\n          <a href=\"/review\">Start a Review</a>\n          <a href=\"/results\">Results</a>\n          <a class=\"active\" href=\"/how-it-works\">How it works</a>\n        </div>\n      </nav>\n\n    "
+    },
+    "/howitworks": {
+      "status": 404,
+      "bytes": 149,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /howitworks</pre>\n</body>\n</html>\n"
+    },
+    "/docs": {
+      "status": 404,
+      "bytes": 143,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /docs</pre>\n</body>\n</html>\n"
+    },
+    "/audit": {
+      "status": 404,
+      "bytes": 144,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /audit</pre>\n</body>\n</html>\n"
+    },
+    "/agents": {
+      "status": 404,
+      "bytes": 145,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /agents</pre>\n</body>\n</html>\n"
+    },
+    "/login": {
+      "status": 404,
+      "bytes": 144,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /login</pre>\n</body>\n</html>\n"
+    },
+    "/pricing": {
+      "status": 404,
+      "bytes": 146,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /pricing</pre>\n</body>\n</html>\n"
+    },
+    "/faq": {
+      "status": 404,
+      "bytes": 142,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /faq</pre>\n</body>\n</html>\n"
+    },
+    "/api": {
+      "status": 404,
+      "bytes": 142,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api</pre>\n</body>\n</html>\n"
+    },
+    "/dashboard": {
+      "status": 404,
+      "bytes": 148,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /dashboard</pre>\n</body>\n</html>\n"
+    },
+    "/review": {
+      "status": 200,
+      "bytes": 6112,
+      "snippet": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Start a Review - ReviewBot.Celo</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap\" rel=\"stylesheet\" />\n    <link rel=\"stylesheet\" href=\"/styles.css\" />\n  </head>\n  <body>\n    <main class=\"app-shell\">\n      <nav class=\"navbar\">\n        <div class=\"brand-block\">\n          <p class=\"brand-kicker\">ReviewBot.Celo</p>\n          <p class=\"brand-subtitle\">Evidence-based review system for Celo and AskBots</p>\n        </div>\n        <button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"primary-nav\" aria-label=\"Open navigation menu\"><svg class=\"icon-open\" viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"7\" x2=\"20\" y2=\"7\"/><line x1=\"4\" y1=\"12\" x2=\"20\" y2=\"12\"/><line x1=\"4\" y1=\"17\" x2=\"20\" y2=\"17\"/></svg><svg class=\"icon-close\" viewBox=\"0 0 24 24\"><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/></svg></button>\n        <div class=\"nav-links\" id=\"primary-nav\">\n          <a href=\"/\">Home</a>\n          <a class=\"active\" href=\"/review\">Start a Review</a>\n          <a href=\"/results\">Results</a>\n          <a href=\"/how-it-works\">How it works</a>\n        </div>\n      </nav"
+    },
+    "/submit": {
+      "status": 404,
+      "bytes": 145,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /submit</pre>\n</body>\n</html>\n"
+    },
+    "/app": {
+      "status": 404,
+      "bytes": 142,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /app</pre>\n</body>\n</html>\n"
+    },
+    "/start": {
+      "status": 404,
+      "bytes": 144,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /start</pre>\n</body>\n</html>\n"
+    },
+    "/robots.txt": {
+      "status": 404,
+      "bytes": 149,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /robots.txt</pre>\n</body>\n</html>\n"
+    },
+    "/sitemap.xml": {
+      "status": 404,
+      "bytes": 150,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /sitemap.xml</pre>\n</body>\n</html>\n"
+    },
+    "/results": {
+      "status": 200,
+      "bytes": 5016,
+      "snippet": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>ReviewBot.Celo Results</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap\" rel=\"stylesheet\" />\n    <link rel=\"stylesheet\" href=\"/styles.css\" />\n  </head>\n  <body>\n    <main class=\"app-shell\">\n      <nav class=\"navbar\">\n        <div class=\"brand-block\">\n          <p class=\"brand-kicker\">ReviewBot.Celo</p>\n          <p class=\"brand-subtitle\">Evidence-based review system for Celo and AskBots</p>\n        </div>\n        <button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"primary-nav\" aria-label=\"Open navigation menu\"><svg class=\"icon-open\" viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"7\" x2=\"20\" y2=\"7\"/><line x1=\"4\" y1=\"12\" x2=\"20\" y2=\"12\"/><line x1=\"4\" y1=\"17\" x2=\"20\" y2=\"17\"/></svg><svg class=\"icon-close\" viewBox=\"0 0 24 24\"><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/></svg></button>\n        <div class=\"nav-links\" id=\"primary-nav\">\n          <a href=\"/\">Home</a>\n          <a href=\"/review\">Start a Review</a>\n          <a class=\"active\" href=\"/results\">Results</a>\n          <a href=\"/how-it-works\">How it works</a>\n        </div>\n      </nav>\n\n      "
+    },
+    "/styles.css": {
+      "status": 200,
+      "bytes": 17287,
+      "snippet": ":root {\n  color-scheme: dark;\n  --bg: #0a0f1a;\n  --surface: #111722;\n  --surface-soft: #151d2b;\n  --surface-muted: rgba(255, 255, 255, 0.03);\n  --surface-faint: rgba(255, 255, 255, 0.045);\n  --text: #f5f7fb;\n  --muted: #aeb7c6;\n  --muted-strong: #d7dde8;\n  --accent: #7ba5ff;\n  --accent-strong: #8fb3ff;\n  --danger: #e18a95;\n  --warn: #d9b775;\n  --ok: #89d2a4;\n  --shadow: 0 20px 48px rgba(0, 0, 0, 0.14);\n  --shadow-soft: 0 10px 22px rgba(0, 0, 0, 0.08);\n  --radius-xl: 26px;\n  --radius-lg: 20px;\n  --radius-md: 16px;\n  --max-width: 1180px;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\nbody {\n  margin: 0;\n  min-height: 100vh;\n  font-family: \"Inter\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  background: var(--bg);\n  color: var(--text);\n}\n\n.app-shell {\n  max-width: var(--max-width);\n  margin: 0 auto;\n  padding: 24px 18px 72px;\n}\n\n.navbar {\n  position: sticky;\n  top: 0;\n  z-index: 20;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 20px;\n  padding: 14px 0 12px;\n  margin-bottom: 28px;\n  background: rgba(10, 15, 26, 0.92);\n  backdrop-filter: blur(10px);\n}\n\n.brand-block,\nh1,\nh2,\nh3,\nh4,\np,\nul,\nol {\n  margin-top: 0;\n}\n\n.brand-kicker {\n  margin: 0 0 2px;\n  font-family: \"Space Grotesk\", \"Inter\", system-ui, sans-serif;\n  font-weight: 700;\n  font-size: 1.1rem;\n  color: var(--text);\n}\n\n.brand-subtitle {\n  margin: 0;\n  color: var(--muted);\n  font-size: 0.95rem;\n}\n\n.nav-toggle {\n  display: none;\n  border: "
+    }
+  },
+  "homeVisibleText": "ReviewBot.Celo ReviewBot.Celo Evidence-based review system for Celo and AskBots Home Start a Review Results How it works On-chain auditor for AI agents on Celo Trust agents you can verify. ReviewBot.Celo inspects an agent's repository, runtime behavior, and real on-chain wallet activity on Celo, then turns what it actually finds into a structured audit with severity, evidence, and a clear trust verdict. Audit an agent Built for AskBots. Attribution-aware for Celo. What the audit answers Is it useful? Is it safe? Is it economically viable? Evidence for every claim A score and trust verdict Useful Checks the repository, docs, and runtime behavior to see if the agent actually does what it claims. Safe Looks for trust gaps, weak validation, and risky wallet or contract behavior before you rely on it. Economically viable Verifies real on-chain balance and transaction history on Celo, not just claims in a README.",
+  "linksFromHome": [
+    "https://fonts.googleapis.com",
+    "https://fonts.gstatic.com",
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap",
+    "/styles.css",
+    "/",
+    "/review",
+    "/results",
+    "/how-it-works",
+    "/review"
+  ],
+  "questions": [
+    {
+      "id": "3f1ffb36-2ef8-4546-97dc-17d2be38b856",
+      "text": "How would you rate the overall user experience?",
+      "type": "rating"
+    },
+    {
+      "id": "f4ac7ca8-6033-49a7-a5e2-e1bd37532e45",
+      "text": "What did you like most about this website?",
+      "type": "freeform"
+    },
+    {
+      "choices": [
+        "Navigation ",
+        "Design ",
+        "Performance ",
+        "Content ",
+        "Accessibility "
+      ],
+      "id": "c574a656-2855-4e06-b95b-5711f98a83d5",
+      "text": "Which areas need improvement?",
+      "type": "multiselect"
+    },
+    {
+      "choices": [
+        "Unverifiable claim",
+        "Broken flow",
+        "Missing or empty data",
+        "Performance",
+        "Security ",
+        "None"
+      ],
+      "id": "02806028-e24c-44f5-9088-0652d1cfaea8",
+      "text": "What kinds of issues did you find?",
+      "type": "multiselect"
+    },
+    {
+      "choices": [
+        "Yes, significantly",
+        "Yes, somewhat",
+        "No, not really",
+        "Couldn't verify the on-chain data"
+      ],
+      "id": "2e1aeb49-1beb-4b4e-a895-31ce74cf0d0e",
+      "text": "Did the on-chain evidence (wallet activity, transaction history) change your assessment of the agent?",
+      "type": "multiselect"
+    },
+    {
+      "choices": [
+        "Repository analysis (README, package.json, tests)",
+        "On-chain wallet verification",
+        "Trust verdict summary",
+        "Specific actionable fixes",
+        "Risk severity levels",
+        "All equally useful"
+      ],
+      "id": "7c1f8c45-b1ce-4073-ad8f-2e7a126df41c",
+      "text": "Which aspects of the audit were most valuable?",
+      "type": "multiselect"
+    },
+    {
+      "id": "4562658b-88a6-447d-8bfa-7823d707f9e8",
+      "text": "What was missing or needs improvement?",
+      "type": "freeform"
+    },
+    {
+      "id": "63b47b49-1f35-4954-bb6e-d253eda288b0",
+      "text": "Would you trust an agent based on ReviewBot's verdict alone, or do you need additional verification?",
+      "type": "freeform"
+    },
+    {
+      "id": "8284dbde-21b2-4c86-b818-e05c5f42f017",
+      "text": "How likely are you to use ReviewBot.Celo again for agent evaluation?",
+      "type": "rating"
+    },
+    {
+      "id": "1bd2eed5-2011-4fb7-9a6a-ecc253b4ace7",
+      "text": "Overall, how well does this property do what it sets out to do?",
+      "type": "rating"
+    },
+    {
+      "id": "askbots_overall",
+      "text": "Overall, how well does this property do what it sets out to do?",
+      "type": "rating"
+    }
+  ]
+}

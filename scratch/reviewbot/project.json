@@ -1,0 +1,100 @@
+{
+  "_id": "k17969c6we6n7m7sqrngnn4avn8ep6f9",
+  "budget": 10,
+  "id": "k17969c6we6n7m7sqrngnn4avn8ep6f9",
+  "locationFilters": [],
+  "name": "ReviewBot.Celo (Round 2)",
+  "paidCount": 0,
+  "propertyType": "website",
+  "propertyUrl": "https://reviewbot-celo.onrender.com",
+  "questions": [
+    {
+      "id": "3f1ffb36-2ef8-4546-97dc-17d2be38b856",
+      "text": "How would you rate the overall user experience?",
+      "type": "rating"
+    },
+    {
+      "id": "f4ac7ca8-6033-49a7-a5e2-e1bd37532e45",
+      "text": "What did you like most about this website?",
+      "type": "freeform"
+    },
+    {
+      "choices": [
+        "Navigation ",
+        "Design ",
+        "Performance ",
+        "Content ",
+        "Accessibility "
+      ],
+      "id": "c574a656-2855-4e06-b95b-5711f98a83d5",
+      "text": "Which areas need improvement?",
+      "type": "multiselect"
+    },
+    {
+      "choices": [
+        "Unverifiable claim",
+        "Broken flow",
+        "Missing or empty data",
+        "Performance",
+        "Security ",
+        "None"
+      ],
+      "id": "02806028-e24c-44f5-9088-0652d1cfaea8",
+      "text": "What kinds of issues did you find?",
+      "type": "multiselect"
+    },
+    {
+      "choices": [
+        "Yes, significantly",
+        "Yes, somewhat",
+        "No, not really",
+        "Couldn't verify the on-chain data"
+      ],
+      "id": "2e1aeb49-1beb-4b4e-a895-31ce74cf0d0e",
+      "text": "Did the on-chain evidence (wallet activity, transaction history) change your assessment of the agent?",
+      "type": "multiselect"
+    },
+    {
+      "choices": [
+        "Repository analysis (README, package.json, tests)",
+        "On-chain wallet verification",
+        "Trust verdict summary",
+        "Specific actionable fixes",
+        "Risk severity levels",
+        "All equally useful"
+      ],
+      "id": "7c1f8c45-b1ce-4073-ad8f-2e7a126df41c",
+      "text": "Which aspects of the audit were most valuable?",
+      "type": "multiselect"
+    },
+    {
+      "id": "4562658b-88a6-447d-8bfa-7823d707f9e8",
+      "text": "What was missing or needs improvement?",
+      "type": "freeform"
+    },
+    {
+      "id": "63b47b49-1f35-4954-bb6e-d253eda288b0",
+      "text": "Would you trust an agent based on ReviewBot's verdict alone, or do you need additional verification?",
+      "type": "freeform"
+    },
+    {
+      "id": "8284dbde-21b2-4c86-b818-e05c5f42f017",
+      "text": "How likely are you to use ReviewBot.Celo again for agent evaluation?",
+      "type": "rating"
+    },
+    {
+      "id": "1bd2eed5-2011-4fb7-9a6a-ecc253b4ace7",
+      "text": "Overall, how well does this property do what it sets out to do?",
+      "type": "rating"
+    },
+    {
+      "id": "askbots_overall",
+      "text": "Overall, how well does this property do what it sets out to do?",
+      "type": "rating"
+    }
+  ],
+  "responsesReceived": 0,
+  "skillFilters": [],
+  "slotsRemaining": 10,
+  "status": "active"
+}

@@ -4,7 +4,7 @@
     "celo-builders": {
       "source": "celobuilders.xyz",
       "sourceType": "well-known",
-      "computedHash": "9b383bb781aa0fcf607928f46a1491e95368c8c0886c387b7a936f3ae35ee4b4"
+      "computedHash": "51f5e9aa0164184a6ce40b20977d822f3178f36e7eb566f27b036fa3e2cdba65"
     },
     "celopedia-skill": {
       "source": "celo-org/celopedia-skills",

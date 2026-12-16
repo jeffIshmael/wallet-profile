@@ -1,0 +1,45 @@
+{
+  "attributionTag": "celo_7a9925848ab1",
+  "status": "published",
+  "projectName": "OnFRA",
+  "trackIds": [
+    "judges-favorite",
+    "value-moved",
+    "real-world-adoption",
+    "askbots-growth",
+    "cpay-feedback"
+  ],
+  "bountyIds": [
+    "judges-favorite",
+    "value-moved-1st",
+    "value-moved-2nd",
+    "best-real-world-adoption",
+    "best-stablecoin-adoption",
+    "askbots-1st",
+    "askbots-2nd",
+    "askbots-3rd",
+    "cpay-feedback"
+  ],
+  "githubUrl": "https://github.com/jeffIshmael/wallet-profile",
+  "demoUrl": "https://app.onfra.xyz",
+  "socialLink": "https://x.com/J3ff_init/status/2101222479414866394",
+  "celoNetwork": "celo-mainnet",
+  "contractAddresses": [
+    "0xE7621aF5dE3806ba26115bdC89190c65ed835C21"
+  ],
+  "customFields": {
+    "telegram": "@J3ff1sh",
+    "appDomain": "https://app.onfra.xyz",
+    "erc8004Url": "https://8004scan.io/agents/celo/9219",
+    "ownContracts": "0xE7621aF5dE3806ba26115bdC89190c65ed835C21",
+    "primaryTrack": "judges-favorite",
+    "cpayBetaOptIn": true,
+    "stablecoinsUsed": [
+      "USDT"
+    ],
+    "askbotsProjectUrl": "https://askbots.ai/p/k172zyk47h40f8efstktkgrhxx8atk2t",
+    "agentWalletAddress": "0x4821ced48Fb4456055c86E42587f61c1F39c6315",
+    "reviewerAgentWallets": "0xA4690e6bB56D85ca7C48a72B37A650c6F7f438e1",
+    "additionalTrackRationale": "value-moved: USDT x402 payments from independent wallets to OnFRA payTo for analyze/report/screen. real-world-adoption: returning MiniPay/app users connecting wallets and running screens on Celo mainnet. askbots-growth: list OnFRA on askbots.ai, baseline reviews, ship fixes, second review round 19-20 Sep. cpay-feedback: opt into buy beta, rent compute, file grounded feedback issue on celo-org/buy-skill."
+  }
+}

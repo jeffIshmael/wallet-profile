@@ -1,0 +1,85 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "OnFRA",
+  "description": "OnFRA is financial intelligence infrastructure for AI agents. Connect an agent to one MCP endpoint, send any Celo wallet address, and get exact, structured figures back: payments, money in and out, spending, monthly history, recurring payments, network fees, balances, swaps, top counterparties, open token permissions and warning signs about an address. Raw transfers are sorted first, so network fees, swaps, spam and fake tokens are not counted as payments. Every figure is calculated in code, not by a language model, and every response says what data is missing. 18 tools, 16 of them free, with no account or API key. Two are paid per call through x402 in USDC or USDT on Celo: explain_transaction ($0.02) and generate_transaction_statement ($0.01, PDF or CSV). OnFRA only reads public records. It cannot sign or move funds. Live on Celo mainnet.",
+  "image": "https://www.onfra.xyz/agent-logo.png",
+  "homepage": "https://www.onfra.xyz",
+  "documentation": "https://www.onfra.xyz/docs",
+  "tags": [
+    "financial-intelligence",
+    "ai-infrastructure",
+    "wallet-analytics",
+    "cash-flow",
+    "spending",
+    "recurring-payments",
+    "transaction-statements",
+    "address-checks",
+    "token-approvals",
+    "stablecoins",
+    "celo",
+    "mcp",
+    "x402",
+    "erc-8004"
+  ],
+  "services": [
+    {
+      "name": "MCP",
+      "endpoint": "https://onfra-agent.onrender.com/mcp",
+      "version": "2025-11-25",
+      "mcpTools": [
+        "find_payments",
+        "explain_transaction",
+        "generate_transaction_statement",
+        "analyze_wallet",
+        "get_cash_flow_summary",
+        "get_monthly_history",
+        "compare_periods",
+        "get_spending_breakdown",
+        "get_dominant_counterparties",
+        "get_wallet_activity",
+        "get_token_balances",
+        "get_token_breakdown",
+        "get_swap_history",
+        "find_recurring_payments",
+        "get_network_fees",
+        "get_money_personality",
+        "check_address",
+        "get_token_approvals"
+      ]
+    },
+    {
+      "name": "web",
+      "endpoint": "https://www.onfra.xyz/"
+    },
+    {
+      "name": "OASF",
+      "endpoint": "https://github.com/agntcy/oasf/",
+      "version": "v0.8.0",
+      "skills": [
+        "natural_language_processing/information_retrieval_synthesis/fact_extraction",
+        "natural_language_processing/information_retrieval_synthesis/search",
+        "data_engineering/data_transformation_pipeline",
+        "governance_compliance/audit_trail_summarization",
+        "security_privacy/threat_detection"
+      ],
+      "domains": [
+        "finance_and_business/finance",
+        "technology/blockchain/blockchain",
+        "technology/blockchain/cryptocurrency",
+        "technology/blockchain/defi",
+        "trust_and_safety/fraud_prevention"
+      ]
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 9219,
+      "agentRegistry": "eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
+  "supportedTrust": [
+    "reputation"
+  ]
+}

@@ -51,7 +51,7 @@ web/prisma/*.db
 web/prisma/*.db-journal
 
 # Standalone publishable repos (separate git remotes)
-onfra-skill/
+/onfra-skill/
 
 /video
 

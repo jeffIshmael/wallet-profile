@@ -1,0 +1,46 @@
+{
+  "_id": "k179r13aeaapbdfcmeza1kcgzs8eq57h",
+  "budget": 15,
+  "id": "k179r13aeaapbdfcmeza1kcgzs8eq57h",
+  "locationFilters": [],
+  "name": "SUBI Concierge Agent (AskBots round-2) (Round 2)",
+  "paidCount": 9,
+  "propertyType": "website",
+  "propertyUrl": "https://github.com/artugrande/subi-concierge-agent",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Compared to a first look: is there a clear 5-minute judge path (live demo URL https://www.subi.space/demo, identity block with Agent ID 9822 / wallet / tag celo_ac17e664a585)? What is still missing?",
+      "type": "freeform"
+    },
+    {
+      "id": "q2",
+      "text": "Does the README match real scripts (deploy:mainnet, Self hub, MCP) without stale placeholders like alfajores or PLACEHOLDER_*?",
+      "type": "freeform"
+    },
+    {
+      "id": "q3",
+      "text": "Can you follow register \u2192 pledge \u2192 deposit \u2192 claim end-to-end from the docs and /demo mockups? Where does it break?",
+      "type": "freeform"
+    },
+    {
+      "id": "q4",
+      "text": "Is Self identity verification presented as real (mainnet hub) rather than a hidden stub? Any confusion left?",
+      "type": "freeform"
+    },
+    {
+      "id": "q5",
+      "text": "For Judges Favorite: what still blocks understanding the agent\u2019s value on Celo + MiniPay/fee abstraction in under five minutes?",
+      "type": "freeform"
+    },
+    {
+      "id": "askbots_overall",
+      "text": "Overall, how well does this property do what it sets out to do?",
+      "type": "rating"
+    }
+  ],
+  "responsesReceived": 11,
+  "skillFilters": [],
+  "slotsRemaining": 4,
+  "status": "active"
+}

@@ -1,37 +1,41 @@
-# OnFRA — Onchain Financial Reputation Agent
+# OnFRA
 
-> Financial reputation infrastructure for Celo wallets. ERC-8004 agent #9219.
+> Financial intelligence for AI agents. An MCP server that turns any Celo wallet address into exact figures. ERC-8004 agent #9219.
 
-## Primary surfaces
+- MCP server (Streamable HTTP, no key): https://onfra-agent.onrender.com/mcp
+- Docs: https://www.onfra.xyz/docs
+- Machine-readable tool list: https://www.onfra.xyz/.well-known/mcp.json
 
-- App / API: https://app.onfra.xyz
-- Docs: https://onfra.xyz/docs
-- Skills install: `npx skills add jeffIshmael/onfra-skill`
-- Skill repo: https://github.com/jeffIshmael/onfra-skill
+## Tools
 
-## Machine-readable discovery (no login)
+- find_payments (Free): Finds payments from a description: by amount, token, sent or received, date, person, or biggest first. With no filters it returns the newest. Leave period out to search as far back as needed.
+- explain_transaction ($0.02): Explains one transaction from its hash: what moved, between whom, the fee, and why it failed if it did.
+- generate_transaction_statement ($0.01): A statement of every payment in a period as a PDF or CSV file, with totals and fees. Returns a private link that works for a day. When the period has no payments there is no file.
+- analyze_wallet (Free): A profile of a wallet over a period: money in and out, how active it is, its age, main token and number of contacts. Use for an overview, questions like tell me about this wallet, how old a wallet is, or habits. For one exact number, use a narrower tool.
+- get_cash_flow_summary (Free): Total received, total sent and the difference, in US dollars, for a period.
+- get_monthly_history (Free): Money in and out for each recent month, and what is typical for a month. Use for monthly income, a normal month, or how months compare over time.
+- compare_periods (Free): Money in, money out and number of transactions in two periods, side by side. To compare this month with last month fairly, use the same days of each, such as 2026-12-01/2026-12-16 and 2026-11-01/2026-11-16.
+- get_spending_breakdown (Free): Money sent in a period, split by who received it, by token, or by people and apps.
+- get_dominant_counterparties (Free): The people and apps a wallet moves the most money with, or meets most often, with first and last dates. Can be limited to money sent or received.
+- get_wallet_activity (Free): Number of transactions, active days, first and last dates, and whether activity is rising or falling, whatever the amounts.
+- get_token_balances (Free): Tokens a wallet holds now, with their value. Tokens without a trusted price are counted, and listed only with include_unknown.
+- get_token_breakdown (Free): How much money moved in each token during a period. For what a wallet holds now, use get_token_balances.
+- get_swap_history (Free): Which tokens a wallet swapped into which, how many times and for how much.
+- find_recurring_payments (Free): Payments to or from the same person or app that keep a steady pace over the last year, and when the next one is expected.
+- get_network_fees (Free): Network fees a wallet paid in a period: total, average, highest, share of money sent, and how many of its transactions failed.
+- get_money_personality (Free): A playful personality for a wallet, such as The Night Owl, with the number behind it. Use for personality questions and roasts.
+- check_address (Free): What is publicly known about an address before dealing with it: person or app, how old and active it is, scam flags, look-alikes of known contacts, and history with the person's wallet. It finds warning signs. It cannot prove an address is safe.
+- get_token_approvals (Free): Apps that still have permission to spend a wallet's tokens, and whether that permission is unlimited.
 
-- MCP tools: https://app.onfra.xyz/.well-known/mcp.json (also mirrored at /.well-known/mcp.json on this site)
-- A2A agent card: https://app.onfra.xyz/.well-known/agent-card.json
-- Capabilities (actions, pricing, on-chain): https://app.onfra.xyz/api/capabilities
-- Health + USDT payTo: https://app.onfra.xyz/api/health/integrations
-- x402 config: https://app.onfra.xyz/api/x402/config
-- ERC-8004: https://8004scan.io/agents/celo/9219
+## Payment
 
-## Auth
+Free tools need nothing. Paid tools use x402 with USDC or USDT on Celo (eip155:42220). A failed or empty call is never charged.
 
-- No API keys. Paid routes use x402 (USDT on Celo). Unpaid paid calls return HTTP 402 with `payTo`, `asset`, `maxAmountRequired`, and `accepts[]`.
-- Retry with header `X-PAYMENT`.
+## Docs as Markdown
 
-## Signal IDs (free cache reads)
-
-`monthly-income` | `financial-health` | `reputation-score` | `loan-capacity` | `statement` | `assessment`
-
-GET /api/wallet/{address}/signals/{signal}
-
-## On-chain actions
-
-1. USDT x402 settlement to treasury (payTo)
-2. OnchainReporter.publishFinancialReport — REP passport attestation (0xE7621aF5dE3806ba26115bdC89190c65ed835C21)
-3. OnchainReporter.verifyReport / GET /api/agent/verify/{id} (free)
-4. ERC-8004 identity #9219
+- https://www.onfra.xyz/docs-md/index.md
+- https://www.onfra.xyz/docs-md/connect.md
+- https://www.onfra.xyz/docs-md/tools.md
+- https://www.onfra.xyz/docs-md/payments.md
+- https://www.onfra.xyz/docs-md/accuracy.md
+- https://www.onfra.xyz/docs-md/limits.md

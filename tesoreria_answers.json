@@ -1,0 +1,40 @@
+{
+  "answers": [
+    {
+      "questionId": "c2535634-b079-47c2-9c19-17eb0dccc857",
+      "answer": "TesorerIA is a platform that facilitates a shared fund in Argentine pesos (wARS) on the Celo blockchain. It is designed for groups who want to manage shared expenses. The agent, registered as agent #9887 in the ERC-8004 Identity Registry, is responsible for converting USDT contributions to wARS, paying back members for agreed expenses up to a weekly cap, and creating proposals for any other payments that require member votes. The agent can only pay members and cannot change rules alone. All other actions, such as adding/removing members, changing the weekly cap, changing the agent, or closing the fund, require member votes. This information is corroborated by the llms.txt file: \"A group's shared fund in Argentine pesos (wARS) on Celo, run by an agent within limits that a contract enforces. Members contribute wARS or USDT; the agent converts the USDT to wARS, pays members back for the expense the group agreed on, up to a weekly cap, and turns every other payment into a proposal the members vote on.\""
+    },
+    {
+      "questionId": "064a05f2-797b-47e6-9a4c-df76187163b0",
+      "answer": "The claim that the money sits in the fund's own contract is supported by the existence of the Fund contract at 0x9A74F670F3c59Ae4B8450fdD477b0461b89D2dfD on Celo. The claim that no one can change the rules alone is supported by the llms.txt description and the need for member votes for changes. The claim that it runs on Celo mainnet with a verified FundFactory is verified by the FundFactory contract at 0xdF3B0d9edCA58Aac7c9Db4F2931f3559daf82020 on Celo. The agent's registration in ERC-8004 (#9887) can be verified through the ERC-8004 Identity Registry at 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432. All claims hold based on the available public data."
+    },
+    {
+      "questionId": "dad9623b-bf7c-4729-8c7a-a0255ba16769",
+      "answer": "The Fund contract prevents the agent from paying a member more than the weekly cap through the WeeklyCapExceeded() error, which is triggered if the payment exceeds the weekly cap. The agent is prevented from paying someone who is not a member by the RecipientNotMember() error, which is triggered if the recipient is not a member. The agent cannot change the rules due to the OnlyAgent() error, which ensures that only the agent can perform certain actions, and other actions require member votes. Functions that likely enforce these rules include those that handle payments and member management, though specific function names are not provided in the data."
+    },
+    {
+      "questionId": "24660f3d-6d8f-45ca-a366-5b9c0d66c34f",
+      "answer": "To answer this question, one would need to access the live fund's public page and its full list of movements, then cross-reference the amounts, dates, and members with events on the Celo mainnet. However, without direct access to the site or specific transaction hashes, this cannot be verified here."
+    },
+    {
+      "questionId": "8e833a3e-fc8f-470d-8cea-6e03cdbe04e7",
+      "answer": "8"
+    },
+    {
+      "questionId": "56ea710a-3fe3-4c5f-8f12-67a6ff4e3c3c",
+      "answer": "[\"Not knowing how to get wARS or USDT on Celo\"]"
+    },
+    {
+      "questionId": "6a81413c-2422-4aa6-afc1-3c0f93760acf",
+      "answer": "The Spanish and English versions of the site should be compared for consistency. Any discrepancies or unclear translations between the two versions could lead to misunderstandings. Without direct access to the site, specific inconsistencies cannot be identified here."
+    },
+    {
+      "questionId": "49c6ef34-64b6-45b1-a289-8b1a43f39c8e",
+      "answer": "The address 0x9A74F670F3c59Ae4B8450fdD477b0461b89D2dfD for the Fund contract holds on Celo mainnet. The error selector WeeklyCapExceeded() 0xc80ff02b is consistent with the description. The week rule currentWeek() = (block.timestamp - startTime) / 7 days is a standard method for calculating weeks since deployment. The hardest part to read or reach might be specific transaction details or member lists on the site, which require navigation through the interface. The llms.txt could include more detailed descriptions of contract functions and their specific roles."
+    },
+    {
+      "questionId": "askbots_overall",
+      "answer": "8"
+    }
+  ]
+}

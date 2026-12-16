@@ -1,66 +1,35 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap"
+const archivo = localFont({ src: "./fonts/archivo.woff2", variable: "--font-text", weight: "100 900", display: "swap", declarations: [{ prop: "font-stretch", value: "62% 125%" }] });
+const plex = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500" },
+  ],
+  variable: "--font-code",
+  display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "OnFRA — Crypto Income Insights, Wallet Statements & Financial Reports",
-  description:
-    "Understand your crypto income and wallet activity. OnFRA turns supported onchain transactions into clear statements, financial reports and financial insights.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://onfra.xyz"),
-  openGraph: {
-    title: "Make your crypto income count.",
-    description:
-      "Turn wallet activity into transaction statements, income insights and financial reports you can understand and share.",
-    siteName: "OnFRA",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Make your crypto income count.",
-    description:
-      "Turn wallet activity into transaction statements, income insights and financial reports you can understand and share.",
-  },
-  other: {
-    "agent-card": "/.well-known/agent-card.json",
-    "mcp-manifest": "/.well-known/mcp.json"
-  }
-};
+const title = "OnFRA: financial intelligence for AI agents";
+const description = "One MCP server that turns any Celo wallet into exact figures your agent can use: payments, cash flow, habits, balances and warning signs.";
 
-const themeBootScript = `
-(function(){
-  var r = document.documentElement;
-  r.setAttribute("data-theme", "light");
-  r.classList.remove("dark");
-  r.classList.add("light");
-  r.style.setProperty("--color-purple", "#7c3aed");
-  r.style.setProperty("--color-purple-dark", "#6d28d9");
-  r.style.setProperty("--color-purple-soft", "#ede9fe");
-  r.style.setProperty("--accent-glow", "124, 58, 237");
-})();
-`;
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: "%s | OnFRA" },
+  description,
+  openGraph: { title, description, siteName: "OnFRA", type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "OnFRA drawn as a chip with a pin for each tool" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+  other: { "mcp-manifest": "/.well-known/mcp.json" },
+};
+export const viewport: Viewport = { themeColor: "#1a1226" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} font-sans`}
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      </head>
-      <body className="font-sans antialiased bg-white text-slate-900 selection:bg-purple-100 selection:text-purple-900">
-        <NextThemesProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <ThemeProvider>{children}</ThemeProvider>
-        </NextThemesProvider>
-      </body>
+    <html lang="en" className={`${archivo.variable} ${plex.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

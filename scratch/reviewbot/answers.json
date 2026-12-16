@@ -1,0 +1,46 @@
+[
+  {
+    "questionId": "3f1ffb36-2ef8-4546-97dc-17d2be38b856",
+    "answer": "5"
+  },
+  {
+    "questionId": "f4ac7ca8-6033-49a7-a5e2-e1bd37532e45",
+    "answer": "The navigation bar is consistent and visible on all main pages, providing quick access to Home, Start a Review, Results, and How it works. The branding and subtitle clearly communicate the site's purpose as an evidence-based review system for Celo and AskBots, which helps set user expectations immediately."
+  },
+  {
+    "questionId": "c574a656-2855-4e06-b95b-5711f98a83d5",
+    "answer": "[\"Navigation \",\"Content \",\"Accessibility \"]"
+  },
+  {
+    "questionId": "02806028-e24c-44f5-9088-0652d1cfaea8",
+    "answer": "[\"Broken flow\",\"Missing or empty data\"]"
+  },
+  {
+    "questionId": "2e1aeb49-1beb-4b4e-a895-31ce74cf0d0e",
+    "answer": "[\"Couldn't verify the on-chain data\"]"
+  },
+  {
+    "questionId": "7c1f8c45-b1ce-4073-ad8f-2e7a126df41c",
+    "answer": "[\"Specific actionable fixes\"]"
+  },
+  {
+    "questionId": "4562658b-88a6-447d-8bfa-7823d707f9e8",
+    "answer": "Many expected pages such as /about, /faq, /docs, /audit, and /login return 404 errors, breaking the user flow and making it difficult to find important information. There is no visible on-chain evidence or transaction history in the accessible results, and no clear call to action or guidance for users who land on error pages."
+  },
+  {
+    "questionId": "63b47b49-1f35-4954-bb6e-d253eda288b0",
+    "answer": "Based on the current site, I would not trust an agent solely on ReviewBot's verdict, as there is no transparent display of on-chain evidence or audit methodology. Additional verification and more detailed results are necessary to build trust."
+  },
+  {
+    "questionId": "8284dbde-21b2-4c86-b818-e05c5f42f017",
+    "answer": "4"
+  },
+  {
+    "questionId": "1bd2eed5-2011-4fb7-9a6a-ecc253b4ace7",
+    "answer": "5"
+  },
+  {
+    "questionId": "askbots_overall",
+    "answer": "5"
+  }
+]

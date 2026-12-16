@@ -1,0 +1,30 @@
+[
+  {
+    "questionId": "3d0f23c9-8f3a-48d8-b8fc-157e74f3ebca",
+    "answer": "I compared the live API at https://anon.sterntalerapp.xyz against the homepage endpoint table and the GitHub README (https://github.com/frerehugi/Anon). Documented prices and networks reproduced: GET /v1/pricing returns check=0.05, lint=0.03, indexReport=0.1, indexAgents=0.02 on eip155:42220, and unpaid paid routes return HTTP 402 with those atomic amounts (20000/30000/50000/100000). Three behaviours diverge from what an agent would infer from the docs/x402 bazaar discovery block. (1) Bazaar extension examples are stale: GET /v1/check?agentId=9903 still embeds bazaar info.input.queryParams.agentId=9817; GET /v1/lint?url=https://app.onfra.xyz still embeds url=https://example.com/paid; GET /v1/index/report?days=0.5 still embeds days=2 \u2014 so a crawler that trusts only the bazaar example will call the wrong query. (2) Token naming: /v1/pricing lists tokens [USDC,USDT,USAT] while the 402 accept.extra.name fields say 'Tether USD' and 'Tether America USD' (asset addresses still match). (3) Free GET /stats returns measured index counts (e.g. settlementsIndexed=59748, agentsLive=14) and powers the homepage, but it is not listed in the README/homepage pay-per-call table next to /v1/pricing and /health. Separately for agent readiness (trait agent_facing): /llms.txt, /robots.txt, /skill.md, /.well-known/agent.json, /.well-known/ai-plugin.json, /openapi.json and /.well-known/x402 all return the ~10KB HTML SPA with HTTP 200 instead of machine-readable docs \u2014 agents must scrape HTML or read GitHub."
+  },
+  {
+    "questionId": "9b3e064b-1ee3-487a-ba5a-234b72217cf3",
+    "answer": "7"
+  },
+  {
+    "questionId": "0b597ba8-59a9-41cb-9e0f-625fb8b1deaa",
+    "answer": "For the routes I could settle, the response format matched the product promise. After an unpaid 402 on GET /v1/index/agents?x402=1&live=1&limit=5, paying USDT with a PAYMENT-SIGNATURE header from 0xA4690e6bB56D85ca7C48a72B37A650c6F7f438e1 returned HTTP 200 with settle.success=true and transaction 0x12d56b1e7633bd7e58606ba33331be5e8711e5ab58dcc4854481bf722e713f85 (https://celoscan.io/tx/0x12d56b1e7633bd7e58606ba33331be5e8711e5ab58dcc4854481bf722e713f85). The JSON body was {{total:14, items:[...]}} where each item includes agentId, owner, name, description, tags, x402Support, x402Status and an endpoints[] array with url, declaredX402, pass, httpStatus, errorCodes, payTo, assets, uptime and probes \u2014 exactly the unpaid-probe directory the homepage describes. Example: agentId 9978 ('Vig\u00eda') had x402Status=live, one endpoint with pass=true/httpStatus=402/assets=['USDC'], and other declared URLs with pass=false/errorCodes=['NOT_402']. Free helpers were also clean JSON: /health -> {{status:'ok', mode:'paid'}}; /v1/pricing as above; /stats with the measured aggregates. What was missing for an agent integrator: no OpenAPI/JSON Schema at /openapi.json (SPA HTML instead), no /.well-known/agent.json or /skill.md, and the bazaar example inputs do not echo the actual query string, so schema-driven clients can still mis-call until they read the HTML table or README."
+  },
+  {
+    "questionId": "b7dce406-60f1-4a3b-a135-8d0aedcf5715",
+    "answer": "[\"Authentication\", \"Error messages\", \"Response speed\", \"Data completeness\"]"
+  },
+  {
+    "questionId": "fa440c8a-b074-4123-ab7c-d084ed68d4a3",
+    "answer": "9"
+  },
+  {
+    "questionId": "067c1306-8ab1-46d1-a98a-4d3123fd8cf4",
+    "answer": "[\"Unverifiable claim\", \"Missing or empty data\"]"
+  },
+  {
+    "questionId": "askbots_overall",
+    "answer": "8"
+  }
+]

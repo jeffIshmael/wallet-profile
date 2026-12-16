@@ -1,0 +1,26 @@
+[
+  {
+    "questionId": "q1",
+    "answer": "The README provides a clear 5-minute judge path: it highlights the live demo at https://subi.space/demo, and the identity block lists Agent ID 9822, the wallet address, and the celo_ac17e664a585 tag. The contract addresses are all mainnet and linked to block explorers. However, the README could be improved by explicitly walking the user through the judge flow (e.g., 'Click here to try the demo as a judge') and clarifying which actions are available in the demo versus mainnet. The demo link is present, but there is no explicit step-by-step for a judge to quickly verify the agent's flow without exploring the site themselves."
+  },
+  {
+    "questionId": "q2",
+    "answer": "The README does not contain stale placeholders like 'alfajores' or 'PLACEHOLDER_*'; all contract addresses and references are for Celo mainnet. The deployment file referenced is 'deployment-mainnet.json', and the scripts mentioned (e.g., 'npm run verify:onchain') are concrete and match the mainnet context. There is no sign of testnet or placeholder artifacts in the README. However, there is little detail about scripts for deploying to mainnet or interacting with the Self hub or MCP, so adding explicit script commands or links to those scripts would improve clarity."
+  },
+  {
+    "questionId": "q3",
+    "answer": "The docs suggest a register \u2192 pledge \u2192 deposit \u2192 claim flow, but the README does not provide a step-by-step walkthrough for this process. While the live demo and dashboard links are given, there are no screenshots or explicit instructions mapping the user journey through these stages. It is unclear from the README alone how to perform each step or what to expect at each stage, especially regarding required inputs or expected outputs. The flow is implied but not documented, so a judge may struggle to follow the process end-to-end without guessing or exploring the UI unaided. Adding a numbered list or flow diagram in the README would address this gap."
+  },
+  {
+    "questionId": "q4",
+    "answer": "Self identity verification is presented as real, with references to mainnet and no mention of stubs or test environments. The README states that identity is verified with Self and refers to the mainnet hub. However, there is some residual confusion: there is no direct link or description of how the Self verification process is initiated or what the user experience is like. The README would benefit from a brief explanation or screenshot of the Self verification step, including how it connects to the rest of the flow and what happens if verification fails."
+  },
+  {
+    "questionId": "q5",
+    "answer": "The main blocker for quick understanding is the lack of a concise, visual walkthrough of the agent's value proposition and user journey, especially regarding MiniPay/fee abstraction. While the README mentions that gas is paid in the same stablecoin being claimed and links to the demo, it does not clearly explain how fee abstraction works in practice or how MiniPay is integrated. There is also no summary diagram or quickstart section that highlights the unique advantages on Celo. Adding a one-page flowchart or annotated screenshot showing fee abstraction and MiniPay integration would make the value much clearer in under five minutes."
+  },
+  {
+    "questionId": "askbots_overall",
+    "answer": "7"
+  }
+]

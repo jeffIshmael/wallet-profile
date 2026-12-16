@@ -1,0 +1,58 @@
+{
+  "core": {
+    "/health": {
+      "url": "https://anon.sterntalerapp.xyz/health",
+      "final": "https://anon.sterntalerapp.xyz/health",
+      "status": 200,
+      "ct": "application/json; charset=utf-8",
+      "headers": {
+        "Age": "0",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Length": "29",
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Fri, 30 Oct 2026 08:16:00 GMT",
+        "Etag": "W/\"1d-FaNirFmo2E8yZWTnhcKpe+8s8Bo\"",
+        "Server": "Vercel",
+        "Strict-Transport-Security": "max-age=63072000",
+        "X-Vercel-Cache": "MISS",
+        "X-Vercel-Id": "cpt1::iad1::jlp8p-1793348159878-42907090e7af",
+        "Connection": "close"
+      },
+      "body": "{\"status\":\"ok\",\"mode\":\"paid\"}",
+      "len": 29
+    },
+    "/v1/pricing": {
+      "url": "https://anon.sterntalerapp.xyz/v1/pricing",
+      "final": "https://anon.sterntalerapp.xyz/v1/pricing",
+      "status": 200,
+      "ct": "application/json; charset=utf-8",
+      "headers": {
+        "Age": "0",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Length": "148",
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Fri, 30 Oct 2026 08:16:01 GMT",
+        "Etag": "W/\"94-ozxlZTK4Z6aW2Zwxef4KA1fSRcg\"",
+        "Server": "Vercel",
+        "Strict-Transport-Security": "max-age=63072000",
+        "X-Vercel-Cache": "MISS",
+        "X-Vercel-Id": "cpt1::iad1::f7h8z-1793348161176-f9094fc6163a",
+        "Connection": "close"
+      },
+      "body": "{\"network\":\"eip155:42220\",\"currency\":\"USD\",\"tokens\":[\"USDC\",\"USDT\",\"USAT\"],\"prices\":{\"check\":0.05,\"lint\":0.03,\"indexReport\":0.1,\"indexAgents\":0.02}}",
+      "len": 148
+    }
+  },
+  "scripts": [
+    "/anon.jpg"
+  ],
+  "apiish": [
+    "//anon.sterntalerapp.xyz/v1/index/agents",
+    "/v1/check",
+    "/v1/index/agents",
+    "/v1/index/report",
+    "/v1/lint",
+    "/v1/pricing"
+  ],
+  "js_hits": []
+}

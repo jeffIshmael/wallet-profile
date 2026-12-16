@@ -1,134 +1,74 @@
-import Link from "next/link";
-import {
-  DocsBreadcrumb,
-  DocsCode,
-  DocsH2,
-  DocsH3
-} from "@/components/docs/DocsContent";
-import { DocsShell } from "@/components/docs/DocsShell";
-import { API_URL } from "@/lib/links";
-import type { TocItem } from "@/lib/docsNav";
+# Start here
 
-const TOC: TocItem[] = [
-  { id: "what-is-onfra", title: "What is OnFRA?" },
-  { id: "who-its-for", title: "Who it's for" },
-  { id: "quick-start", title: "Quick start" },
-  { id: "base-url", title: "Base URL" },
-  { id: "supported-chains", title: "Supported chains" }
-];
+OnFRA is financial intelligence for AI agents. Your agent sends a Celo wallet address and gets back exact figures: payments, cash flow, habits, balances and warning signs.
 
-export default function GettingStartedPage() {
-  return (
-    
-      
-      # Integrating OnFRA
-      
-        OnFRA turns Celo wallet activity into financial reputation — income estimates, health scores,
-        loan capacity, and verified REP passports. Use the REST API, MCP tools, or agent skill.
-      
+It is an [MCP](https://modelcontextprotocol.io) server with 18 tools. Any agent that speaks MCP can use it, and most of it is free.
 
-      
-        ## What is OnFRA?
-        
-          OnFRA (Onchain Financial Reputation Agent) is infrastructure for reading a wallet&apos;s public
-          onchain history and returning lender-friendly signals. One address in; structured reputation
-          data out — no bank statements, no manual PDF review.
-        
-
-        Core outputs include:
-
-        
-          - 
-            **Monthly income estimate** from stablecoin inflows and weekly patterns
-          
-
-          - 
-            **Financial health score** (0–100) across income, savings, spending, and risk
-          
-
-          - 
-            **Reputation score** and category for trust and maturity
-          
-
-          - 
-            **Loan capacity range** with confidence level
-          
-
-          - 
-            **REP passport** — verified report with onchain attestation
-          
-
-        
-
-        ## Who it&apos;s for
-        ### Lenders &amp; underwriters
-        
-          Call `POST /api/lender/screen` before extending credit. Use
-          `trust.isTrustworthy`, reputation, average monthly income, and loan capacity
-          range to apply your own underwriting rules.
-        
-
-        ### AI agents &amp; automations
-        
-          Install the OnFRA skill or discover tools via MCP. Agents can analyze wallets, read cached
-          signals, and verify REP passports.
-        
-
-        ### Apps &amp; dashboards
-        
-          Embed reputation in your product with the REST API. Cache-first signal endpoints keep reads
-          cheap after the first analysis.
-        
-
-        ## Quick start
-        
-          - 
-            Install the skill for Cursor, Claude Code, or your agent
-            runtime
-          
-
-          - 
-            Pick an endpoint — `analyze` for full data,{" "}
-            `screen` for lender decisions
-          
-
-          - 
-            Add x402 payment when querying external wallets (0.01 USDT
-            per refresh on Celo)
-          
-
-          - 
-            Read cached signals for free after analysis
-          
-
-        
-
-        ## Base URL
-        ```
-{API_URL}
 ```
-        
-          JSON schemas live at `{API_URL}/schemas/`. MCP manifest at{" "}
-          `{API_URL}/.well-known/mcp.json`.
-        
+https://onfra-agent.onrender.com/mcp
+```
 
-        ## Supported chains
-        
-          **Celo Mainnet** is supported today. Additional EVM chains are planned. All
-          endpoints are Celo-first; wallet addresses are standard 0x EVM format.
-        
+## Make your first call
 
-        
-          
-            Next
-            Install skill →
-          
-          
-            Reference
-            REST API →
-          
-        
-      
-    
-  );
+Connect the server, then ask your agent something about a wallet. In Claude Code:
+
+```
+claude mcp add --transport http onfra https://onfra-agent.onrender.com/mcp
+```
+
+Then ask:
+
+```
+How much did 0x… receive last month?   (use any Celo wallet)
+```
+
+Your agent picks `get_cash_flow_summary`, and OnFRA returns the total. See [Connect your agent](/docs/connect) for Cursor, VS Code and your own code.
+
+## What you don't need
+
+- **An account or an API key.** Free tools work at once. Paid tools are paid for in the call itself.
+- **A wallet connection.** OnFRA only reads public records. It can't move money, and it never asks for a private key.
+- **Your own indexer.** Reading the chain, pricing tokens and filtering spam all happen on our side.
+
+## What you get back
+
+Every answer is JSON, with the period it covers and a `data_quality` note. When part of a wallet's history could not be read, `complete` is `false` and `limitations` says why. Pass that on to your user rather than presenting a partial figure as final.
+
+```json
+{
+  "wallet_address": "0x1111111111111111111111111111111111111111",
+  "chain": "celo",
+  "period": {
+    "label": "30d",
+    "start": "2026-11-16",
+    "end": "2026-12-16",
+    "complete": true
+  },
+  "data_quality": {
+    "complete": true,
+    "limitations": [
+      "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
+    ]
+  },
+  "currency": "USD",
+  "cash_flow": {
+    "total_inflow": 100,
+    "total_outflow": 22,
+    "net_flow": 78
+  },
+  "transaction_counts": {
+    "incoming": 1,
+    "outgoing": 2
+  },
+  "averages": {
+    "daily_inflow": 3.33,
+    "daily_outflow": 0.73
+  }
 }
+```
+
+## Next
+
+- [Tools](/docs/tools): every tool, its inputs and a real response.
+- [How figures are counted](/docs/accuracy): what is a payment, and what is not.
+- [Payments](/docs/payments): how the two paid tools work.

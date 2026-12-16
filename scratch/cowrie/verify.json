@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "responseId": "k57dv6bvhfz8x86ny1arzcpf1n8ep0em",
+  "solvedInMs": 1126,
+  "error": "Response accepted but on-chain payout failed. Payout will be retried.",
+  "message": "Response accepted but payout failed"
+}

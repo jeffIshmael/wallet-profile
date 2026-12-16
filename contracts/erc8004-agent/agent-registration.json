@@ -1,81 +1,74 @@
 {
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "OnFRA",
-  "description": "OnFRA (OnChain Financial Reputation Agent) is an AI-powered financial intelligence agent that analyzes blockchain wallet activity to generate financial reputation insights, income stability assessments, portfolio risk analysis, and estimated loan capacity. The agent evaluates transaction history, cash flow patterns, wallet age, asset composition, and financial behavior to transform raw onchain data into lender-friendly financial intelligence. Outputs include Financial Health Scores, Wallet Reputation Scores, Income Stability classifications, Portfolio Risk Exposure analysis,transaction statements, AI-generated financial summaries, and borrowing capacity recommendations. OnFRA solves the proof-of-income problem for freelancers, remote workers, creators, DAO contributors, and crypto-native users. Users interact through Onfra at https://app.onfra.xyz to connect a wallet, view their profile, generate statements, receive AI insights, purchase Verified Financial Reputation Reports, or query any wallet address. Currently analyzing Celo blockchain , additional EVM chains planned.",
-  "image": "https://app.onfra.xyz/agent_logo.png",
-  "homepage": "https://onfra.xyz",
-  "category": "financial-reputation,proof-of-income,credit-scoring,microfinance",
+  "description": "OnFRA is financial intelligence infrastructure for AI agents. Connect an agent to one MCP endpoint, send any Celo wallet address, and get exact, structured figures back: payments, money in and out, spending, monthly history, recurring payments, network fees, balances, swaps, top counterparties, open token permissions and warning signs about an address. Raw transfers are sorted first, so network fees, swaps, spam and fake tokens are not counted as payments. Every figure is calculated in code, not by a language model, and every response says what data is missing. 18 tools, 16 of them free, with no account or API key. Two are paid per call through x402 in USDC or USDT on Celo: explain_transaction ($0.02) and generate_transaction_statement ($0.01, PDF or CSV). OnFRA only reads public records. It cannot sign or move funds. Live on Celo mainnet.",
+  "image": "https://www.onfra.xyz/agent-logo.png",
+  "homepage": "https://www.onfra.xyz",
+  "documentation": "https://www.onfra.xyz/docs",
   "tags": [
-    "financial_reputation",
-    "proof_of_income",
-    "wallet_analysis",
-    "credit_scoring",
-    "income_stability",
-    "loan_capacity",
-    "portfolio_risk",
-    "transaction_statements",
-    "financial_attestation",
-    "microfinance",
-    "freelancer_finance",
+    "financial-intelligence",
+    "ai-infrastructure",
+    "wallet-analytics",
+    "cash-flow",
+    "spending",
+    "recurring-payments",
+    "transaction-statements",
+    "address-checks",
+    "token-approvals",
+    "stablecoins",
     "celo",
-    "defi",
+    "mcp",
     "x402",
     "erc-8004"
   ],
-  "license": "MIT",
-  "documentation": "https://onfra.xyz/docs",
-  "capabilities": [
-    "wallet_financial_analysis",
-    "financial_health_scoring",
-    "wallet_reputation_scoring",
-    "income_stability_assessment",
-    "portfolio_risk_analysis",
-    "loan_capacity_estimation",
-    "cash_flow_statements",
-    "transaction_history_analysis",
-    "ai_financial_summaries",
-    "verified_reputation_reports",
-    "report_verification",
-    "external_wallet_queries",
-    "multi_turn_chat_analysis"
-  ],
   "services": [
     {
-      "name": "A2A",
-      "endpoint": "https://app.onfra.xyz/.well-known/agent-card.json",
-      "version": "0.3.0"
-    },
-    {
       "name": "MCP",
-      "endpoint": "https://app.onfra.xyz/.well-known/mcp.json",
-      "version": "2026-06-08"
+      "endpoint": "https://onfra-agent.onrender.com/mcp",
+      "version": "2025-11-25",
+      "mcpTools": [
+        "find_payments",
+        "explain_transaction",
+        "generate_transaction_statement",
+        "analyze_wallet",
+        "get_cash_flow_summary",
+        "get_monthly_history",
+        "compare_periods",
+        "get_spending_breakdown",
+        "get_dominant_counterparties",
+        "get_wallet_activity",
+        "get_token_balances",
+        "get_token_breakdown",
+        "get_swap_history",
+        "find_recurring_payments",
+        "get_network_fees",
+        "get_money_personality",
+        "check_address",
+        "get_token_approvals"
+      ]
     },
     {
-      "name": "WEB",
-      "endpoint": "https://app.onfra.xyz/",
-      "version": "1.0.0"
+      "name": "web",
+      "endpoint": "https://www.onfra.xyz/"
     },
     {
       "name": "OASF",
+      "endpoint": "https://github.com/agntcy/oasf/",
+      "version": "v0.8.0",
       "skills": [
-        "onchain_financial_reputation/finance/credit_scoring",
-        "proof_of_income_verification/finance/lending",
-        "wallet_behavior_analysis/finance/risk_assessment",
-        "microfinance_underwriting/finance/microfinance",
-        "crypto_native_income/finance/fintech",
-        "transaction_statement_generation/finance/reporting"
+        "natural_language_processing/information_retrieval_synthesis/fact_extraction",
+        "natural_language_processing/information_retrieval_synthesis/search",
+        "data_engineering/data_transformation_pipeline",
+        "governance_compliance/audit_trail_summarization",
+        "security_privacy/threat_detection"
       ],
       "domains": [
-        "finance/lending/microfinance",
-        "finance/credit/credit_scoring",
-        "finance/banking/fintech",
+        "finance_and_business/finance",
         "technology/blockchain/blockchain",
         "technology/blockchain/cryptocurrency",
         "technology/blockchain/defi",
-        "technology/artificial_intelligence"
-      ],
-      "version": "0.8.0",
-      "endpoint": "https://github.com/agntcy/oasf/"
+        "trust_and_safety/fraud_prevention"
+      ]
     }
   ],
   "x402Support": true,
@@ -87,8 +80,6 @@
     }
   ],
   "supportedTrust": [
-    "reputation",
-    "validation",
-    "crypto-economic"
+    "reputation"
   ]
 }

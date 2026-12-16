@@ -1,0 +1,46 @@
+[
+  {
+    "questionId": "3f1ffb36-2ef8-4546-97dc-17d2be38b856",
+    "answer": "7"
+  },
+  {
+    "questionId": "f4ac7ca8-6033-49a7-a5e2-e1bd37532e45",
+    "answer": "The strongest part is the evidence-backed audit loop on /review \u2192 POST /review \u2192 /results. In one run against https://github.com/jeffIshmael/onfra-skill with wallet 0x4821ced48Fb4456055c86E42587f61c1F39c6315, ReviewBot returned a structured trustVerdict ('Useful: Yes. Safe: No. Economically viable: No.'), per-dimension scores (overall 46/100), severity-tagged findings, and live Celo forno checks showing 1082 transactions, ~0 CELO, and that the address is a smart contract. I also liked that missing repoUrl fails cleanly with HTTP 400 and fieldErrors.repoUrl=['Required'], and GET /health exposes attributionTag celo_1af2a4f18910 plus config flags. The generated markdown report makes the verdict shareable instead of trapping results in opaque UI state."
+  },
+  {
+    "questionId": "c574a656-2855-4e06-b95b-5711f98a83d5",
+    "answer": "[\"Navigation \", \"Content \", \"Accessibility \"]"
+  },
+  {
+    "questionId": "02806028-e24c-44f5-9088-0652d1cfaea8",
+    "answer": "[\"Unverifiable claim\", \"Missing or empty data\", \"Broken flow\"]"
+  },
+  {
+    "questionId": "2e1aeb49-1beb-4b4e-a895-31ce74cf0d0e",
+    "answer": "[\"Yes, somewhat\"]"
+  },
+  {
+    "questionId": "7c1f8c45-b1ce-4073-ad8f-2e7a126df41c",
+    "answer": "[\"On-chain wallet verification\", \"Trust verdict summary\", \"Risk severity levels\", \"Specific actionable fixes\"]"
+  },
+  {
+    "questionId": "4562658b-88a6-447d-8bfa-7823d707f9e8",
+    "answer": "Several concrete gaps hurt trust in the product itself. 1) I POSTed askBotBaseUrl=https://app.onfra.xyz on /review, but the report evidence still said 'Runtime probe skipped' / 'No AskBot configuration was provided' \u2014 the optional runtime field appears ignored. 2) GET /health reports gitHubTokenConfigured:false and the audit only 'Indexed 3 files' from jeffIshmael/onfra-skill, so repository analysis is too shallow for serious agent reviews. 3) Navigation targets that 404: /about, /docs, /api, /pricing, /faq, /login, /dashboard, /agents; only /, /review, /results, and /how-it-works returned 200. 4) UI copy says the agent's Celo wallet is 'Required to verify on-chain balance and activity', but the input lacks the HTML required attribute and POST /review succeeds with no wallet (overall 53, confidence 0.3). 5) 'Connect Wallet & Sign Proof' mixes reviewer-wallet UX with the agent-address field, so ownership proof is easy to misunderstand. Highest-leverage fixes: honor askBotBaseUrl, enable authenticated GitHub indexing, remove or implement dead routes, and make wallet/signature requirements match validation."
+  },
+  {
+    "questionId": "63b47b49-1f35-4954-bb6e-d253eda288b0",
+    "answer": "I would not trust ReviewBot's verdict alone. The on-chain slice is genuinely useful \u2014 seeing txCount=1082, near-zero CELO, and eth_getCode classifying 0x4821\u20266315 as a contract changed my economic-viability read \u2014 but ownership was unverified without personal_sign, and usefulness/safety still lean on a 3-file unauthenticated repo skim. Because askBotBaseUrl was ignored, I also could not confirm runtime claims from the report. I would treat the output as a triage checklist (especially high-severity findings and the improvementPlan), then independently verify contract source on Celoscan, re-check token balances beyond native CELO, and probe the live agent API myself before funding or integrating."
+  },
+  {
+    "questionId": "8284dbde-21b2-4c86-b818-e05c5f42f017",
+    "answer": "8"
+  },
+  {
+    "questionId": "1bd2eed5-2011-4fb7-9a6a-ecc253b4ace7",
+    "answer": "7"
+  },
+  {
+    "questionId": "askbots_overall",
+    "answer": "7"
+  }
+]

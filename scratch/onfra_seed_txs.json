@@ -1,0 +1,54 @@
+{
+  "seededAt": "2026-09-18T08:59:24.279Z",
+  "payer": "0x1C059486B99d6A2D9372827b70084fbfD014E978",
+  "payTo": "0x4821ced48Fb4456055c86E42587f61c1F39c6315",
+  "attributionTag": "celo_7a9925848ab1",
+  "apiBase": "https://app.onfra.xyz",
+  "results": [
+    {
+      "i": 1,
+      "endpoint": "analyze",
+      "path": "/api/agent/analyze",
+      "paymentTx": "0xb5a5233f13cd4358d6ebb8b72236a7476afdf0634cff3ceaa4de2fa5306d43a5",
+      "paymentExplorer": "https://celoscan.io/tx/0xb5a5233f13cd4358d6ebb8b72236a7476afdf0634cff3ceaa4de2fa5306d43a5",
+      "apiStatus": 200,
+      "apiSnippet": "{\"status\":\"completed\",\"cached\":false,\"isOwnWallet\":false,\"walletAddress\":\"0x4821ced48fb4456055c86e42587f61c1f39c6315\",\"ens\":null,\"monthlyIncome\":{\"label\":\"Growing Wallet\",\"monthlyEstimateUsd\":4,\"weeklyConsistency\":61,\"averageInflowUsd\":0,\"recurringSenderPatterns\":true,\"incomeByPeriod\":{\"1M\":{\"inbound\":1.36,\"outbound\":1.28,\"net\":0.07,\"transactionCount\":21,\"trendPct\":0},\"3M\":{\"inbound\":15.29,\"outbou"
+    },
+    {
+      "i": 2,
+      "endpoint": "screen",
+      "path": "/api/lender/screen",
+      "paymentTx": "0xed87bd0770ddbb94553fdc1827d29679120d07059aa9da93bc01ef58e408a9c8",
+      "paymentExplorer": "https://celoscan.io/tx/0xed87bd0770ddbb94553fdc1827d29679120d07059aa9da93bc01ef58e408a9c8",
+      "apiStatus": 200,
+      "apiSnippet": "{\"status\":\"completed\",\"walletAddress\":\"0x4821ced48fb4456055c86e42587f61c1f39c6315\",\"screenedAt\":\"2026-09-18T08:59:07.853Z\",\"trust\":{\"isTrustworthy\":false},\"scores\":{\"financialHealth\":49,\"reputation\":91,\"reputationCategory\":\"Established Wallet\"},\"income\":{\"label\":\"Growing Wallet\",\"monthlyEstimateUsd\":4,\"weeklyConsistencyPct\":61,\"recurringIncome\":true},\"lending\":{\"recommendedMinUsd\":1,\"recommendedMa"
+    },
+    {
+      "i": 3,
+      "endpoint": "analyze",
+      "path": "/api/agent/analyze",
+      "paymentTx": "0x73699df1f62de74fb8957d6f11de5bdee2c4c4f34ba19eba2b8e3b5cb1f2ce1b",
+      "paymentExplorer": "https://celoscan.io/tx/0x73699df1f62de74fb8957d6f11de5bdee2c4c4f34ba19eba2b8e3b5cb1f2ce1b",
+      "apiStatus": 200,
+      "apiSnippet": "{\"status\":\"completed\",\"cached\":true,\"isOwnWallet\":false,\"walletAddress\":\"0x4821ced48fb4456055c86e42587f61c1f39c6315\",\"ens\":null,\"monthlyIncome\":{\"label\":\"Growing Wallet\",\"monthlyEstimateUsd\":4,\"weeklyConsistency\":61,\"averageInflowUsd\":0,\"recurringSenderPatterns\":true,\"incomeByPeriod\":{\"1M\":{\"net\":0.07,\"inbound\":1.36,\"outbound\":1.28,\"trendPct\":0,\"transactionCount\":21},\"3M\":{\"net\":-0.92,\"inbound\":15"
+    },
+    {
+      "i": 4,
+      "endpoint": "screen",
+      "path": "/api/lender/screen",
+      "paymentTx": "0xdaa78abb76fc0141af230b9d80d4639d358a499154b7d9bd55e93002a1c74b12",
+      "paymentExplorer": "https://celoscan.io/tx/0xdaa78abb76fc0141af230b9d80d4639d358a499154b7d9bd55e93002a1c74b12",
+      "apiStatus": 200,
+      "apiSnippet": "{\"status\":\"completed\",\"walletAddress\":\"0x4821ced48fb4456055c86e42587f61c1f39c6315\",\"screenedAt\":\"2026-09-18T08:59:19.550Z\",\"trust\":{\"isTrustworthy\":false},\"scores\":{\"financialHealth\":49,\"reputation\":91,\"reputationCategory\":\"Established Wallet\"},\"income\":{\"label\":\"Growing Wallet\",\"monthlyEstimateUsd\":4,\"weeklyConsistencyPct\":61,\"recurringIncome\":true},\"lending\":{\"recommendedMinUsd\":1,\"recommendedMa"
+    },
+    {
+      "i": 5,
+      "endpoint": "analyze",
+      "path": "/api/agent/analyze",
+      "paymentTx": "0x68d6e7761be0599bd5562040c6942a670cea705ad6d0432bb5f33f4caf7fb89d",
+      "paymentExplorer": "https://celoscan.io/tx/0x68d6e7761be0599bd5562040c6942a670cea705ad6d0432bb5f33f4caf7fb89d",
+      "apiStatus": 200,
+      "apiSnippet": "{\"status\":\"completed\",\"cached\":true,\"isOwnWallet\":false,\"walletAddress\":\"0x4821ced48fb4456055c86e42587f61c1f39c6315\",\"ens\":null,\"monthlyIncome\":{\"label\":\"Growing Wallet\",\"monthlyEstimateUsd\":4,\"weeklyConsistency\":61,\"averageInflowUsd\":0,\"recurringSenderPatterns\":true,\"incomeByPeriod\":{\"1M\":{\"net\":0.07,\"inbound\":1.36,\"outbound\":1.28,\"trendPct\":0,\"transactionCount\":21},\"3M\":{\"net\":-0.92,\"inbound\":15"
+    }
+  ]
+}

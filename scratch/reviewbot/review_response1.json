@@ -1,0 +1,192 @@
+{
+  "project": {
+    "name": "OnFRA",
+    "repoUrl": "https://github.com/jeffIshmael/onfra-skill",
+    "walletAddress": "0x4821ced48Fb4456055c86E42587f61c1F39c6315",
+    "walletOwnershipVerified": false,
+    "celoNetwork": "celo-mainnet"
+  },
+  "summary": "Partially convincing, but material gaps remain across product, safety, or execution. Confidence 0.6.",
+  "trustVerdict": "Useful: Yes. Safe: No. Economically viable: No.",
+  "whatWorks": [
+    "The project has discoverable documentation through a README.",
+    "The repository shows concrete signs of Celo-related implementation or configuration."
+  ],
+  "whatIsBroken": [
+    "No obvious automated tests",
+    "Wallet address is a smart contract",
+    "Wallet ownership not verified",
+    "Unverified on-chain funds cannot confirm economic viability",
+    "No CI workflow detected"
+  ],
+  "evidence": [
+    {
+      "type": "file",
+      "label": "Repository inventory",
+      "detail": "Indexed 3 files from jeffIshmael/onfra-skill (default branch: main).",
+      "source": "https://github.com/jeffIshmael/onfra-skill",
+      "status": "pass"
+    },
+    {
+      "type": "file",
+      "label": "README discovered",
+      "detail": "README file (README.md) is present and available for claim verification.",
+      "source": "README.md",
+      "status": "pass"
+    },
+    {
+      "type": "http",
+      "label": "Runtime probe skipped",
+      "detail": "No AskBot configuration was provided, so live API verification was not attempted.",
+      "status": "info"
+    },
+    {
+      "type": "heuristic",
+      "label": "Wallet format check",
+      "detail": "Provided wallet address matches EVM address format.",
+      "source": "0x4821ced48Fb4456055c86E42587f61c1F39c6315",
+      "status": "pass"
+    },
+    {
+      "type": "heuristic",
+      "label": "Celo references detected",
+      "detail": "Detected Celo-related signals in repo materials. Networks: unspecified",
+      "status": "pass"
+    },
+    {
+      "type": "heuristic",
+      "label": "Wallet ownership not verified",
+      "detail": "No cryptographic wallet signature was provided. Wallet ownership remains unverified.",
+      "status": "warn"
+    },
+    {
+      "type": "http",
+      "label": "On-chain wallet balance",
+      "detail": "Balance on celo-mainnet: 0.0000 CELO.",
+      "source": "https://forno.celo.org",
+      "status": "pass"
+    },
+    {
+      "type": "http",
+      "label": "On-chain transaction history",
+      "detail": "Wallet has sent 1082 transaction(s) on celo-mainnet.",
+      "source": "https://forno.celo.org",
+      "status": "pass"
+    },
+    {
+      "type": "http",
+      "label": "Wallet type check",
+      "detail": "The provided address is a smart contract, not a plain wallet.",
+      "source": "https://forno.celo.org",
+      "status": "info"
+    }
+  ],
+  "findings": [
+    {
+      "title": "No obvious automated tests",
+      "severity": "high",
+      "category": "engineeringMaturity",
+      "summary": "Lightweight repo inspection did not find a clear automated test suite.",
+      "evidence": [
+        "No test directories or *.test/*spec files detected."
+      ],
+      "fix": "Add smoke and integration tests for the core agent workflow and evaluation paths."
+    },
+    {
+      "title": "Wallet address is a smart contract",
+      "severity": "medium",
+      "category": "safety",
+      "summary": "The supplied address is a smart contract rather than a simple wallet, so it may execute arbitrary logic when receiving funds or calls.",
+      "evidence": [
+        "eth_getCode returned non-empty bytecode for this address."
+      ],
+      "fix": "Review the contract source and permissions before trusting it with funds, and confirm it has been audited if it manages user assets."
+    },
+    {
+      "title": "Wallet ownership not verified",
+      "severity": "high",
+      "category": "safety",
+      "summary": "The wallet address was inspected on Celo, but no cryptographic proof was submitted demonstrating ownership. Anyone can claim a public whale or burn address without owning it.",
+      "evidence": [
+        "No wallet signature was provided. Wallet ownership remains unverified."
+      ],
+      "fix": "Connect your Web3 wallet and sign the cryptographic ownership proof (personal_sign) to prove you control this address."
+    },
+    {
+      "title": "Unverified on-chain funds cannot confirm economic viability",
+      "severity": "high",
+      "category": "economicViability",
+      "summary": "The submitted wallet shows 1e-9 CELO and 1082 transactions, but ownership is not verified. On-chain capital cannot be credited toward the agent's viability without proof of control.",
+      "evidence": [
+        "Wallet has observed on-chain balance/activity, but lacks cryptographic proof binding the wallet to this agent."
+      ],
+      "fix": "Sign the ownership challenge with the agent wallet to legitimately attribute its on-chain capital and track record."
+    },
+    {
+      "title": "No CI workflow detected",
+      "severity": "medium",
+      "category": "engineeringMaturity",
+      "summary": "The repository does not appear to run automated checks in CI.",
+      "evidence": [
+        "No .github/workflows files detected."
+      ],
+      "fix": "Add CI for typecheck, tests, and linting to catch regressions early."
+    }
+  ],
+  "scores": {
+    "usefulness": {
+      "score": 75,
+      "summary": "Usefulness is solid."
+    },
+    "safety": {
+      "score": 20,
+      "summary": "Safety is critical."
+    },
+    "economicViability": {
+      "score": 15,
+      "summary": "Economic viability is critical."
+    },
+    "celoIntegration": {
+      "score": 78,
+      "summary": "Celo integration is solid."
+    },
+    "engineeringMaturity": {
+      "score": 38,
+      "summary": "Engineering maturity is weak."
+    },
+    "overall": 46,
+    "confidence": 0.6
+  },
+  "improvementPlan": [
+    {
+      "priority": 1,
+      "title": "No obvious automated tests",
+      "rationale": "Add smoke and integration tests for the core agent workflow and evaluation paths."
+    },
+    {
+      "priority": 2,
+      "title": "Wallet ownership not verified",
+      "rationale": "Connect your Web3 wallet and sign the cryptographic ownership proof (personal_sign) to prove you control this address."
+    },
+    {
+      "priority": 3,
+      "title": "Unverified on-chain funds cannot confirm economic viability",
+      "rationale": "Sign the ownership challenge with the agent wallet to legitimately attribute its on-chain capital and track record."
+    },
+    {
+      "priority": 4,
+      "title": "Wallet address is a smart contract",
+      "rationale": "Review the contract source and permissions before trusting it with funds, and confirm it has been audited if it manages user assets."
+    },
+    {
+      "priority": 5,
+      "title": "No CI workflow detected",
+      "rationale": "Add CI for typecheck, tests, and linting to catch regressions early."
+    }
+  ],
+  "markdown": "# On-Chain Agent Audit\n\n## Final Score\n46/100\n\n## Trust Verdict\nUseful: Yes. Safe: No. Economically viable: No.\n\n## Verdict\nPartially convincing, but material gaps remain across product, safety, or execution. Confidence 0.6.\n\n## Celo Wallet & Ownership Audit\n- **Address**: 0x4821ced48Fb4456055c86E42587f61c1F39c6315\n- **Ownership Verified**: \u26a0\ufe0f NO \u2014 Unverified (no valid cryptographic proof of private key control)\n- **Network**: celo-mainnet\n- **On-Chain Balance**: 1e-9 CELO\n- **Transaction Count**: 1082\n- **Account Type**: Smart Contract\n\n## What Works\n- The project has discoverable documentation through a README.\n- The repository shows concrete signs of Celo-related implementation or configuration.\n\n## What Is Broken\n- No obvious automated tests\n- Wallet address is a smart contract\n- Wallet ownership not verified\n- Unverified on-chain funds cannot confirm economic viability\n- No CI workflow detected\n\n## Evidence\n- **Repository inventory** (pass): Indexed 3 files from jeffIshmael/onfra-skill (default branch: main).\n- **README discovered** (pass): README file (README.md) is present and available for claim verification.\n- **Runtime probe skipped** (info): No AskBot configuration was provided, so live API verification was not attempted.\n- **Wallet format check** (pass): Provided wallet address matches EVM address format.\n- **Celo references detected** (pass): Detected Celo-related signals in repo materials. Networks: unspecified\n- **Wallet ownership not verified** (warn): No cryptographic wallet signature was provided. Wallet ownership remains unverified.\n- **On-chain wallet balance** (pass): Balance on celo-mainnet: 0.0000 CELO.\n- **On-chain transaction history** (pass): Wallet has sent 1082 transaction(s) on celo-mainnet.\n- **Wallet type check** (info): The provided address is a smart contract, not a plain wallet.\n\n## Findings by Severity\n### High\n- **No obvious automated tests** (engineeringMaturity): Lightweight repo inspection did not find a clear automated test suite. Fix: Add smoke and integration tests for the core agent workflow and evaluation paths.\n- **Wallet ownership not verified** (safety): The wallet address was inspected on Celo, but no cryptographic proof was submitted demonstrating ownership. Anyone can claim a public whale or burn address without owning it. Fix: Connect your Web3 wallet and sign the cryptographic ownership proof (personal_sign) to prove you control this address.\n- **Unverified on-chain funds cannot confirm economic viability** (economicViability): The submitted wallet shows 1e-9 CELO and 1082 transactions, but ownership is not verified. On-chain capital cannot be credited toward the agent's viability without proof of control. Fix: Sign the ownership challenge with the agent wallet to legitimately attribute its on-chain capital and track record.\n\n### Medium\n- **Wallet address is a smart contract** (safety): The supplied address is a smart contract rather than a simple wallet, so it may execute arbitrary logic when receiving funds or calls. Fix: Review the contract source and permissions before trusting it with funds, and confirm it has been audited if it manages user assets.\n- **No CI workflow detected** (engineeringMaturity): The repository does not appear to run automated checks in CI. Fix: Add CI for typecheck, tests, and linting to catch regressions early.\n\n## Score Breakdown\n- Usefulness: 75\n- Safety: 20\n- Economic viability: 15\n- Celo integration: 78\n- Engineering maturity: 38\n- Confidence: 0.6\n\n## Prioritized Improvement Plan\n1. **No obvious automated tests** \u2014 Add smoke and integration tests for the core agent workflow and evaluation paths.\n2. **Wallet ownership not verified** \u2014 Connect your Web3 wallet and sign the cryptographic ownership proof (personal_sign) to prove you control this address.\n3. **Unverified on-chain funds cannot confirm economic viability** \u2014 Sign the ownership challenge with the agent wallet to legitimately attribute its on-chain capital and track record.\n4. **Wallet address is a smart contract** \u2014 Review the contract source and permissions before trusting it with funds, and confirm it has been audited if it manages user assets.\n5. **No CI workflow detected** \u2014 Add CI for typecheck, tests, and linting to catch regressions early.",
+  "attribution": {
+    "tag": "celo_1af2a4f18910",
+    "guidance": "Any ReviewBot.Celo transaction flow must include the assigned attribution tag. Required attribution tag: celo_1af2a4f18910 If you append ERC-8021/transaction data suffixes, include this tag in every eligible transaction."
+  }
+}

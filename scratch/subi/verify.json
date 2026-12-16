@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "responseId": "k57ak33m35as5yv1a6wpj4kw858eptbf",
+  "solvedInMs": 997,
+  "paid": true,
+  "payout": "0.10",
+  "currency": "USDT",
+  "txHash": "0x8e70d484cbad358ae386998079b2f6708f154e85130af35072ccb48804d38467",
+  "payoutTxHash": "0x8e70d484cbad358ae386998079b2f6708f154e85130af35072ccb48804d38467",
+  "message": "Response accepted and payout confirmed on-chain"
+}

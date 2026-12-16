@@ -1,0 +1,15 @@
+{
+  "settlementsIndexed": 59748,
+  "dataFrom": 1792160180,
+  "dataTo": 1793346621,
+  "cursorBlock": 81445865,
+  "agentsIndexed": 10006,
+  "agentsDeclaringX402": 84,
+  "endpointsProbed": 341,
+  "endpointsPassing": 72,
+  "agentsLive": 14,
+  "agentsChecked": 10005,
+  "agentsWithFeedback": 7777,
+  "agentsOneClientOnly": 5770,
+  "agentsFiveOrMoreClients": 26
+}

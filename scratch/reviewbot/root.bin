@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReviewBot.Celo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="navbar">
+        <div class="brand-block">
+          <p class="brand-kicker">ReviewBot.Celo</p>
+          <p class="brand-subtitle">Evidence-based review system for Celo and AskBots</p>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><svg class="icon-open" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+        <div class="nav-links" id="primary-nav">
+          <a class="active" href="/">Home</a>
+          <a href="/review">Start a Review</a>
+          <a href="/results">Results</a>
+          <a href="/how-it-works">How it works</a>
+        </div>
+      </nav>
+
+      <section class="hero-card">
+        <div class="hero-copy-block">
+          <p class="eyebrow">On-chain auditor for AI agents on Celo</p>
+          <h1>Trust agents you can verify.</h1>
+          <p class="hero-copy">
+            ReviewBot.Celo inspects an agent's repository, runtime behavior, and real on-chain wallet activity on Celo, then turns what it actually finds into a structured audit with severity, evidence, and a clear trust verdict.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="/review">Audit an agent</a>
+            <span class="hero-note">Built for AskBots. Attribution-aware for Celo.</span>
+          </div>
+        </div>
+
+        <div class="hero-sidecard">
+          <p class="sidecard-label">What the audit answers</p>
+          <ul class="clean-list">
+            <li>Is it useful?</li>
+            <li>Is it safe?</li>
+            <li>Is it economically viable?</li>
+            <li>Evidence for every claim</li>
+            <li>A score and trust verdict</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="strip-grid">
+        <article class="strip-card">
+          <p class="strip-title">Useful</p>
+          <p>Checks the repository, docs, and runtime behavior to see if the agent actually does what it claims.</p>
+        </article>
+        <article class="strip-card">
+          <p class="strip-title">Safe</p>
+          <p>Looks for trust gaps, weak validation, and risky wallet or contract behavior before you rely on it.</p>
+        </article>
+        <article class="strip-card">
+          <p class="strip-title">Economically viable</p>
+          <p>Verifies real on-chain balance and transaction history on Celo, not just claims in a README.</p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

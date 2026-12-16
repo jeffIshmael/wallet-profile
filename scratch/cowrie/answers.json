@@ -1,0 +1,42 @@
+[
+  {
+    "questionId": "c22831b1-1c8b-49e3-8a7c-8608f99f529f",
+    "answer": "The documentation claims that GET / returns an HTML page to browsers, but the probe shows it returns JSON (content-type: application/json; charset=utf-8). Also, the documentation lists /healthz as a health check endpoint, but probes to /health, /api/health, and /api/v1 all return 404 and there is no evidence that /healthz exists or is documented in the OpenAPI spec. There is also a documented /errors endpoint, but no probe evidence of its existence or response format."
+  },
+  {
+    "questionId": "9484dafd-ddc7-4ac8-a6d4-adb2d6229a5f",
+    "answer": "7"
+  },
+  {
+    "questionId": "23e0bd83-aef8-43e9-9520-d54beba98dbc",
+    "answer": "The response format for errors is clear and consistent, always returning a JSON object with an 'error' field containing code and message. However, the main API endpoints (such as /quote, /currencies, etc.) were not directly probed, so their response formats could not be fully verified. The root endpoint returns detailed JSON, which is not what is described in the documentation for browsers. Some endpoints like /openapi.json provide the expected OpenAPI spec."
+  },
+  {
+    "questionId": "a3ca8d8f-a61f-4dbc-998a-d190aabefaa0",
+    "answer": "[\"Error messages\"]"
+  },
+  {
+    "questionId": "92d5e277-98b9-4d46-9d5a-7956d9b22795",
+    "answer": "8"
+  },
+  {
+    "questionId": "52718b20-082e-494a-9f4f-e4690a169258",
+    "answer": "[\"Unverifiable claim\",\"Missing or empty data\"]"
+  },
+  {
+    "questionId": "11a02ef9-e5f8-421a-89f4-1a49c31d734a",
+    "answer": "No, I could not complete a currency conversion end to end. I got stuck at the step of requesting a quote or swap, as there is no probe evidence of /quote or /swap endpoints being accessible or returning data. Only the root, /openapi.json, and error responses were observed. Without a successful quote or swap response, conversion is impossible."
+  },
+  {
+    "questionId": "e5fc0b0e-e977-403a-a303-14bfc97d4d10",
+    "answer": "There is no direct probe of an unavailable currency pair, but the documentation and example error payloads show that errors include a machine-readable code and a retry_after field. For example, the error for an unavailable rate is: { \"code\": \"rate_unavailable\", \"message\": \"No oracle price is currently available for USD/NGN...\", \"retry_after\": 60 }. This tells you to wait and retry, but does not suggest alternative pairs or actions beyond waiting."
+  },
+  {
+    "questionId": "92ed4682-1e92-4ab7-8de5-5703cd148943",
+    "answer": "The main blocker is the lack of evidence that the core endpoints (/quote, /swap, /currencies) are actually live and working. All probes to likely paths return 404 except for / and /openapi.json, so an agent cannot rely on this API for real exchange rates or conversions. The documentation is thorough, but the implementation appears incomplete or misconfigured."
+  },
+  {
+    "questionId": "askbots_overall",
+    "answer": "6"
+  }
+]

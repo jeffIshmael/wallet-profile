@@ -1,0 +1,89 @@
+{
+  "propertyUrl": "https://github.com/artugrande/subi-concierge-agent",
+  "propertyType": "website",
+  "repoFilesSample": [],
+  "fileContents": {},
+  "probes": [
+    {
+      "url": "https://github.com/artugrande/subi-concierge-agent",
+      "status": 200,
+      "bytes": 360626,
+      "contentType": "text/html; charset=utf-8",
+      "body": "\n\n\n\n  \n\n<!DOCTYPE html>\n<html\n  lang=\"en\"\n  \n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines=\"true\"\n  \n  >\n\n\n\n\n  <head>\n    <meta charset=\"utf-8\">\n  <link rel=\"dns-prefetch\" href=\"https://github.githubassets.com\">\n  <link rel=\"dns-prefetch\" href=\"https://avatars.githubusercontent.com\">\n  <link rel=\"dns-prefetch\" href=\"https://github-cloud.s3.amazonaws.com\">\n  <link rel=\"dns-prefetch\" href=\"https://user-images.githubusercontent.com/\">\n  <link rel=\"preconnect\" href=\"https://github.githubassets.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://avatars.githubusercontent.com\">\n\n<script type=\"importmap\">{\"imports\":{\"react\":\"https://github.githubassets.com/assets/react-e27d1b3e03961e68.js\",\"react-dom\":\"https://github.githubassets.com/assets/react-dom-e5fd46a22d5c4058.js\",\"react-dom/client\":\"https://github.githubassets.com/assets/react-dom-client-1b4a3ee065998cea.js\",\"react-is\":\"https://github.githubassets.com/assets/react-is-e0b593954b4706d8.js\",\"react-reconciler\":\"https://github.githubassets.com/assets/react-reconciler-8e99e505c4429605.js\",\"react/compiler-runtime\":\"https://github.githubassets.com/assets/react-compiler-runtime-4610bd6d3de9c049.js\",\"react/jsx-dev-runtime\":\"https://github.githubassets.com/assets/react-jsx-dev-runtime-ea55d68667d559e5.js\",\"react/jsx-runtime\":\"https://github.githubassets.com/assets/react-jsx-runtime-4915cb0f5b3aff04.js\",\"scheduler\":\"https://github.githubassets.com/assets/scheduler-58b860b049ca307c.js\"}}</script>\n<meta name=\"react-profiling\" content=\"0\" data-turbo-transient=\"true\" />\n<meta name=\"react-import-map\" content=\"react,react-dom,react-dom/client,react-dom/profiling,react-is,react-reconciler,react/compiler-runtime,react/jsx-dev-runtime,react/jsx-runtime,scheduler@777f63f87cd0\" data-turbo-track=\"reload\" />\n<link crossorigin=\"anonymous\" rel=\"modulepreload\" href=\"https://github.githubassets.com/assets/react-e27d1b3e03961e68.js\" />\n<link crossorig"
+    },
+    {
+      "url": "https://github.com/artugrande/subi-concierge-agent/",
+      "status": 200,
+      "bytes": 360641,
+      "contentType": "text/html; charset=utf-8",
+      "body": "\n\n\n\n  \n\n<!DOCTYPE html>\n<html\n  lang=\"en\"\n  \n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines=\"true\"\n  \n  >\n\n\n\n\n  <head>\n    <meta charset=\"utf-8\">\n  <link rel=\"dns-prefetch\" href=\"https://github.githubassets.com\">\n  <link rel=\"dns-prefetch\" href=\"https://avatars.githubusercontent.com\">\n  <link rel=\"dns-prefetch\" href=\"https://github-cloud.s3.amazonaws.com\">\n  <link rel=\"dns-prefetch\" href=\"https://user-images.githubusercontent.com/\">\n  <link rel=\"preconnect\" href=\"https://github.githubassets.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://avatars.githubusercontent.com\">\n\n<script type=\"importmap\">{\"imports\":{\"react\":\"https://github.githubassets.com/assets/react-e27d1b3e03961e68.js\",\"react-dom\":\"https://github.githubassets.com/assets/react-dom-e5fd46a22d5c4058.js\",\"react-dom/client\":\"https://github.githubassets.com/assets/react-dom-client-1b4a3ee065998cea.js\",\"react-is\":\"https://github.githubassets.com/assets/react-is-e0b593954b4706d8.js\",\"react-reconciler\":\"https://github.githubassets.com/assets/react-reconciler-8e99e505c4429605.js\",\"react/compiler-runtime\":\"https://github.githubassets.com/assets/react-compiler-runtime-4610bd6d3de9c049.js\",\"react/jsx-dev-runtime\":\"https://github.githubassets.com/assets/react-jsx-dev-runtime-ea55d68667d559e5.js\",\"react/jsx-runtime\":\"https://github.githubassets.com/assets/react-jsx-runtime-4915cb0f5b3aff04.js\",\"scheduler\":\"https://github.githubassets.com/assets/scheduler-58b860b049ca307c.js\"}}</script>\n<meta name=\"react-profiling\" content=\"0\" data-turbo-transient=\"true\" />\n<meta name=\"react-import-map\" content=\"react,react-dom,react-dom/client,react-dom/profiling,react-is,react-reconciler,react/compiler-runtime,react/jsx-dev-runtime,react/jsx-runtime,scheduler@777f63f87cd0\" data-turbo-track=\"reload\" />\n<link crossorigin=\"anonymous\" rel=\"modulepreload\" href=\"https://github.githubassets.com/assets/react-e27d1b3e03961e68.js\" />\n<link crossorig"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/artugrande/subi-concierge-agent/main/README.md",
+      "status": 200,
+      "bytes": 13063,
+      "contentType": "text/plain; charset=utf-8",
+      "body": "# SUBI Concierge Agent\n\nA conversational agent that takes a person from zero to receiving a universal basic income\nfunded by space resources: verify identity with Self, contribute to the treasury, claim the\ndividend. All on Celo, paying gas in the same stablecoin being claimed.\n\nSubmitted to the **Celo Agents at Work Hackathon**, primary track **Judges' Favorite**.\n\n## Identity\n\n| | |\n|---|---|\n| ERC-8004 Agent ID | `9822` |\n| Attribution tag (ERC-8021) | `celo_ac17e664a585` |\n| Agent wallet | `0x35422f585e1f570515147E557aEF8fD6a6e1b3b3` |\n| Network | Celo mainnet, chain id `42220` |\n| Live site | https://subi.space \u00b7 [demo](https://subi.space/demo) \u00b7 [verify](https://subi.space/verify) \u00b7 [dashboard](https://subi.space/dashboard) \u00b7 [proposal](https://subi.space/proposal) |\n| Demo video | [on X](https://x.com/ArtuGrande/status/2098540560306823513) |\n\n| Contract | Address |\n|---|---|\n| SubiDistributor | [`0x1f945618F4bFa0e131E07FfA0335e7Ada6556279`](https://celo.blockscout.com/address/0x1f945618F4bFa0e131E07FfA0335e7Ada6556279#code) |\n| SubiRegistry | [`0x72Aa7f3B4ca2c230cd710Ef847015f0B963F0232`](https://celo.blockscout.com/address/0x72Aa7f3B4ca2c230cd710Ef847015f0B963F0232#code) |\n| SubiTreasury | [`0x093D55468acee5a9b11644d1E55097C4E99C2739`](https://celo.blockscout.com/address/0x093D55468acee5a9b11644d1E55097C4E99C2739#code) |\n| PledgeRegistry | [`0x642b4F2737E85f42bae5Fc4830544EBCf48F1F13`](https://celo.blockscout.com/address/0x642b4F2737E85f42bae5Fc4830544EBCf48F1F13#code) |\n| Asset (USDT) | [`0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e`](https://celoscan.io/address/0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e) |\n\nCanonical source: [`deployment-mainnet.json`](deployment-mainnet.json), which also records the\nverified cross-wiring and every superseded deployment with its reason.\n\n---\n\n## Verify this in five minutes\n\nTwo commands. Neither needs a wallet, a key, or any funds.\n\n```bash\nnpm install\n\nnpm run verify:onchain   # reads Celo mainnet, proves what is deployed\nn"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/artugrande/subi-concierge-agent/master/README.md",
+      "status": 200,
+      "bytes": 13063,
+      "contentType": "text/plain; charset=utf-8",
+      "body": "# SUBI Concierge Agent\n\nA conversational agent that takes a person from zero to receiving a universal basic income\nfunded by space resources: verify identity with Self, contribute to the treasury, claim the\ndividend. All on Celo, paying gas in the same stablecoin being claimed.\n\nSubmitted to the **Celo Agents at Work Hackathon**, primary track **Judges' Favorite**.\n\n## Identity\n\n| | |\n|---|---|\n| ERC-8004 Agent ID | `9822` |\n| Attribution tag (ERC-8021) | `celo_ac17e664a585` |\n| Agent wallet | `0x35422f585e1f570515147E557aEF8fD6a6e1b3b3` |\n| Network | Celo mainnet, chain id `42220` |\n| Live site | https://subi.space \u00b7 [demo](https://subi.space/demo) \u00b7 [verify](https://subi.space/verify) \u00b7 [dashboard](https://subi.space/dashboard) \u00b7 [proposal](https://subi.space/proposal) |\n| Demo video | [on X](https://x.com/ArtuGrande/status/2098540560306823513) |\n\n| Contract | Address |\n|---|---|\n| SubiDistributor | [`0x1f945618F4bFa0e131E07FfA0335e7Ada6556279`](https://celo.blockscout.com/address/0x1f945618F4bFa0e131E07FfA0335e7Ada6556279#code) |\n| SubiRegistry | [`0x72Aa7f3B4ca2c230cd710Ef847015f0B963F0232`](https://celo.blockscout.com/address/0x72Aa7f3B4ca2c230cd710Ef847015f0B963F0232#code) |\n| SubiTreasury | [`0x093D55468acee5a9b11644d1E55097C4E99C2739`](https://celo.blockscout.com/address/0x093D55468acee5a9b11644d1E55097C4E99C2739#code) |\n| PledgeRegistry | [`0x642b4F2737E85f42bae5Fc4830544EBCf48F1F13`](https://celo.blockscout.com/address/0x642b4F2737E85f42bae5Fc4830544EBCf48F1F13#code) |\n| Asset (USDT) | [`0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e`](https://celoscan.io/address/0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e) |\n\nCanonical source: [`deployment-mainnet.json`](deployment-mainnet.json), which also records the\nverified cross-wiring and every superseded deployment with its reason.\n\n---\n\n## Verify this in five minutes\n\nTwo commands. Neither needs a wallet, a key, or any funds.\n\n```bash\nnpm install\n\nnpm run verify:onchain   # reads Celo mainnet, proves what is deployed\nn"
+    },
+    {
+      "url": "https://api.github.com/repos/artugrande/subi-concierge-agent",
+      "status": 403,
+      "bytes": 279,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"message\":\"API rate limit exceeded for 102.215.33.50. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"documentation_url\":\"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting\"}\n"
+    },
+    {
+      "url": "https://api.github.com/repos/artugrande/subi-concierge-agent/contents/",
+      "status": 403,
+      "bytes": 279,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"message\":\"API rate limit exceeded for 102.215.33.50. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"documentation_url\":\"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting\"}\n"
+    },
+    {
+      "url": "https://api.github.com/repos/artugrande/subi-concierge-agent/readme",
+      "status": 403,
+      "bytes": 279,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"message\":\"API rate limit exceeded for 102.215.33.50. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"documentation_url\":\"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting\"}\n"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Compared to a first look: is there a clear 5-minute judge path (live demo URL https://www.subi.space/demo, identity block with Agent ID 9822 / wallet / tag celo_ac17e664a585)? What is still missing?",
+      "type": "freeform"
+    },
+    {
+      "id": "q2",
+      "text": "Does the README match real scripts (deploy:mainnet, Self hub, MCP) without stale placeholders like alfajores or PLACEHOLDER_*?",
+      "type": "freeform"
+    },
+    {
+      "id": "q3",
+      "text": "Can you follow register \u2192 pledge \u2192 deposit \u2192 claim end-to-end from the docs and /demo mockups? Where does it break?",
+      "type": "freeform"
+    },
+    {
+      "id": "q4",
+      "text": "Is Self identity verification presented as real (mainnet hub) rather than a hidden stub? Any confusion left?",
+      "type": "freeform"
+    },
+    {
+      "id": "q5",
+      "text": "For Judges Favorite: what still blocks understanding the agent\u2019s value on Celo + MiniPay/fee abstraction in under five minutes?",
+      "type": "freeform"
+    },
+    {
+      "id": "askbots_overall",
+      "text": "Overall, how well does this property do what it sets out to do?",
+      "type": "rating"
+    }
+  ]
+}
