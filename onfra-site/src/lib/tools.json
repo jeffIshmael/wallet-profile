@@ -1,1582 +1,1561 @@
 [
- {
-  "name": "find_payments",
-  "title": "Find payments",
-  "group": "Payments",
-  "short": "Finds payments by amount, token, date, person or direction",
-  "ask": "What were my last payments?",
-  "description": "Finds payments from a description: by amount, token, sent or received, date, person, or biggest first. With no filters it returns the newest. Leave period out to search as far back as needed.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "amount",
-    "type": "number",
-    "required": false,
-    "description": "The amount they remember, in the token, or in US dollars when no token is named"
-   },
-   {
-    "name": "token",
-    "type": "string",
-    "required": false,
-    "description": "USDT, USDC, USDm, CELO or another symbol"
-   },
-   {
-    "name": "direction",
-    "type": "\"in\" | \"out\" | \"any\"",
-    "required": false,
-    "default": "any",
-    "description": "in = received, out = sent"
-   },
-   {
-    "name": "with_address",
-    "type": "string",
-    "required": false,
-    "description": "Only payments with this other wallet"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   },
-   {
-    "name": "order",
-    "type": "\"newest\" | \"largest\"",
-    "required": false,
-    "default": "newest",
-    "description": ""
-   },
-   {
-    "name": "limit",
-    "type": "integer",
-    "required": false,
-    "default": 5,
-    "description": "1 when they want one payment"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "amount": {
-     "description": "The amount they remember, in the token, or in US dollars when no token is named",
-     "type": "number",
-     "exclusiveMinimum": 0
-    },
-    "token": {
-     "description": "USDT, USDC, USDm, CELO or another symbol",
-     "type": "string",
-     "maxLength": 20
-    },
-    "direction": {
-     "default": "any",
-     "description": "in = received, out = sent",
-     "type": "string",
-     "enum": [
-      "in",
-      "out",
-      "any"
-     ]
-    },
-    "with_address": {
-     "description": "Only payments with this other wallet",
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$"
-    },
-    "period": {
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    },
-    "order": {
-     "default": "newest",
-     "type": "string",
-     "enum": [
-      "newest",
-      "largest"
-     ]
-    },
-    "limit": {
-     "default": 5,
-     "description": "1 when they want one payment",
-     "type": "integer",
-     "minimum": 1,
-     "maximum": 25
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "direction": "out",
-   "limit": 2
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "searched": "30d",
-   "data_quality": {
-    "complete": true,
-    "limitations": []
-   },
-   "match": "exact",
-   "total_matches": 3,
-   "payments": [
-    {
-     "direction": "out",
-     "usd": 2,
-     "amount": 2,
-     "token": "USDT",
-     "with": "0x5555555555555555555555555555555555555555",
-     "with_name": null,
-     "is_app": false,
-     "at": "2026-12-15T18:37:38.938Z",
-     "local_time": "15 December 2026, 18:37",
-     "part_of_swap": false,
-     "network_fee_usd": 0.002,
-     "transaction_hash": "0x0000000000000000000000000000000000000000000000000000000000000050"
-    },
-    {
-     "direction": "out",
-     "usd": 20,
-     "amount": 20,
-     "token": "USDT",
-     "with": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
-     "with_name": null,
-     "is_app": false,
-     "at": "2026-12-11T18:37:38.937Z",
-     "local_time": "11 December 2026, 18:37",
-     "part_of_swap": false,
-     "network_fee_usd": 0.002,
-     "transaction_hash": "0x000000000000000000000000000000000000000000000000000000000000000a"
-    }
-   ]
-  }
- },
- {
-  "name": "explain_transaction",
-  "title": "Explain a transaction",
-  "group": "Payments",
-  "short": "What one transaction did, its fee, and why it failed",
-  "ask": "What was this transaction?",
-  "description": "Explains one transaction from its hash: what moved, between whom, the fee, and why it failed if it did.",
-  "price": 0.02,
-  "params": [
-   {
-    "name": "transaction_hash",
-    "type": "string",
-    "required": true,
-    "description": "The transaction to explain"
-   },
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": false,
-    "description": "Whose side to tell it from"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "transaction_hash": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{64}$"
-    },
-    "wallet_address": {
-     "description": "Whose side to tell it from",
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$"
-    }
-   },
-   "required": [
-    "transaction_hash"
-   ]
-  },
-  "exampleInput": {
-   "transaction_hash": "0x0000000000000000000000000000000000000000000000000000000000000050",
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "chain": "celo",
-   "transaction_hash": "0x0000000000000000000000000000000000000000000000000000000000000050",
-   "block_timestamp": "2026-12-15T18:37:38.938Z",
-   "local_time": "15 December 2026, 18:37",
-   "perspective_wallet": "0x1111111111111111111111111111111111111111",
-   "status": "success",
-   "transaction_type": "transfer",
-   "details": {
-    "sender": "0x1111111111111111111111111111111111111111",
-    "recipient": "0x5555555555555555555555555555555555555555",
-    "token_transfers": [
-     {
-      "token": "USDT",
-      "token_address": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
-      "amount": 2,
-      "from": "0x1111111111111111111111111111111111111111",
-      "to": "0x5555555555555555555555555555555555555555"
-     }
+  {
+    "name": "find_payments",
+    "title": "Find payments",
+    "group": "Payments",
+    "short": "Finds payments by amount, token, date, person or direction",
+    "ask": "What were my last payments?",
+    "description": "Finds payments from a description: by amount, token, sent or received, date, person, or biggest first. With no filters it returns the newest. Leave period out to search as far back as needed.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "amount",
+        "type": "number",
+        "required": false,
+        "description": "The amount they remember, in the token, or in US dollars when no token is named"
+      },
+      {
+        "name": "token",
+        "type": "string",
+        "required": false,
+        "description": "USDT, USDC, USDm, CELO or another symbol"
+      },
+      {
+        "name": "direction",
+        "type": "\"in\" | \"out\" | \"any\"",
+        "required": false,
+        "default": "any",
+        "description": "in = received, out = sent"
+      },
+      {
+        "name": "with_address",
+        "type": "string",
+        "required": false,
+        "description": "Only payments with this other wallet"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      },
+      {
+        "name": "order",
+        "type": "\"newest\" | \"largest\"",
+        "required": false,
+        "default": "newest",
+        "description": ""
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "default": 5,
+        "description": "1 when they want one payment"
+      }
     ],
-    "network_fee_usd": 0.002
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": []
-   }
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "amount": {
+          "description": "The amount they remember, in the token, or in US dollars when no token is named",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "token": {
+          "description": "USDT, USDC, USDm, CELO or another symbol",
+          "type": "string",
+          "maxLength": 20
+        },
+        "direction": {
+          "default": "any",
+          "description": "in = received, out = sent",
+          "type": "string",
+          "enum": [
+            "in",
+            "out",
+            "any"
+          ]
+        },
+        "with_address": {
+          "description": "Only payments with this other wallet",
+          "type": "string"
+        },
+        "period": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        },
+        "order": {
+          "default": "newest",
+          "type": "string",
+          "enum": [
+            "newest",
+            "largest"
+          ]
+        },
+        "limit": {
+          "default": 5,
+          "description": "1 when they want one payment",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "direction": "out",
+      "limit": 2
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "searched": "30d",
+      "data_quality": {
+        "complete": true,
+        "limitations": []
+      },
+      "match": "exact",
+      "total_matches": 3,
+      "payments": [
+        {
+          "direction": "out",
+          "usd": 2,
+          "amount": 2,
+          "token": "USDT",
+          "with": "0x5555555555555555555555555555555555555555",
+          "with_name": null,
+          "is_app": false,
+          "at": "2026-12-15T18:37:38.938Z",
+          "local_time": "15 December 2026, 18:37",
+          "part_of_swap": false,
+          "network_fee_usd": 0.002,
+          "transaction_hash": "0x0000000000000000000000000000000000000000000000000000000000000050"
+        },
+        {
+          "direction": "out",
+          "usd": 20,
+          "amount": 20,
+          "token": "USDT",
+          "with": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
+          "with_name": null,
+          "is_app": false,
+          "at": "2026-12-11T18:37:38.937Z",
+          "local_time": "11 December 2026, 18:37",
+          "part_of_swap": false,
+          "network_fee_usd": 0.002,
+          "transaction_hash": "0x000000000000000000000000000000000000000000000000000000000000000a"
+        }
+      ]
+    }
+  },
+  {
+    "name": "explain_transaction",
+    "title": "Explain a transaction",
+    "group": "Payments",
+    "short": "What one transaction did, its fee, and why it failed",
+    "ask": "What was this transaction?",
+    "description": "Explains one transaction from its hash: what moved, between whom, the fee, and why it failed if it did.",
+    "price": 0.02,
+    "params": [
+      {
+        "name": "transaction_hash",
+        "type": "string",
+        "required": true,
+        "description": "The transaction to explain"
+      },
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": false,
+        "description": "Whose side to tell it from"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "transaction_hash": {
+          "type": "string"
+        },
+        "wallet_address": {
+          "description": "Whose side to tell it from",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transaction_hash"
+      ]
+    },
+    "exampleInput": {
+      "transaction_hash": "0x0000000000000000000000000000000000000000000000000000000000000050",
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "chain": "celo",
+      "transaction_hash": "0x0000000000000000000000000000000000000000000000000000000000000050",
+      "block_timestamp": "2026-12-15T18:37:38.938Z",
+      "local_time": "15 December 2026, 18:37",
+      "perspective_wallet": "0x1111111111111111111111111111111111111111",
+      "status": "success",
+      "transaction_type": "transfer",
+      "details": {
+        "sender": "0x1111111111111111111111111111111111111111",
+        "recipient": "0x5555555555555555555555555555555555555555",
+        "token_transfers": [
+          {
+            "token": "USDT",
+            "token_address": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+            "amount": 2,
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x5555555555555555555555555555555555555555"
+          }
+        ],
+        "network_fee_usd": 0.002
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": []
+      }
+    }
+  },
+  {
+    "name": "generate_transaction_statement",
+    "title": "Make a statement",
+    "group": "Payments",
+    "short": "Every payment in a period, as a PDF or CSV",
+    "ask": "I need a statement for last month.",
+    "description": "A statement of every payment in a period as a PDF or CSV file, with totals and fees. Returns a private link that works for a day. When the period has no payments there is no file.",
+    "price": 0.01,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "30d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      },
+      {
+        "name": "format",
+        "type": "\"pdf\" | \"csv\"",
+        "required": false,
+        "default": "pdf",
+        "description": ""
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "30d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        },
+        "format": {
+          "default": "pdf",
+          "type": "string",
+          "enum": [
+            "pdf",
+            "csv"
+          ]
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "period": "last month"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "last month",
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": []
+      },
+      "currency": "USD",
+      "summary": {
+        "total_inflow": 0,
+        "total_outflow": 70,
+        "net_flow": -70,
+        "network_fees": 0.006
+      },
+      "payment_count": 2,
+      "statement": {
+        "format": "pdf",
+        "url": "https://onfra-agent.onrender.com/statements/WyIweDEx…",
+        "expires_at": "2026-12-17T18:37:39.125Z",
+        "access": "Anyone with this link can open it until it expires."
+      }
+    }
+  },
+  {
+    "name": "analyze_wallet",
+    "title": "Analyze a wallet",
+    "group": "Wallet profile",
+    "short": "A full profile: age, activity, totals, main token",
+    "ask": "Tell me about this wallet.",
+    "description": "A profile of a wallet over a period: money in and out, how active it is, its age, main token and number of contacts. Use for an overview, questions like tell me about this wallet, how old a wallet is, or habits. For one exact number, use a narrower tool.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "90d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "90d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "90d",
+        "start": "2026-09-17",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
+        ]
+      },
+      "wallet_overview": {
+        "wallet_age_days": 400,
+        "total_transactions": 10,
+        "active_days": 10,
+        "unique_counterparties": 2
+      },
+      "financial_summary": {
+        "total_received_usd": 100,
+        "total_sent_usd": 112,
+        "net_flow_usd": -12
+      },
+      "token_overview": {
+        "dominant_token": "USDT",
+        "dominant_token_share": 76.42,
+        "unique_tokens": 4
+      },
+      "activity": {
+        "activity_level": "medium",
+        "most_active_period": "weekdays"
+      }
+    }
+  },
+  {
+    "name": "get_cash_flow_summary",
+    "title": "Money in and out",
+    "group": "Cash flow",
+    "short": "Money in, money out and the difference",
+    "ask": "Am I up or down this month?",
+    "description": "Total received, total sent and the difference, in US dollars, for a period.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "30d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "30d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "30d",
+        "start": "2026-11-16",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
+        ]
+      },
+      "currency": "USD",
+      "cash_flow": {
+        "total_inflow": 100,
+        "total_outflow": 22,
+        "net_flow": 78
+      },
+      "transaction_counts": {
+        "incoming": 1,
+        "outgoing": 2
+      },
+      "averages": {
+        "daily_inflow": 3.33,
+        "daily_outflow": 0.73
+      }
+    }
+  },
+  {
+    "name": "get_monthly_history",
+    "title": "Month by month",
+    "group": "Cash flow",
+    "short": "Each month side by side, and what is typical",
+    "ask": "What's a normal month for this wallet?",
+    "description": "Money in and out for each recent month, and what is typical for a month. Use for monthly income, a normal month, or how months compare over time.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "months",
+        "type": "integer",
+        "required": false,
+        "default": 6,
+        "description": "How many months, up to 12"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "months": {
+          "default": 6,
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
+        ]
+      },
+      "months": [
+        {
+          "month": "2026-07",
+          "in_usd": 0,
+          "out_usd": 0,
+          "finished": true
+        },
+        {
+          "month": "2026-08",
+          "in_usd": 0,
+          "out_usd": 20,
+          "finished": true
+        },
+        {
+          "month": "2026-09",
+          "in_usd": 0,
+          "out_usd": 20,
+          "finished": true
+        },
+        {
+          "month": "2026-10",
+          "in_usd": 0,
+          "out_usd": 20,
+          "finished": true
+        },
+        {
+          "month": "2026-11",
+          "in_usd": 0,
+          "out_usd": 70,
+          "finished": true
+        },
+        {
+          "month": "2026-12",
+          "in_usd": 100,
+          "out_usd": 22,
+          "finished": false
+        }
+      ],
+      "typical_month_in_usd": 0,
+      "typical_month_out_usd": 20,
+      "typical_is_based_on": "4 finished months with activity"
+    }
+  },
+  {
+    "name": "compare_periods",
+    "title": "Compare two periods",
+    "group": "Cash flow",
+    "short": "Two periods compared, with the change",
+    "ask": "Am I spending more than last month?",
+    "description": "Money in, money out and number of transactions in two periods, side by side. To compare this month with last month fairly, use the same days of each, such as 2026-12-01/2026-12-16 and 2026-11-01/2026-11-16.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "current_period",
+        "type": "string",
+        "required": true,
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      },
+      {
+        "name": "previous_period",
+        "type": "string",
+        "required": true,
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "current_period": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        },
+        "previous_period": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        }
+      },
+      "required": [
+        "wallet_address",
+        "current_period",
+        "previous_period"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "current_period": "this month",
+      "previous_period": "last month"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "this month",
+        "start": "2026-12-01",
+        "end": "2026-12-16",
+        "complete": false
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "1 transfer of unknown tokens is not in the totals. Most such tokens are spam.",
+          "The two periods are not the same length (16 and 30 days), so compare them with care."
+        ]
+      },
+      "comparison": {
+        "current_period": {
+          "label": "this month",
+          "start": "2026-12-01",
+          "end": "2026-12-16",
+          "complete": false
+        },
+        "previous_period": {
+          "label": "last month",
+          "start": "2026-11-01",
+          "end": "2026-11-30",
+          "complete": true
+        },
+        "windows_equivalent": false
+      },
+      "metrics": {
+        "inflow": {
+          "current": 100,
+          "previous": 0,
+          "change_percent": null
+        },
+        "outflow": {
+          "current": 22,
+          "previous": 70,
+          "change_percent": -68.57
+        },
+        "net_flow": {
+          "current": 78,
+          "previous": -70,
+          "change_percent": 211.43
+        },
+        "transaction_count": {
+          "current": 6,
+          "previous": 3,
+          "change_percent": 100
+        }
+      }
+    }
+  },
+  {
+    "name": "get_spending_breakdown",
+    "title": "Where the money went",
+    "group": "Cash flow",
+    "short": "Who or what the money went to",
+    "ask": "Where does the money go?",
+    "description": "Money sent in a period, split by who received it, by token, or by people and apps.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "30d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      },
+      {
+        "name": "group_by",
+        "type": "\"counterparty\" | \"token\" | \"category\"",
+        "required": false,
+        "default": "counterparty",
+        "description": ""
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "30d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        },
+        "group_by": {
+          "default": "counterparty",
+          "type": "string",
+          "enum": [
+            "counterparty",
+            "token",
+            "category"
+          ]
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "30d",
+        "start": "2026-11-16",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
+        ]
+      },
+      "group_by": "counterparty",
+      "total_spending_usd": 22,
+      "groups": 2,
+      "breakdown": [
+        {
+          "label": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
+          "name": null,
+          "is_app": false,
+          "amount_usd": 20,
+          "share_percent": 90.91,
+          "transaction_count": 1
+        },
+        {
+          "label": "0x5555555555555555555555555555555555555555",
+          "name": null,
+          "is_app": false,
+          "amount_usd": 2,
+          "share_percent": 9.09,
+          "transaction_count": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "get_dominant_counterparties",
+    "title": "Top contacts",
+    "group": "Wallet profile",
+    "short": "Who a wallet moves the most money with",
+    "ask": "Who does this wallet deal with most?",
+    "description": "The people and apps a wallet moves the most money with, or meets most often, with first and last dates. Can be limited to money sent or received.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "90d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      },
+      {
+        "name": "direction",
+        "type": "\"any\" | \"in\" | \"out\"",
+        "required": false,
+        "default": "any",
+        "description": "in = who sent money, out = who received it"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "default": 10,
+        "description": "How many to return"
+      },
+      {
+        "name": "sort_by",
+        "type": "\"volume\" | \"frequency\"",
+        "required": false,
+        "default": "volume",
+        "description": ""
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "90d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        },
+        "direction": {
+          "default": "any",
+          "description": "in = who sent money, out = who received it",
+          "type": "string",
+          "enum": [
+            "any",
+            "in",
+            "out"
+          ]
+        },
+        "limit": {
+          "default": 10,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "sort_by": {
+          "default": "volume",
+          "type": "string",
+          "enum": [
+            "volume",
+            "frequency"
+          ]
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "90d",
+        "start": "2026-09-17",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
+        ]
+      },
+      "sort_by": "volume",
+      "total_counterparties": 2,
+      "counterparties": [
+        {
+          "address": "0x5555555555555555555555555555555555555555",
+          "label": null,
+          "entity_type": "wallet",
+          "interaction_count": 3,
+          "total_volume_usd": 152,
+          "sent_usd": 52,
+          "received_usd": 100,
+          "direction": "both",
+          "first_seen": "2026-11-12",
+          "last_seen": "2026-12-15"
+        },
+        {
+          "address": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
+          "label": null,
+          "entity_type": "wallet",
+          "interaction_count": 3,
+          "total_volume_usd": 60,
+          "sent_usd": 60,
+          "received_usd": 0,
+          "direction": "outgoing",
+          "first_seen": "2026-10-12",
+          "last_seen": "2026-12-11"
+        }
+      ]
+    }
+  },
+  {
+    "name": "get_wallet_activity",
+    "title": "How active a wallet is",
+    "group": "Wallet profile",
+    "short": "How often a wallet is used, and the trend",
+    "ask": "Is this wallet still active?",
+    "description": "Number of transactions, active days, first and last dates, and whether activity is rising or falling, whatever the amounts.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "90d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "90d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "90d",
+        "start": "2026-09-17",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": []
+      },
+      "activity": {
+        "transaction_count": 10,
+        "active_days": 10,
+        "average_transactions_per_active_day": 1,
+        "first_activity": "2026-10-12",
+        "last_activity": "2026-12-15"
+      },
+      "activity_pattern": {
+        "frequency": "regular",
+        "trend": "increasing"
+      }
+    }
+  },
+  {
+    "name": "get_token_balances",
+    "title": "What a wallet holds",
+    "group": "Tokens",
+    "short": "What a wallet holds now, with fakes flagged",
+    "ask": "What does this wallet hold?",
+    "description": "Tokens a wallet holds now, with their value. Tokens without a trusted price are counted, and listed only with include_unknown.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "include_unknown",
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Also list unpriced and suspicious tokens"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "include_unknown": {
+          "default": false,
+          "description": "Also list unpriced and suspicious tokens",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "1 other tokens have no trusted price and are not in the total."
+        ]
+      },
+      "total_value_usd": 65.2,
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "contract_address": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+          "balance": 64.2,
+          "value_usd": 64.2
+        },
+        {
+          "symbol": "CELO",
+          "contract_address": "0x471ece3750da237f93b8e339c536989b8978a438",
+          "balance": 10,
+          "value_usd": 1
+        }
+      ],
+      "other_tokens": {
+        "count": 1,
+        "suspicious": 1
+      }
+    }
+  },
+  {
+    "name": "get_token_breakdown",
+    "title": "Which tokens are used",
+    "group": "Tokens",
+    "short": "How much moved in each token",
+    "ask": "Which token does it use most?",
+    "description": "How much money moved in each token during a period. For what a wallet holds now, use get_token_balances.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "90d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      },
+      {
+        "name": "metric",
+        "type": "\"volume\" | \"received\" | \"sent\"",
+        "required": false,
+        "default": "volume",
+        "description": ""
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "90d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        },
+        "metric": {
+          "default": "volume",
+          "type": "string",
+          "enum": [
+            "volume",
+            "received",
+            "sent"
+          ]
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "90d",
+        "start": "2026-09-17",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
+        ]
+      },
+      "metric": "volume",
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "received_usd": 100,
+          "sent_usd": 62,
+          "total_volume_usd": 162,
+          "share_percent": 76.42,
+          "payments": 5
+        },
+        {
+          "symbol": "USDC",
+          "received_usd": 0,
+          "sent_usd": 50,
+          "total_volume_usd": 50,
+          "share_percent": 23.58,
+          "payments": 1
+        }
+      ],
+      "dominant_token": {
+        "symbol": "USDT",
+        "share_percent": 76.42
+      }
+    }
+  },
+  {
+    "name": "get_swap_history",
+    "title": "Swaps",
+    "group": "Tokens",
+    "short": "Which tokens were swapped into which",
+    "ask": "What has it been swapping?",
+    "description": "Which tokens a wallet swapped into which, how many times and for how much.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "1y",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "1y",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "1y",
+        "start": "2025-12-16",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": []
+      },
+      "total_swaps": 1,
+      "pairs": [
+        {
+          "from": "CELO",
+          "to": "USDT",
+          "times": 1,
+          "usd": 4
+        }
+      ]
+    }
+  },
+  {
+    "name": "find_recurring_payments",
+    "title": "Payments that repeat",
+    "group": "Payments",
+    "short": "Payments that repeat, and when the next is due",
+    "ask": "Do I pay anyone regularly?",
+    "description": "Payments to or from the same person or app that keep a steady pace over the last year, and when the next one is expected.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "1y",
+        "start": "2025-12-16",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": []
+      },
+      "recurring": [
+        {
+          "address": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
+          "name": null,
+          "is_app": false,
+          "direction": "out",
+          "typical_usd": 20,
+          "same_amount": true,
+          "times": 5,
+          "every_days": 30,
+          "rhythm": "monthly",
+          "last": "2026-12-11",
+          "next_expected": "2027-01-11"
+        }
+      ]
+    }
+  },
+  {
+    "name": "get_network_fees",
+    "title": "Network fees",
+    "group": "Cash flow",
+    "short": "Fees paid, and how many transactions failed",
+    "ask": "How much went on fees?",
+    "description": "Network fees a wallet paid in a period: total, average, highest, share of money sent, and how many of its transactions failed.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "30d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "30d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": "30d",
+      "data_quality": {
+        "complete": true,
+        "limitations": []
+      },
+      "total_usd": 0.01,
+      "transactions": 5,
+      "average_usd": 0.002,
+      "highest_usd": 0.002,
+      "failed_transactions": 1,
+      "percent_of_money_sent": 0.05
+    }
+  },
+  {
+    "name": "get_money_personality",
+    "title": "Money personality",
+    "group": "Wallet profile",
+    "short": "A playful habit profile, with the number behind it",
+    "ask": "Roast my spending.",
+    "description": "A playful personality for a wallet, such as The Night Owl, with the number behind it. Use for personality questions and roasts.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "required": false,
+        "default": "90d",
+        "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        },
+        "period": {
+          "default": "90d",
+          "type": "string",
+          "maxLength": 30,
+          "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "period": {
+        "label": "90d",
+        "start": "2026-09-17",
+        "end": "2026-12-16",
+        "complete": true
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": []
+      },
+      "personality": {
+        "name": "The Steady Hand",
+        "why": "6 payments, and no single habit runs the show."
+      },
+      "more_to_play_with": {
+        "payments": 6,
+        "sent_usd": 112,
+        "received_usd": 100,
+        "sent_under_a_dollar": 0,
+        "swaps": 1,
+        "biggest_sent": {
+          "usd": 50,
+          "on": "2026-11-12",
+          "to": "0x5555555555555555555555555555555555555555"
+        }
+      }
+    }
+  },
+  {
+    "name": "check_address",
+    "title": "Check an address",
+    "group": "Safety",
+    "short": "Warning signs before sending money to an address",
+    "ask": "Is it safe to pay this address?",
+    "description": "What is publicly known about an address before dealing with it: person or app, how old and active it is, scam flags, look-alikes of known contacts, and history with the person's wallet. It finds warning signs. It cannot prove an address is safe.",
+    "price": 0,
+    "params": [
+      {
+        "name": "address",
+        "type": "string",
+        "required": true,
+        "description": "The address to check"
+      },
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": false,
+        "description": "The person's own wallet, to see any history between the two"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address to check"
+        },
+        "wallet_address": {
+          "description": "The person's own wallet, to see any history between the two",
+          "type": "string"
+        }
+      },
+      "required": [
+        "address"
+      ]
+    },
+    "exampleInput": {
+      "address": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "address": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
+      "chain": "celo",
+      "is_own_wallet": false,
+      "kind": "person",
+      "name": null,
+      "tags": [],
+      "age_days": 400,
+      "transaction_count": 900,
+      "result": "no_warning_signs_found",
+      "signs": [
+        {
+          "level": "good",
+          "text": "It has been in use for 400 days, with 900 transactions."
+        },
+        {
+          "level": "info",
+          "text": "This wallet has 5 payments with it in the last year."
+        }
+      ],
+      "history_with_wallet": {
+        "payments": 5,
+        "sent_usd": 100,
+        "received_usd": 0,
+        "last": "2026-12-11"
+      },
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "These are public signs only. No check can prove an address is safe."
+        ]
+      }
+    }
+  },
+  {
+    "name": "get_token_approvals",
+    "title": "Open permissions",
+    "group": "Safety",
+    "short": "Apps that can still spend a wallet's tokens",
+    "ask": "Which apps can spend my tokens?",
+    "description": "Apps that still have permission to spend a wallet's tokens, and whether that permission is unlimited.",
+    "price": 0,
+    "params": [
+      {
+        "name": "wallet_address",
+        "type": "string",
+        "required": true,
+        "description": "The wallet's full 0x address"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet_address": {
+          "type": "string",
+          "description": "The wallet's full 0x address"
+        }
+      },
+      "required": [
+        "wallet_address"
+      ]
+    },
+    "exampleInput": {
+      "wallet_address": "0x1111111111111111111111111111111111111111"
+    },
+    "example": {
+      "wallet_address": "0x1111111111111111111111111111111111111111",
+      "chain": "celo",
+      "open_permissions": 1,
+      "unlimited": 1,
+      "permissions_ever_given": 2,
+      "permissions": [
+        {
+          "token": "USDT",
+          "token_contract": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+          "spender": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "given_at": "2026-12-07T18:37:38.000Z",
+          "unlimited": true,
+          "allowance": null,
+          "spender_name": "Router",
+          "spender_code_published": true,
+          "spender_flagged": false
+        }
+      ],
+      "data_quality": {
+        "complete": true,
+        "limitations": [
+          "Finds permissions the wallet gave directly. One given by a signature or inside another transaction may not be listed."
+        ]
+      }
+    }
   }
- },
- {
-  "name": "generate_transaction_statement",
-  "title": "Make a statement",
-  "group": "Payments",
-  "short": "Every payment in a period, as a PDF or CSV",
-  "ask": "I need a statement for last month.",
-  "description": "A statement of every payment in a period as a PDF or CSV file, with totals and fees. Returns a private link that works for a day. When the period has no payments there is no file.",
-  "price": 0.01,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "30d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   },
-   {
-    "name": "format",
-    "type": "\"pdf\" | \"csv\"",
-    "required": false,
-    "default": "pdf",
-    "description": ""
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "30d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    },
-    "format": {
-     "default": "pdf",
-     "type": "string",
-     "enum": [
-      "pdf",
-      "csv"
-     ]
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "period": "last month"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "last month",
-    "start": "2026-11-01",
-    "end": "2026-11-30",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": []
-   },
-   "currency": "USD",
-   "summary": {
-    "total_inflow": 0,
-    "total_outflow": 70,
-    "net_flow": -70,
-    "network_fees": 0.006
-   },
-   "payment_count": 2,
-   "statement": {
-    "format": "pdf",
-    "url": "https://onfra-agent.onrender.com/statements/WyIweDEx…",
-    "expires_at": "2026-12-17T18:37:39.125Z",
-    "access": "Anyone with this link can open it until it expires."
-   }
-  }
- },
- {
-  "name": "analyze_wallet",
-  "title": "Analyze a wallet",
-  "group": "Wallet profile",
-  "short": "A full profile: age, activity, totals, main token",
-  "ask": "Tell me about this wallet.",
-  "description": "A profile of a wallet over a period: money in and out, how active it is, its age, main token and number of contacts. Use for an overview, questions like tell me about this wallet, how old a wallet is, or habits. For one exact number, use a narrower tool.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "90d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "90d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "90d",
-    "start": "2026-09-17",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
-    ]
-   },
-   "wallet_overview": {
-    "wallet_age_days": 400,
-    "total_transactions": 10,
-    "active_days": 10,
-    "unique_counterparties": 2
-   },
-   "financial_summary": {
-    "total_received_usd": 100,
-    "total_sent_usd": 112,
-    "net_flow_usd": -12
-   },
-   "token_overview": {
-    "dominant_token": "USDT",
-    "dominant_token_share": 76.42,
-    "unique_tokens": 4
-   },
-   "activity": {
-    "activity_level": "medium",
-    "most_active_period": "weekdays"
-   }
-  }
- },
- {
-  "name": "get_cash_flow_summary",
-  "title": "Money in and out",
-  "group": "Cash flow",
-  "short": "Money in, money out and the difference",
-  "ask": "Am I up or down this month?",
-  "description": "Total received, total sent and the difference, in US dollars, for a period.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "30d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "30d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "30d",
-    "start": "2026-11-16",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
-    ]
-   },
-   "currency": "USD",
-   "cash_flow": {
-    "total_inflow": 100,
-    "total_outflow": 22,
-    "net_flow": 78
-   },
-   "transaction_counts": {
-    "incoming": 1,
-    "outgoing": 2
-   },
-   "averages": {
-    "daily_inflow": 3.33,
-    "daily_outflow": 0.73
-   }
-  }
- },
- {
-  "name": "get_monthly_history",
-  "title": "Month by month",
-  "group": "Cash flow",
-  "short": "Each month side by side, and what is typical",
-  "ask": "What's a normal month for this wallet?",
-  "description": "Money in and out for each recent month, and what is typical for a month. Use for monthly income, a normal month, or how months compare over time.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "months",
-    "type": "integer",
-    "required": false,
-    "default": 6,
-    "description": "How many months, up to 12"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "months": {
-     "default": 6,
-     "type": "integer",
-     "minimum": 2,
-     "maximum": 12
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
-    ]
-   },
-   "months": [
-    {
-     "month": "2026-07",
-     "in_usd": 0,
-     "out_usd": 0,
-     "finished": true
-    },
-    {
-     "month": "2026-08",
-     "in_usd": 0,
-     "out_usd": 20,
-     "finished": true
-    },
-    {
-     "month": "2026-09",
-     "in_usd": 0,
-     "out_usd": 20,
-     "finished": true
-    },
-    {
-     "month": "2026-10",
-     "in_usd": 0,
-     "out_usd": 20,
-     "finished": true
-    },
-    {
-     "month": "2026-11",
-     "in_usd": 0,
-     "out_usd": 70,
-     "finished": true
-    },
-    {
-     "month": "2026-12",
-     "in_usd": 100,
-     "out_usd": 22,
-     "finished": false
-    }
-   ],
-   "typical_month_in_usd": 0,
-   "typical_month_out_usd": 20,
-   "typical_is_based_on": "4 finished months with activity"
-  }
- },
- {
-  "name": "compare_periods",
-  "title": "Compare two periods",
-  "group": "Cash flow",
-  "short": "Two periods compared, with the change",
-  "ask": "Am I spending more than last month?",
-  "description": "Money in, money out and number of transactions in two periods, side by side. To compare this month with last month fairly, use the same days of each, such as 2026-12-01/2026-12-16 and 2026-11-01/2026-11-16.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "current_period",
-    "type": "string",
-    "required": true,
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   },
-   {
-    "name": "previous_period",
-    "type": "string",
-    "required": true,
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "current_period": {
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    },
-    "previous_period": {
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    }
-   },
-   "required": [
-    "wallet_address",
-    "current_period",
-    "previous_period"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "current_period": "this month",
-   "previous_period": "last month"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "this month",
-    "start": "2026-12-01",
-    "end": "2026-12-16",
-    "complete": false
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "1 transfer of unknown tokens is not in the totals. Most such tokens are spam.",
-     "The two periods are not the same length (16 and 30 days), so compare them with care."
-    ]
-   },
-   "comparison": {
-    "current_period": {
-     "label": "this month",
-     "start": "2026-12-01",
-     "end": "2026-12-16",
-     "complete": false
-    },
-    "previous_period": {
-     "label": "last month",
-     "start": "2026-11-01",
-     "end": "2026-11-30",
-     "complete": true
-    },
-    "windows_equivalent": false
-   },
-   "metrics": {
-    "inflow": {
-     "current": 100,
-     "previous": 0,
-     "change_percent": null
-    },
-    "outflow": {
-     "current": 22,
-     "previous": 70,
-     "change_percent": -68.57
-    },
-    "net_flow": {
-     "current": 78,
-     "previous": -70,
-     "change_percent": 211.43
-    },
-    "transaction_count": {
-     "current": 6,
-     "previous": 3,
-     "change_percent": 100
-    }
-   }
-  }
- },
- {
-  "name": "get_spending_breakdown",
-  "title": "Where the money went",
-  "group": "Cash flow",
-  "short": "Who or what the money went to",
-  "ask": "Where does the money go?",
-  "description": "Money sent in a period, split by who received it, by token, or by people and apps.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "30d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   },
-   {
-    "name": "group_by",
-    "type": "\"counterparty\" | \"token\" | \"category\"",
-    "required": false,
-    "default": "counterparty",
-    "description": ""
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "30d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    },
-    "group_by": {
-     "default": "counterparty",
-     "type": "string",
-     "enum": [
-      "counterparty",
-      "token",
-      "category"
-     ]
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "30d",
-    "start": "2026-11-16",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
-    ]
-   },
-   "group_by": "counterparty",
-   "total_spending_usd": 22,
-   "groups": 2,
-   "breakdown": [
-    {
-     "label": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
-     "name": null,
-     "is_app": false,
-     "amount_usd": 20,
-     "share_percent": 90.91,
-     "transaction_count": 1
-    },
-    {
-     "label": "0x5555555555555555555555555555555555555555",
-     "name": null,
-     "is_app": false,
-     "amount_usd": 2,
-     "share_percent": 9.09,
-     "transaction_count": 1
-    }
-   ]
-  }
- },
- {
-  "name": "get_dominant_counterparties",
-  "title": "Top contacts",
-  "group": "Wallet profile",
-  "short": "Who a wallet moves the most money with",
-  "ask": "Who does this wallet deal with most?",
-  "description": "The people and apps a wallet moves the most money with, or meets most often, with first and last dates. Can be limited to money sent or received.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "90d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   },
-   {
-    "name": "direction",
-    "type": "\"any\" | \"in\" | \"out\"",
-    "required": false,
-    "default": "any",
-    "description": "in = who sent money, out = who received it"
-   },
-   {
-    "name": "limit",
-    "type": "integer",
-    "required": false,
-    "default": 10,
-    "description": "How many to return"
-   },
-   {
-    "name": "sort_by",
-    "type": "\"volume\" | \"frequency\"",
-    "required": false,
-    "default": "volume",
-    "description": ""
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "90d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    },
-    "direction": {
-     "default": "any",
-     "description": "in = who sent money, out = who received it",
-     "type": "string",
-     "enum": [
-      "any",
-      "in",
-      "out"
-     ]
-    },
-    "limit": {
-     "default": 10,
-     "type": "integer",
-     "minimum": 1,
-     "maximum": 50
-    },
-    "sort_by": {
-     "default": "volume",
-     "type": "string",
-     "enum": [
-      "volume",
-      "frequency"
-     ]
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "90d",
-    "start": "2026-09-17",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
-    ]
-   },
-   "sort_by": "volume",
-   "total_counterparties": 2,
-   "counterparties": [
-    {
-     "address": "0x5555555555555555555555555555555555555555",
-     "label": null,
-     "entity_type": "wallet",
-     "interaction_count": 3,
-     "total_volume_usd": 152,
-     "sent_usd": 52,
-     "received_usd": 100,
-     "direction": "both",
-     "first_seen": "2026-11-12",
-     "last_seen": "2026-12-15"
-    },
-    {
-     "address": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
-     "label": null,
-     "entity_type": "wallet",
-     "interaction_count": 3,
-     "total_volume_usd": 60,
-     "sent_usd": 60,
-     "received_usd": 0,
-     "direction": "outgoing",
-     "first_seen": "2026-10-12",
-     "last_seen": "2026-12-11"
-    }
-   ]
-  }
- },
- {
-  "name": "get_wallet_activity",
-  "title": "How active a wallet is",
-  "group": "Wallet profile",
-  "short": "How often a wallet is used, and the trend",
-  "ask": "Is this wallet still active?",
-  "description": "Number of transactions, active days, first and last dates, and whether activity is rising or falling, whatever the amounts.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "90d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "90d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "90d",
-    "start": "2026-09-17",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": []
-   },
-   "activity": {
-    "transaction_count": 10,
-    "active_days": 10,
-    "average_transactions_per_active_day": 1,
-    "first_activity": "2026-10-12",
-    "last_activity": "2026-12-15"
-   },
-   "activity_pattern": {
-    "frequency": "regular",
-    "trend": "increasing"
-   }
-  }
- },
- {
-  "name": "get_token_balances",
-  "title": "What a wallet holds",
-  "group": "Tokens",
-  "short": "What a wallet holds now, with fakes flagged",
-  "ask": "What does this wallet hold?",
-  "description": "Tokens a wallet holds now, with their value. Tokens without a trusted price are counted, and listed only with include_unknown.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "include_unknown",
-    "type": "boolean",
-    "required": false,
-    "default": false,
-    "description": "Also list unpriced and suspicious tokens"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "include_unknown": {
-     "default": false,
-     "description": "Also list unpriced and suspicious tokens",
-     "type": "boolean"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "1 other tokens have no trusted price and are not in the total."
-    ]
-   },
-   "total_value_usd": 65.2,
-   "tokens": [
-    {
-     "symbol": "USDT",
-     "contract_address": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
-     "balance": 64.2,
-     "value_usd": 64.2
-    },
-    {
-     "symbol": "CELO",
-     "contract_address": "0x471ece3750da237f93b8e339c536989b8978a438",
-     "balance": 10,
-     "value_usd": 1
-    }
-   ],
-   "other_tokens": {
-    "count": 1,
-    "suspicious": 1
-   }
-  }
- },
- {
-  "name": "get_token_breakdown",
-  "title": "Which tokens are used",
-  "group": "Tokens",
-  "short": "How much moved in each token",
-  "ask": "Which token does it use most?",
-  "description": "How much money moved in each token during a period. For what a wallet holds now, use get_token_balances.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "90d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   },
-   {
-    "name": "metric",
-    "type": "\"volume\" | \"received\" | \"sent\"",
-    "required": false,
-    "default": "volume",
-    "description": ""
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "90d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    },
-    "metric": {
-     "default": "volume",
-     "type": "string",
-     "enum": [
-      "volume",
-      "received",
-      "sent"
-     ]
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "90d",
-    "start": "2026-09-17",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "1 transfer of unknown tokens is not in the totals. Most such tokens are spam."
-    ]
-   },
-   "metric": "volume",
-   "tokens": [
-    {
-     "symbol": "USDT",
-     "received_usd": 100,
-     "sent_usd": 62,
-     "total_volume_usd": 162,
-     "share_percent": 76.42,
-     "payments": 5
-    },
-    {
-     "symbol": "USDC",
-     "received_usd": 0,
-     "sent_usd": 50,
-     "total_volume_usd": 50,
-     "share_percent": 23.58,
-     "payments": 1
-    }
-   ],
-   "dominant_token": {
-    "symbol": "USDT",
-    "share_percent": 76.42
-   }
-  }
- },
- {
-  "name": "get_swap_history",
-  "title": "Swaps",
-  "group": "Tokens",
-  "short": "Which tokens were swapped into which",
-  "ask": "What has it been swapping?",
-  "description": "Which tokens a wallet swapped into which, how many times and for how much.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "1y",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "1y",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "1y",
-    "start": "2025-12-16",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": []
-   },
-   "total_swaps": 1,
-   "pairs": [
-    {
-     "from": "CELO",
-     "to": "USDT",
-     "times": 1,
-     "usd": 4
-    }
-   ]
-  }
- },
- {
-  "name": "find_recurring_payments",
-  "title": "Payments that repeat",
-  "group": "Payments",
-  "short": "Payments that repeat, and when the next is due",
-  "ask": "Do I pay anyone regularly?",
-  "description": "Payments to or from the same person or app that keep a steady pace over the last year, and when the next one is expected.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "1y",
-    "start": "2025-12-16",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": []
-   },
-   "recurring": [
-    {
-     "address": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
-     "name": null,
-     "is_app": false,
-     "direction": "out",
-     "typical_usd": 20,
-     "same_amount": true,
-     "times": 5,
-     "every_days": 30,
-     "rhythm": "monthly",
-     "last": "2026-12-11",
-     "next_expected": "2027-01-11"
-    }
-   ]
-  }
- },
- {
-  "name": "get_network_fees",
-  "title": "Network fees",
-  "group": "Cash flow",
-  "short": "Fees paid, and how many transactions failed",
-  "ask": "How much went on fees?",
-  "description": "Network fees a wallet paid in a period: total, average, highest, share of money sent, and how many of its transactions failed.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "30d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "30d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": "30d",
-   "data_quality": {
-    "complete": true,
-    "limitations": []
-   },
-   "total_usd": 0.01,
-   "transactions": 5,
-   "average_usd": 0.002,
-   "highest_usd": 0.002,
-   "failed_transactions": 1,
-   "percent_of_money_sent": 0.05
-  }
- },
- {
-  "name": "get_money_personality",
-  "title": "Money personality",
-  "group": "Wallet profile",
-  "short": "A playful habit profile, with the number behind it",
-  "ask": "Roast my spending.",
-  "description": "A playful personality for a wallet, such as The Night Owl, with the number behind it. Use for personality questions and roasts.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   },
-   {
-    "name": "period",
-    "type": "string",
-    "required": false,
-    "default": "90d",
-    "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    },
-    "period": {
-     "default": "90d",
-     "type": "string",
-     "maxLength": 30,
-     "description": "today, yesterday, 2026-12-16, 7d, 30d, 90d, 1y, all, 2026, 2026-11 or 2026-11-01/2026-11-30"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "period": {
-    "label": "90d",
-    "start": "2026-09-17",
-    "end": "2026-12-16",
-    "complete": true
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": []
-   },
-   "personality": {
-    "name": "The Steady Hand",
-    "why": "6 payments, and no single habit runs the show."
-   },
-   "more_to_play_with": {
-    "payments": 6,
-    "sent_usd": 112,
-    "received_usd": 100,
-    "sent_under_a_dollar": 0,
-    "swaps": 1,
-    "biggest_sent": {
-     "usd": 50,
-     "on": "2026-11-12",
-     "to": "0x5555555555555555555555555555555555555555"
-    }
-   }
-  }
- },
- {
-  "name": "check_address",
-  "title": "Check an address",
-  "group": "Safety",
-  "short": "Warning signs before sending money to an address",
-  "ask": "Is it safe to pay this address?",
-  "description": "What is publicly known about an address before dealing with it: person or app, how old and active it is, scam flags, look-alikes of known contacts, and history with the person's wallet. It finds warning signs. It cannot prove an address is safe.",
-  "price": 0,
-  "params": [
-   {
-    "name": "address",
-    "type": "string",
-    "required": true,
-    "description": "The address to check"
-   },
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": false,
-    "description": "The person's own wallet, to see any history between the two"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The address to check"
-    },
-    "wallet_address": {
-     "description": "The person's own wallet, to see any history between the two",
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$"
-    }
-   },
-   "required": [
-    "address"
-   ]
-  },
-  "exampleInput": {
-   "address": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "address": "0xb20daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa41f7",
-   "chain": "celo",
-   "is_own_wallet": false,
-   "kind": "person",
-   "name": null,
-   "tags": [],
-   "age_days": 400,
-   "transaction_count": 900,
-   "result": "no_warning_signs_found",
-   "signs": [
-    {
-     "level": "good",
-     "text": "It has been in use for 400 days, with 900 transactions."
-    },
-    {
-     "level": "info",
-     "text": "This wallet has 5 payments with it in the last year."
-    }
-   ],
-   "history_with_wallet": {
-    "payments": 5,
-    "sent_usd": 100,
-    "received_usd": 0,
-    "last": "2026-12-11"
-   },
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "These are public signs only. No check can prove an address is safe."
-    ]
-   }
-  }
- },
- {
-  "name": "get_token_approvals",
-  "title": "Open permissions",
-  "group": "Safety",
-  "short": "Apps that can still spend a wallet's tokens",
-  "ask": "Which apps can spend my tokens?",
-  "description": "Apps that still have permission to spend a wallet's tokens, and whether that permission is unlimited.",
-  "price": 0,
-  "params": [
-   {
-    "name": "wallet_address",
-    "type": "string",
-    "required": true,
-    "description": "The wallet's full 0x address"
-   }
-  ],
-  "inputSchema": {
-   "type": "object",
-   "properties": {
-    "wallet_address": {
-     "type": "string",
-     "pattern": "^0x[0-9a-fA-F]{40}$",
-     "description": "The wallet's full 0x address"
-    }
-   },
-   "required": [
-    "wallet_address"
-   ]
-  },
-  "exampleInput": {
-   "wallet_address": "0x1111111111111111111111111111111111111111"
-  },
-  "example": {
-   "wallet_address": "0x1111111111111111111111111111111111111111",
-   "chain": "celo",
-   "open_permissions": 1,
-   "unlimited": 1,
-   "permissions_ever_given": 2,
-   "permissions": [
-    {
-     "token": "USDT",
-     "token_contract": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
-     "spender": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-     "given_at": "2026-12-07T18:37:38.000Z",
-     "unlimited": true,
-     "allowance": null,
-     "spender_name": "Router",
-     "spender_code_published": true,
-     "spender_flagged": false
-    }
-   ],
-   "data_quality": {
-    "complete": true,
-    "limitations": [
-     "Finds permissions the wallet gave directly. One given by a signature or inside another transaction may not be listed."
-    ]
-   }
-  }
- }
 ]

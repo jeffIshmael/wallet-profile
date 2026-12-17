@@ -17,7 +17,7 @@ The hard part is deciding what counts. These are the rules.
 
 ## Prices
 
-- **USDT, USDC and USDm** count as one US dollar.
+- **USDT, USDC, USDm and USAT** count as one US dollar.
 - **CELO** uses today's price, also for older payments.
 - **Other tokens** have no value in the totals. Anyone can make a token and give it any name, so tokens are recognised by contract address and never by name.
 

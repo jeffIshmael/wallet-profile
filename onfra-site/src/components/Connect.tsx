@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
+import type { Way } from "@/lib/clients";
 
-export function Connect({ ways }: { ways: { name: string; note: string; code: string }[] }) {
+export function Connect({ ways }: { ways: Way[] }) {
   const [open, setOpen] = useState(0);
   const way = ways[open];
   return (
     <div className="connect">
-      <div className="tabs" role="tablist" aria-label="Where your agent runs">
+      <div className="tabs" role="tablist" aria-label="Your client">
         {ways.map((w, i) => (
           <button
             key={w.name}

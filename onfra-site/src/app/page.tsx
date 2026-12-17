@@ -1,13 +1,16 @@
 import Link from "next/link";
+import { AgentRun } from "@/components/AgentRun";
 import { Connect } from "@/components/Connect";
 import { CopyButton } from "@/components/CopyButton";
+import { Explorer } from "@/components/Explorer";
 import { Footer, Nav } from "@/components/Site";
 import { ToolCards } from "@/components/ToolCards";
 import { CARDS, CARD_GROUPS } from "@/lib/cards";
-import { GROUPS, MCP_URL, TOOLS, priceOf } from "@/lib/site";
+import { WAYS } from "@/lib/clients";
+import { RUNS } from "@/lib/runs";
+import { MCP_URL, SCAN_URL, TOOLS, priceOf } from "@/lib/site";
 
-// ---------- What the records hold, and what becomes of it ----------
-
+// What the records hold, and what becomes of it.
 const RECORDS: { raw: string; amount: string; verdict: string; counted: string | null }[] = [
   { raw: "to 0x9b0e…41f7", amount: "25.00 USDT", verdict: "Payment", counted: "− $25.00" },
   { raw: "to 0x0000…06a5", amount: "0.0022 USDT", verdict: "Network fee, not a payment", counted: null },
@@ -18,72 +21,102 @@ const RECORDS: { raw: string; amount: string; verdict: string; counted: string |
   { raw: "from 0x5cdf…4b62", amount: "0.0004 USDT", verdict: "Dust, sent automatically", counted: null },
 ];
 
-const BUILDS = [
-  { who: "Wallet assistants", what: "Answer “where did my money go?” in a chat, with figures that hold up.", tools: ["get_spending_breakdown", "find_payments"] },
-  { who: "Payment agents", what: "Look at an address before sending money to it, and stop when something is off.", tools: ["check_address", "get_token_approvals"] },
-  { who: "Bookkeeping agents", what: "Close the month with totals, fees and a statement file for every wallet.", tools: ["get_monthly_history", "generate_transaction_statement"] },
-  { who: "Treasury agents", what: "Watch a team's wallets and report when spending changes.", tools: ["compare_periods", "find_recurring_payments"] },
-];
-
-const WAYS = [
-  { name: "Claude Code", note: "Run in your terminal", code: `claude mcp add --transport http onfra ${MCP_URL}` },
-  { name: "Cursor", note: ".cursor/mcp.json", code: JSON.stringify({ mcpServers: { onfra: { url: MCP_URL } } }, null, 2) },
-  { name: "VS Code", note: ".vscode/mcp.json", code: JSON.stringify({ servers: { onfra: { type: "http", url: MCP_URL } } }, null, 2) },
-  {
-    name: "TypeScript",
-    note: "With @modelcontextprotocol/sdk",
-    code: `const client = new Client({ name: "my-agent", version: "1.0.0" });
-await client.connect(new StreamableHTTPClientTransport(
-  new URL("${MCP_URL}")
-));
-
-const answer = await client.callTool({
-  name: "get_cash_flow_summary",
-  arguments: { wallet_address: "0x…", period: "last month" },
-});`,
-  },
+/** Who does what. The split is what makes it safe to hand to an agent. */
+const SIDES = [
+  { name: "Your agent", link: "MCP over HTTP", has: ["Your model, prompts and users", "Its own wallet and keys", "Every action, such as sending money"] },
+  { name: "OnFRA", link: "Public records", has: ["Reads the wallet's history", "Sorts payments from fees, swaps, dust and fake tokens", "Adds it up in code, never in a model", "Answers in JSON, and says what is missing"] },
+  { name: "Celo", link: null, has: ["Transfers and fees", "Balances and permissions", "Open to anyone, read only"] },
 ];
 
 const SPECS = [
-  ["Network", "Celo mainnet. Base and Arc are planned"],
+  ["Network", "Celo mainnet"],
   ["Connection", "MCP over Streamable HTTP"],
   ["Account or API key", "None"],
+  ["Private key", "Never asked for. Wallets are looked up by address"],
   ["Access to funds", "None. It reads public records and cannot sign"],
   ["Requests", "60 a minute for each caller"],
-  ["Payment", "x402, in USDC or USDT on Celo"],
   ["Response", "JSON, with the period covered and what is missing"],
-  ["Identity", "ERC-8004 agent #9219"],
 ];
 
-const free = TOOLS.filter((t) => !t.price).length;
+const paid = TOOLS.filter((t) => t.price);
+const free = TOOLS.length - paid.length;
+
+const Endpoint = () => (
+  <div className="endpoint">
+    <code>{MCP_URL}</code>
+    <CopyButton text={MCP_URL} label="Copy" className="button button-small" />
+  </div>
+);
 
 export default function Home() {
   return (
     <>
-      <div className="hero">
-        <Nav dark />
-        <div className="wrap hero-copy">
-          <h1>Financial intelligence for AI agents</h1>
-          <p>Connect your agent to one endpoint and it can answer questions about any Celo wallet: what came in, what went out, who was paid, and what looks risky.</p>
-          <div>
-            <div className="endpoint">
-              <code>{MCP_URL}</code>
-              <CopyButton text={MCP_URL} label="Copy endpoint" className="button button-small" />
-            </div>
-            <p className="hero-note">An MCP server with {TOOLS.length} tools, {free} of them free. No account and no key.</p>
-          </div>
-        </div>
-        <ToolCards cards={CARDS} groups={CARD_GROUPS} />
-        <p className="wrap board-note">Real responses for a made-up wallet, shortened.</p>
-      </div>
-
+      <Nav />
       <main>
+        <section className="hero" aria-label="OnFRA">
+          <ToolCards cards={CARDS}>
+            <h1>Financial intelligence for AI agents</h1>
+            <p>One MCP connection gives your agent {TOOLS.length} tools for reading any Celo wallet: what came in, what went out, who was paid, and what looks risky.</p>
+            <Endpoint />
+            <div className="hero-links">
+              <Link href="#connect" className="button">Connect your agent</Link>
+              <Link href="/docs" className="button button-quiet">Read the docs</Link>
+            </div>
+          </ToolCards>
+        </section>
+
+        <section className="wrap section two" id="connect">
+          <div>
+            <h2>Connected in one line</h2>
+            <p>Pick your client and paste. Anything that speaks MCP works, and there is no account or key to set up first.</p>
+            <p>Then ask about a wallet, such as “How much did 0x… receive last month?” Your agent picks the tool.</p>
+            <Link href="/docs/connect" className="more">Connection guide</Link>
+          </div>
+          <Connect ways={WAYS} />
+        </section>
+
+        <section className="wrap section" id="runs">
+          <div className="intro">
+            <h2>What an agent does with it</h2>
+            <p>OnFRA supplies the facts. What to say and what to do next stays with your agent.</p>
+          </div>
+          <AgentRun runs={RUNS} />
+        </section>
+
+        <section className="band" id="tools">
+          <div className="wrap section">
+            <div className="intro">
+              <h2>Call any tool from here</h2>
+              <p>Paste a Celo address and run a tool against the live endpoint. This page calls it the way your agent would.</p>
+            </div>
+            <Explorer tools={TOOLS} groups={CARD_GROUPS} />
+          </div>
+        </section>
+
         <section className="wrap section" id="how">
-          <div className="two">
+          <div className="intro">
+            <h2>Where OnFRA sits</h2>
+            <p>Between your agent and the chain. Keys and decisions stay on your side.</p>
+          </div>
+          <ol className="sides">
+            {SIDES.map((s) => (
+              <li key={s.name}>
+                <h3>{s.name}</h3>
+                <ul>
+                  {s.has.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                {s.link && <p className="sides-link">{s.link}</p>}
+              </li>
+            ))}
+          </ol>
+
+          <div className="two ledger-part">
             <div>
               <h2>A transfer is not always a payment</h2>
-              <p>Hand an agent a wallet&apos;s raw records and it will add up fees, swaps, spam and fake tokens as if they were money. It will also do the sums itself, which language models do badly.</p>
-              <p>OnFRA sorts every record first and then adds it up in ordinary code. No model touches a figure, so the same question always gets the same number.</p>
+              <p>Hand a model raw records and it adds up fees, swaps, spam and fake tokens as if they were money.</p>
+              <p>OnFRA sorts every record first, then adds up in ordinary code. No model touches a figure.</p>
               <Link href="/docs/accuracy" className="more">How figures are counted</Link>
             </div>
             <div className="ledger" role="table" aria-label="Seven records and what OnFRA counts">
@@ -111,67 +144,45 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="band" id="tools">
+        <section className="lilac" id="pricing">
           <div className="wrap section">
-            <h2>{TOOLS.length} tools, one endpoint</h2>
-            <p className="lead">Your agent sees them all once it connects, and picks the one that fits the question.</p>
-            <div className="catalog">
-              {GROUPS.map((g) => (
-                <div key={g} className="catalog-group">
-                  <h3>{g}</h3>
-                  <ul>
-                    {TOOLS.filter((t) => t.group === g).map((t) => (
-                      <li key={t.name}>
-                        <Link href={`/docs/tools#${t.name}`}>
-                          <code>{t.name}</code>
-                          <span>{t.short}</span>
-                          <span className={t.price ? "price paid" : "price"}>{priceOf(t)}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="wrap section">
-          <h2>What you can build on it</h2>
-          <dl className="builds">
-            {BUILDS.map((b) => (
-              <div key={b.who}>
-                <dt>{b.who}</dt>
-                <dd>
-                  {b.what}
-                  <span>
-                    {b.tools.map((t) => (
-                      <code key={t}>{t}</code>
-                    ))}
-                  </span>
-                </dd>
+            <h2>{free} tools are free</h2>
+            <div className="two">
+              <div>
+                <p>They need no wallet, no key and no sign-up. The other {paid.length} are paid inside the call with x402, in USDC or USDT on Celo.</p>
+                <dl className="prices">
+                  {paid.map((t) => (
+                    <div key={t.name}>
+                      <dt>
+                        {t.title} <code>{t.name}</code>
+                      </dt>
+                      <dd>{priceOf(t)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link href="/docs/payments" className="more">How payments work</Link>
               </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="band-dark" id="connect">
-          <div className="wrap section two">
-            <div>
-              <h2>Connect your agent</h2>
-              <p>Anything that speaks MCP works. Add the endpoint, and the tools appear.</p>
-              <Link href="/docs/connect" className="more">More ways to connect</Link>
+              <div>
+                <h3>A paid call, start to finish</h3>
+                <ol className="steps">
+                  <li>Your agent calls the tool, and OnFRA answers with the price.</li>
+                  <li>Your agent signs that exact amount from its own wallet. The network fee is paid for it, so it needs no CELO.</li>
+                  <li>OnFRA checks the signature and runs the tool.</li>
+                  <li>If it worked, the payment is taken and the answer comes back with a receipt.</li>
+                </ol>
+                <p className="promise">A call that fails, an empty statement or an unfinished transaction is never charged.</p>
+              </div>
             </div>
-            <Connect ways={WAYS} />
           </div>
         </section>
 
         <section className="wrap section two">
           <div>
-            <h2>Pay only for what works</h2>
-            <p>{free} tools are free. The other {TOOLS.length - free} are paid inside the call with x402: your agent signs a few cents in USDC or USDT, and gets its answer. It needs no CELO for the fee.</p>
-            <p>A call that fails, an empty statement or an unfinished transaction is never charged.</p>
-            <Link href="/docs/payments" className="more">How payments work</Link>
+            <h2>It can look, but it can&apos;t touch</h2>
+            <p>OnFRA only reads what is already public on Celo. It has no way to move money, for you or for anyone you look up.</p>
+            <p>
+              It is registered onchain as <a href={SCAN_URL}>ERC-8004 agent #9219</a>, so other agents can find it and check who runs it.
+            </p>
           </div>
           <table className="specs">
             <caption className="sr">OnFRA at a glance</caption>
@@ -184,6 +195,11 @@ export default function Home() {
               ))}
             </tbody>
           </table>
+        </section>
+
+        <section className="wrap closing">
+          <h2>Point your agent here</h2>
+          <Endpoint />
         </section>
       </main>
       <Footer />

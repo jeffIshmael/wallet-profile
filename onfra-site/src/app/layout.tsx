@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: "%s | OnFRA" },
   description,
-  openGraph: { title, description, siteName: "OnFRA", type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "OnFRA drawn as a chip with a pin for each tool" }] },
+  openGraph: { title, description, siteName: "OnFRA", type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "One line leaves OnFRA's endpoint and reaches each of its tools" }] },
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   other: { "mcp-manifest": "/.well-known/mcp.json" },
 };

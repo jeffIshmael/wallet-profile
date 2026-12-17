@@ -8,7 +8,8 @@ export interface Card {
   price: string;
   paid: boolean;
   ask: string;
-  sends: [string, string][];
+  /** The inputs, the way an agent writes them. */
+  sends: string;
   returns: [string, string][];
 }
 
@@ -16,16 +17,16 @@ export const CARD_GROUPS = ["Cash flow", "Payments", "Safety", "Wallet profile",
 
 // The examples come from tools.json as they are, so a card shows figures the tool really returned.
 /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
-type Json = any;
-const usd = (n: number) => `${n < 0 ? "−" : ""}$${Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 3, minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0 })}`;
-const who = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
-const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-const month = (ym: string) => new Date(`${ym}-01`).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
+export type Json = any;
+export const usd = (n: number) => `${n < 0 ? "−" : ""}$${Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 3, minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0 })}`;
+export const who = (a: string) => `${a.slice(0, 6)}…\u2060${a.slice(-4)}`;
+export const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+export const monthName = (ym: string) => new Date(`${ym}-01`).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
 const first = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, " ");
 
 const RETURNS: Record<string, (e: Json) => [string, string][]> = {
   get_cash_flow_summary: (e) => [["Money in", usd(e.cash_flow.total_inflow)], ["Money out", usd(e.cash_flow.total_outflow)], ["Difference", `+${usd(e.cash_flow.net_flow)}`]],
-  get_monthly_history: (e) => [...e.months.slice(-3, -1).map((m: Json) => [`Sent in ${month(m.month)}`, usd(m.out_usd)]), ["Typical month", usd(e.typical_month_out_usd)]] as [string, string][],
+  get_monthly_history: (e) => [...e.months.slice(-3, -1).map((m: Json) => [`Sent in ${monthName(m.month)}`, usd(m.out_usd)]), ["Typical month", usd(e.typical_month_out_usd)]] as [string, string][],
   compare_periods: (e) => [["Sent this month", usd(e.metrics.outflow.current)], ["Sent last month", usd(e.metrics.outflow.previous)], ["Change", `−${Math.abs(Math.round(e.metrics.outflow.change_percent))}%`]],
   get_spending_breakdown: (e) => [...e.breakdown.slice(0, 2).map((b: Json) => [`To ${who(b.label)}`, `${usd(b.amount_usd)}, ${Math.round(b.share_percent)}%`]), ["Total", usd(e.total_spending_usd)]] as [string, string][],
   get_network_fees: (e) => [["Fees paid", usd(e.total_usd)], ["Transactions", String(e.transactions)], ["Failed", String(e.failed_transactions)]],
@@ -44,8 +45,7 @@ const RETURNS: Record<string, (e: Json) => [string, string][]> = {
   get_swap_history: (e) => [["From", e.pairs[0].from], ["To", e.pairs[0].to], ["Worth", usd(e.pairs[0].usd)]],
 };
 
-const SENT: Record<string, string> = { wallet_address: "Wallet", address: "Address", transaction_hash: "Transaction", period: "Period", direction: "Direction", limit: "How many" };
-const value = (k: string, v: unknown) => (typeof v === "string" && v.startsWith("0x") ? who(v) : k === "direction" ? (v === "out" ? "Sent" : "Received") : first(String(v)));
+const short = (v: unknown) => (typeof v === "string" && v.startsWith("0x") ? who(v) : v);
 
 export const CARDS: Card[] = CARD_GROUPS.flatMap((g) => TOOLS.filter((t) => t.group === g)).map((t) => ({
   name: t.name,
@@ -54,9 +54,6 @@ export const CARDS: Card[] = CARD_GROUPS.flatMap((g) => TOOLS.filter((t) => t.gr
   price: t.price ? `${priceOf(t)} a call` : "Free",
   paid: t.price > 0,
   ask: t.ask.replace(/'/g, "’"),
-  sends:
-    t.name === "compare_periods"
-      ? [["Wallet", who(String(t.exampleInput.wallet_address))], ["Periods", "This month, last month"]]
-      : Object.entries(t.exampleInput).slice(0, 2).map(([k, v]) => [SENT[k] ?? first(k), value(k, v)]),
+  sends: Object.entries(t.exampleInput).map(([k, v]) => `${k}: ${JSON.stringify(short(v))}`).join(", "),
   returns: RETURNS[t.name]?.(t.example) ?? [],
 }));

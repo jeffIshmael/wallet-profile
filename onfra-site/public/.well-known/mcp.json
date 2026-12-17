@@ -30,7 +30,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "amount": {
@@ -55,8 +54,7 @@
           },
           "with_address": {
             "description": "Only payments with this other wallet",
-            "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$"
+            "type": "string"
           },
           "period": {
             "type": "string",
@@ -93,13 +91,11 @@
         "type": "object",
         "properties": {
           "transaction_hash": {
-            "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{64}$"
+            "type": "string"
           },
           "wallet_address": {
             "description": "Whose side to tell it from",
-            "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$"
+            "type": "string"
           }
         },
         "required": [
@@ -117,7 +113,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -150,7 +145,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -175,7 +169,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -200,7 +193,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "months": {
@@ -225,7 +217,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "current_period": {
@@ -256,7 +247,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -290,7 +280,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -339,7 +328,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -364,7 +352,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "include_unknown": {
@@ -388,7 +375,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -422,7 +408,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -447,7 +432,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           }
         },
@@ -466,7 +450,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -491,7 +474,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           },
           "period": {
@@ -516,13 +498,11 @@
         "properties": {
           "address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The address to check"
           },
           "wallet_address": {
             "description": "The person's own wallet, to see any history between the two",
-            "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$"
+            "type": "string"
           }
         },
         "required": [
@@ -540,7 +520,6 @@
         "properties": {
           "wallet_address": {
             "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{40}$",
             "description": "The wallet's full 0x address"
           }
         },

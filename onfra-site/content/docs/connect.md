@@ -12,6 +12,18 @@ OnFRA is a remote MCP server. It uses Streamable HTTP and needs no key.
 claude mcp add --transport http onfra {{MCP_URL}}
 ```
 
+## Codex
+
+```
+codex mcp add onfra --url {{MCP_URL}}
+```
+
+## Gemini CLI
+
+```
+gemini mcp add --transport http onfra {{MCP_URL}}
+```
+
 ## Cursor
 
 Add this to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project:
@@ -55,6 +67,36 @@ const { cash_flow } = JSON.parse(result.content[0].text);
 ```
 
 `client.listTools()` returns every tool with its input schema, ready to hand to a model.
+
+### Python
+
+With the official SDK, `pip install mcp`, version 2 or later:
+
+```python
+import asyncio, json
+from mcp import Client
+
+async def main():
+    async with Client("{{MCP_URL}}") as onfra:
+        result = await onfra.call_tool(
+            "get_cash_flow_summary",
+            {"wallet_address": "0x…", "period": "last month"},
+        )
+        print(json.loads(result.content[0].text)["cash_flow"])
+
+asyncio.run(main())
+```
+
+### Without a client
+
+Every call stands on its own, so plain HTTP works too:
+
+```
+curl {{MCP_URL}} \
+  -H "content-type: application/json" \
+  -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
 
 ## Tips for good answers
 

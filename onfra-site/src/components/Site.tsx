@@ -9,14 +9,14 @@ const Mark = () => (
   </Link>
 );
 
-export function Nav({ dark = false }: { dark?: boolean }) {
+export function Nav() {
   return (
-    <header className={dark ? "nav nav-dark" : "nav"}>
+    <header className="nav">
       <div className="wrap nav-row">
         <Mark />
         <nav aria-label="Main">
           <Link href="/#tools" className="nav-extra">Tools</Link>
-          <Link href="/docs/payments" className="nav-extra">Pricing</Link>
+          <Link href="/#pricing" className="nav-extra">Pricing</Link>
           <Link href="/docs">Docs</Link>
           <Link href="/#connect" className="button button-small">Connect</Link>
         </nav>
